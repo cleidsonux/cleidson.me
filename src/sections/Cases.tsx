@@ -12,6 +12,8 @@ type CaseCard = {
   image: string;
   /** Phone screenshots shown instead of a photo (own products). */
   phones?: string[];
+  /** Optional screen recording for the center phone. */
+  phoneVideo?: { src: string; poster: string };
   imageClass?: string;
   imageProps?: { referrerPolicy?: 'no-referrer' };
   bg: string; // frame colour behind the image
@@ -29,6 +31,7 @@ const cases: CaseCard[] = [
     year: '2026',
     image: '/media/fozguide/home.jpg',
     phones: ['/media/fozguide/passaporte.jpg', '/media/fozguide/home.jpg', '/media/fozguide/roteiros.jpg'],
+    phoneVideo: { src: '/media/fozguide/demo.mp4', poster: '/media/fozguide/demo-poster.jpg' },
     bg: 'bg-stone-200',
     accent: 'text-stone-700 border-stone-300 bg-white/60',
     hover: 'group-hover:text-stone-500',
@@ -73,6 +76,34 @@ const cases: CaseCard[] = [
   },
 ];
 
+/** Tiny looping screen recording; plays only while the card is on screen. */
+function PhoneVideo({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? video.play().catch(() => {}) : video.pause()),
+      { threshold: 0.3 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden
+      className="w-full aspect-[600/1298] object-cover object-top rounded-[1.1rem] bg-white"
+    />
+  );
+}
+
 const hideOnError = (e: React.SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.display = 'none';
 };
@@ -96,10 +127,14 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
             <div
               key={src}
               className={`w-[26%] rounded-[1.4rem] bg-slate-950 p-[5px] shadow-xl shadow-stone-900/25 ${
-                i === 1 ? 'w-[29%] z-10' : i === 0 ? 'translate-y-[10%] -rotate-[4deg]' : 'translate-y-[10%] rotate-[4deg]'
+                i === 1 ? 'w-[29%] z-10' : i === 0 ? 'translate-y-[10%] -rotate-[4deg] card-float' : 'translate-y-[10%] rotate-[4deg] card-float card-float-late'
               }`}
             >
-              <img src={src} alt="" loading="lazy" className="w-full aspect-[390/844] object-cover object-top rounded-[1.1rem]" />
+              {i === 1 && c.phoneVideo ? (
+                <PhoneVideo {...c.phoneVideo} />
+              ) : (
+                <img src={src} alt="" loading="lazy" className="w-full aspect-[390/844] object-cover object-top rounded-[1.1rem]" />
+              )}
             </div>
           ))}
         </div>

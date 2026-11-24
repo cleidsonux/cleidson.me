@@ -278,6 +278,21 @@
   .day-time { animation: none; }
 }
 
+/* Fozguide card: side phones float gently (keeps their tilt/offset). */
+.card-float {
+  animation: cardFloat 5s ease-in-out infinite;
+}
+.card-float-late {
+  animation-delay: -2.5s;
+}
+@keyframes cardFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-float { animation: none; }
+}
+
 /* Page entrance when switching menu items */
 .page-enter {
   animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
