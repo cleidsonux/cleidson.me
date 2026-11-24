@@ -259,25 +259,6 @@
   .page-enter { animation: none; }
 }
 
-/* Next-page pull: pill + page exit */
-.next-notice {
-  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
-}
-.next-pull-bar {
-  transition: opacity 0.25s ease, height 0.2s var(--ease-out);
-}
-.page-content {
-  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.7, 0, 0.84, 0), filter 0.32s ease;
-}
-.page-leaving .page-content {
-  opacity: 0;
-  transform: translateY(-48px);
-  filter: blur(4px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-leaving .page-content { transform: none; filter: none; }
-}
-
 /* Mobile sidebar drawer */
 .sidebar-overlay {
   opacity: 0;
