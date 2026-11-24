@@ -247,6 +247,37 @@
   .sketch-flow { animation: none; }
 }
 
+/* Off screen: each illustration wipes up over the previous one; scrolling
+   back wipes it down. Scale settles as it reveals. */
+.day-frame {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.08);
+  transition:
+    clip-path 800ms var(--ease-in-out),
+    transform 1100ms var(--ease-out);
+}
+.day-frame.is-shown {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+.day-time {
+  animation: dayTime 450ms var(--ease-out);
+}
+@keyframes dayTime {
+  from { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-frame {
+    clip-path: none;
+    transform: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .day-frame.is-shown { opacity: 1; }
+  .day-time { animation: none; }
+}
+
 /* Page entrance when switching menu items */
 .page-enter {
   animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);

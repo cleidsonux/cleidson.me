@@ -5,6 +5,7 @@ import {
   ChatCircleText,
   Quotes,
   Flask,
+  SunHorizon,
   type IconProps,
 } from '@phosphor-icons/react';
 
@@ -15,6 +16,7 @@ export const navItems: NavItem[] = [
   { path: '/', labelKey: 'nav.home', icon: House },
   { path: '/cases', labelKey: 'nav.cases', icon: Briefcase },
   { path: '/exploracoes', labelKey: 'nav.explore', icon: Flask },
+  { path: '/fora-da-tela', labelKey: 'nav.offscreen', icon: SunHorizon },
   { path: '/mentoria', labelKey: 'mentoring.label', icon: ChatCircleText },
   { path: '/recomendacoes', labelKey: 'nav.recomendacoes', icon: Quotes },
 ];
