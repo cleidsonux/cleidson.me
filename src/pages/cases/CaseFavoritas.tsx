@@ -32,7 +32,7 @@ export function CaseFavoritas() {
 
       <div className="aspect-[21/9] bg-gradient-to-br from-rose-950 via-slate-900 to-rose-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
         <img src="/media/Favoritas/Blog-TAMANHO-PADRAO-1.png" alt="Favoritas" className="w-full h-full object-cover object-top opacity-80" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(136,19,55,0.4) 0%, rgba(15,23,42,0.55) 100%)' }} />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(120,113,108,0.35) 0%, rgba(15,23,42,0.55) 100%)' }} />
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-rose-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>

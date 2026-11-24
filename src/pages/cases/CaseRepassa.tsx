@@ -45,7 +45,7 @@ export function CaseRepassa() {
 
       <div className="aspect-[21/9] bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
         <img src="/media/repassa_capa.png" alt="Repassa" className="w-full h-full object-cover opacity-70" />
-        <div className="absolute inset-0 flex flex-col items-end justify-end p-10" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,0.3) 0%, rgba(15,23,42,0.6) 100%)' }}>
+        <div className="absolute inset-0 flex flex-col items-end justify-end p-10" style={{ background: 'linear-gradient(135deg, rgba(120,113,108,0.3) 0%, rgba(15,23,42,0.6) 100%)' }}>
           <div className="text-right">
             <span className="text-emerald-400 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
             <span className="text-white text-3xl md:text-4xl font-serif italic block">{c.coverHeadline}</span>

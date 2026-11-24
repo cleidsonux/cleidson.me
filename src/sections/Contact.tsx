@@ -33,7 +33,7 @@ export function Contact() {
     <section id="contato" className="mb-12 reveal">
       <div className="relative overflow-hidden rounded-[2rem] bg-slate-950 text-white p-8 md:p-14 shadow-2xl shadow-stone-900/20">
         {/* Soft light from the corner + the same paper grain as the page */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.16),transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,162,158,0.14),transparent_55%)]" />
         <div className="pointer-events-none absolute inset-0 opacity-[0.07] paper-bg mix-blend-overlay" />
 
         <div className="relative">

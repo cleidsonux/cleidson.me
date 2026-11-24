@@ -24,7 +24,7 @@ export function CasePesquisaContabil() {
 
       <div className="aspect-[21/9] bg-gradient-to-br from-violet-950 via-slate-900 to-violet-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
         <img src="https://www.lafscontabilidade.com.br/blog/wp-content/uploads/2020/02/contabilidade-completa-940x414.png" alt="" className="w-full h-full object-cover object-center opacity-60" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(76,29,149,0.4) 0%, rgba(15,23,42,0.6) 100%)' }} />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(120,113,108,0.35) 0%, rgba(15,23,42,0.6) 100%)' }} />
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-violet-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
