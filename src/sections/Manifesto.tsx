@@ -1,3 +1,4 @@
+import type React from 'react';
 import { useT } from '../i18n/LangContext';
 
 const steps = ['step1', 'step2', 'step3', 'step4'] as const;
@@ -22,9 +23,9 @@ export function Manifesto() {
       </div>
 
       {/* 4 process steps */}
-      <div className="mt-16 md:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-14 gap-x-10 reveal">
+      <div className="mt-16 md:mt-24 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-14 gap-x-10 reveal-group">
         {steps.map((key, i) => (
-          <div key={key} className="relative">
+          <div key={key} className="relative reveal-item" style={{ '--i': i } as React.CSSProperties}>
             {/* Subtle connector line between steps — desktop only */}
             {i < steps.length - 1 && (
               <div className="hidden lg:block absolute top-3 left-12 -right-10 h-px bg-gradient-to-r from-slate-200 to-transparent" />

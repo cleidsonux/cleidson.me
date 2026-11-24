@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import { LangProvider } from './i18n/LangContext';
 import { Sidebar } from './components/Sidebar';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -18,6 +19,7 @@ import { NotFound } from './pages/NotFound';
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <LangProvider>
       <BrowserRouter>
         <ScrollToTop />
@@ -46,6 +48,7 @@ function App() {
         </div>
       </BrowserRouter>
     </LangProvider>
+    </MotionConfig>
   );
 }
 

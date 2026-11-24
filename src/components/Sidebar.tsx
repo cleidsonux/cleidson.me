@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { EnvelopeSimple, LinkedinLogo, WhatsappLogo, Command, List, X } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 import { navItems, caseItems, isNavActive } from '../navigation';
@@ -18,7 +19,16 @@ function useClock() {
   return clock;
 }
 
-function SidebarContent({ onNavigate, onOpenCmd }: { onNavigate: () => void; onOpenCmd: () => void }) {
+function SidebarContent({
+  onNavigate,
+  onOpenCmd,
+  layoutScope,
+}: {
+  onNavigate: () => void;
+  onOpenCmd: () => void;
+  /** Keeps the desktop and drawer highlights from animating between each other. */
+  layoutScope: string;
+}) {
   const { t } = useT();
   const { pathname } = useLocation();
   const clock = useClock();
@@ -67,14 +77,20 @@ function SidebarContent({ onNavigate, onOpenCmd }: { onNavigate: () => void; onO
                   to={path}
                   onClick={onNavigate}
                   aria-current={pathname === path ? 'page' : isActive ? 'true' : undefined}
-                  className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
-                    isActive
-                      ? 'bg-slate-900 text-white font-medium'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm press-soft ${
+                    isActive ? 'text-white font-medium' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon weight={isActive ? 'fill' : 'regular'} className="text-base shrink-0" />
-                  {t(labelKey)}
+                  {/* One shared highlight slides between items instead of jumping. */}
+                  {isActive && (
+                    <motion.span
+                      layoutId={`${layoutScope}-nav-active`}
+                      className="absolute inset-0 rounded-lg bg-slate-900"
+                      transition={{ type: 'spring', duration: 0.3, bounce: 0 }}
+                    />
+                  )}
+                  <Icon weight={isActive ? 'fill' : 'regular'} className="relative text-base shrink-0" />
+                  <span className="relative">{t(labelKey)}</span>
                 </Link>
 
                 {path === '/cases' && (
@@ -87,7 +103,7 @@ function SidebarContent({ onNavigate, onOpenCmd }: { onNavigate: () => void; onO
                             to={c.path}
                             onClick={onNavigate}
                             aria-current={caseActive ? 'page' : undefined}
-                            className={`block px-3 py-1.5 rounded-md text-[13px] transition-colors ${
+                            className={`block px-3 py-1.5 rounded-md text-[13px] press-soft ${
                               caseActive
                                 ? 'text-slate-900 font-semibold bg-slate-100'
                                 : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
@@ -113,7 +129,7 @@ function SidebarContent({ onNavigate, onOpenCmd }: { onNavigate: () => void; onO
             href="https://wa.me/5545991249512"
             target="_blank"
             rel="noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium bg-slate-900 text-white rounded-full hover:bg-slate-800 transition-colors"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium bg-slate-900 text-white rounded-full hover:bg-slate-800 press"
           >
             <WhatsappLogo weight="bold" />
             {t('nav.contact')}
@@ -121,7 +137,7 @@ function SidebarContent({ onNavigate, onOpenCmd }: { onNavigate: () => void; onO
           <a
             href="mailto:cleidson.ux@gmail.com"
             aria-label="Email"
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 press"
           >
             <EnvelopeSimple weight="bold" />
           </a>
@@ -130,7 +146,7 @@ function SidebarContent({ onNavigate, onOpenCmd }: { onNavigate: () => void; onO
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-blue-50 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-blue-50 press"
           >
             <LinkedinLogo weight="bold" />
           </a>
@@ -183,7 +199,7 @@ export function Sidebar() {
     <>
       {/* Desktop: fixed sidebar */}
       <aside className="hidden lg:block fixed inset-y-0 left-0 w-72 z-40 border-r border-stone-300/60 bg-[#f8f5ee]/85 backdrop-blur-xl px-6 py-8">
-        <SidebarContent onNavigate={() => {}} onOpenCmd={openCmd} />
+        <SidebarContent onNavigate={() => {}} onOpenCmd={openCmd} layoutScope="desktop" />
       </aside>
 
       {/* Mobile: top bar */}
@@ -220,7 +236,7 @@ export function Sidebar() {
         >
           <X weight="bold" />
         </button>
-        <SidebarContent onNavigate={() => setDrawerOpen(false)} onOpenCmd={openCmd} />
+        <SidebarContent onNavigate={() => setDrawerOpen(false)} onOpenCmd={openCmd} layoutScope="drawer" />
       </aside>
 
       <CmdK open={cmdOpen} onClose={() => setCmdOpen(false)} />

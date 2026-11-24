@@ -1,37 +1,54 @@
 import { useEffect } from 'react';
 
 /**
- * Adds the `.active` class to `.reveal` elements as they enter the viewport.
+ * Adds the `.active` class to `.reveal` / `.reveal-group` elements as they
+ * enter the viewport.
  *
- * Hardened against the failure mode where sections stayed permanently hidden:
- * - threshold 0 → any pixel visible triggers the reveal
- * - safety timeout → if the observer somehow misses an element, everything is
- *   force-activated after 1.2s so content is never stuck invisible.
+ * Hardened against content staying permanently hidden, without spoiling the
+ * entrance of things the user hasn't scrolled to yet:
+ * - threshold 0 → any visible pixel triggers the reveal
+ * - a scroll check activates anything that has reached the viewport, in case
+ *   the observer misses an element during a very fast scroll
+ * - a safety timeout does the same once after load
  */
 export function useRevealOnScroll() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal'));
+    const els = Array.from(document.querySelectorAll('.reveal, .reveal-group'));
+
+    const activate = (el: Element) => {
+      el.classList.add('active');
+      observer.unobserve(el);
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('active');
-            observer.unobserve(e.target);
-          }
+          if (e.isIntersecting) activate(e.target);
         });
       },
       { threshold: 0, rootMargin: '0px 0px -5% 0px' },
     );
     els.forEach((el) => observer.observe(el));
 
-    // Fail-safe: nothing should ever remain invisible.
-    const fallback = window.setTimeout(() => {
-      els.forEach((el) => el.classList.add('active'));
-    }, 1200);
+    // Fail-safe: anything whose top has reached the viewport must be visible.
+    const sweep = () => {
+      for (const el of els) {
+        if (!el.classList.contains('active') && el.getBoundingClientRect().top < window.innerHeight) {
+          activate(el);
+        }
+      }
+    };
+    let raf = 0;
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; sweep(); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const fallback = window.setTimeout(sweep, 1200);
 
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
       window.clearTimeout(fallback);
     };
   }, []);

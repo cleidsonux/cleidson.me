@@ -182,7 +182,7 @@ function Pull({ pathname }: { pathname: string }) {
       <button
         type="button"
         onClick={() => navigate(next.path)}
-        className={`pointer-events-auto flex items-center gap-3 pl-2 pr-5 py-2 rounded-full border shadow-lg backdrop-blur-xl transition-colors ${
+        className={`pointer-events-auto flex items-center gap-3 pl-2 pr-5 py-2 rounded-full border shadow-lg backdrop-blur-xl press ${
           progress >= 1 || leaving ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white/85 border-stone-200 text-slate-700'
         }`}
       >

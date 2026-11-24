@@ -1,3 +1,4 @@
+import type React from 'react';
 import { EnvelopeSimple, WhatsappLogo, LinkedinLogo, ArrowUpRight } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 
@@ -40,14 +41,14 @@ export function Contact() {
             {t('contact.description')}
           </p>
 
-          <div className="mt-10 grid sm:grid-cols-3 gap-3">
-            {channels.map(({ key, href, icon: Icon, accent }) => (
+          <div className="mt-10 grid sm:grid-cols-3 gap-3 reveal-group" style={{ '--base': '150ms' } as React.CSSProperties}>
+            {channels.map(({ key, href, icon: Icon, accent }, i) => (
+              <div key={key} className="reveal-item" style={{ '--i': i } as React.CSSProperties}>
               <a
-                key={key}
                 href={href}
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noreferrer"
-                className="group flex items-center justify-between gap-3 p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all"
+                className="group flex items-center justify-between gap-3 p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 press"
               >
                 <span className="flex items-center gap-3">
                   <Icon weight="bold" className={`text-xl text-slate-300 transition-colors ${accent}`} />
@@ -55,6 +56,7 @@ export function Contact() {
                 </span>
                 <ArrowUpRight weight="bold" className="text-sm text-slate-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </a>
+              </div>
             ))}
           </div>
         </div>

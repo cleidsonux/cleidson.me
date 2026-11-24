@@ -70,17 +70,26 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
   const { t } = useT();
   const Icon = c.icon;
   const panel = size === 'panel';
+  const [loaded, setLoaded] = useState(false);
   const counter = `${String(index + 1).padStart(2, '0')} / ${String(cases.length).padStart(2, '0')}`;
 
   const frame = (
     <div className={`relative overflow-hidden rounded-[1.5rem] ${c.bg} ${panel ? 'h-full' : 'aspect-[16/10]'}`}>
-      <img
-        src={c.image}
-        alt=""
-        {...c.imageProps}
-        onError={hideOnError}
-        className={`absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03] ${c.imageClass ?? ''}`}
-      />
+      {/* Wrapper fades the photo in once loaded; the img itself owns the slow hover zoom. */}
+      <div className={`img-reveal absolute inset-0 ${loaded ? 'loaded' : ''}`}>
+        <img
+          ref={(el) => {
+            // Cached images can finish before onLoad is attached.
+            if (el?.complete && el.naturalWidth > 0) setLoaded(true);
+          }}
+          src={c.image}
+          alt=""
+          {...c.imageProps}
+          onLoad={() => setLoaded(true)}
+          onError={hideOnError}
+          className={`h-full w-full object-cover opacity-90 transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03] ${c.imageClass ?? ''}`}
+        />
+      </div>
       <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[1.5rem]" />
       <span className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
         <Icon />
@@ -116,7 +125,7 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
   return (
     <Link
       to={c.path}
-      className={`group block bg-white/70 backdrop-blur-sm border border-stone-200 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-stone-300 transition-all duration-500 ${
+      className={`group block bg-white/70 backdrop-blur-sm border border-stone-200 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-stone-300 press-card ${
         panel ? 'h-full p-4 grid grid-cols-12 gap-6' : 'p-3 overflow-hidden'
       }`}
     >
