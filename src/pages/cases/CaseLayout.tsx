@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, EnvelopeSimple, LinkedinLogo } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { useEffect, type ReactNode } from 'react';
 import { useT } from '../../i18n/LangContext';
 
@@ -27,8 +27,7 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
   const next = idx < sequence.length - 1 ? sequence[idx + 1] : null;
 
   return (
-    <>
-      <div className="max-w-4xl mx-auto px-6 pt-20 pb-12">
+      <div className="max-w-4xl mx-auto px-6 pt-10 lg:pt-16 pb-12">
         <Link to="/" className="mb-14 inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors group text-sm">
           <ArrowLeft className="group-hover:-translate-x-1 transition-transform" /> {t('case.back')}
         </Link>
@@ -67,22 +66,5 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
           </div>
         </nav>
       </div>
-
-      <footer className="bg-white border-t border-slate-200 py-12">
-        <div className="max-w-4xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <span className="font-bold text-lg tracking-tight block text-slate-900">Cleidson Franklin</span>
-            <span className="text-sm text-slate-500">Product Designer · cleidson.ux@gmail.com</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="mailto:cleidson.ux@gmail.com" className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-50 text-slate-600 hover:bg-slate-100 transition-colors"><EnvelopeSimple weight="bold" className="text-xl" /></a>
-            <a href="https://www.linkedin.com/in/cleidson-productdesigner/" target="_blank" rel="noreferrer" className="w-10 h-10 flex items-center justify-center rounded-full bg-slate-50 text-slate-600 hover:bg-blue-50 transition-colors"><LinkedinLogo weight="bold" className="text-xl" /></a>
-            <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 transition-colors group ml-2">
-              <ArrowLeft className="group-hover:-translate-x-1 transition-transform" /> {t('case.back')}
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </>
   );
 }

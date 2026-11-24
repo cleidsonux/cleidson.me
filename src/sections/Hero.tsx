@@ -4,7 +4,7 @@ import { useT } from '../i18n/LangContext';
 export function Hero() {
   const { t } = useT();
   return (
-    <header className="mb-32">
+    <header id="inicio" className="mb-32">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         <div className="md:col-span-8 bg-white/50 backdrop-blur-sm border border-slate-200 p-8 rounded-3xl shadow-sm flex flex-col justify-between min-h-[320px] animate-hero">
           <div>

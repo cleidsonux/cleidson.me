@@ -22,7 +22,7 @@ export function Skills() {
   const { t } = useT();
 
   return (
-    <section className="max-w-5xl mx-auto mb-24">
+    <section id="skills" className="max-w-5xl mx-auto mb-24">
       <div className="flex items-center gap-4 mb-4 pl-2">
         <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 shrink-0">
           {t('skills.title')}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MagnifyingGlass, FileText, Briefcase, Quotes, Copy, Check, ChatCircleText } from '@phosphor-icons/react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useT } from '../i18n/LangContext';
 
 export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -19,8 +20,15 @@ export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) 
     };
   }, [open, onClose]);
 
+  const { pathname } = useLocation();
+  const routerNavigate = useNavigate();
+
   const navigate = (id: string) => {
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+    if (pathname === '/') {
+      document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      routerNavigate({ pathname: '/', hash: id });
+    }
     onClose();
   };
 

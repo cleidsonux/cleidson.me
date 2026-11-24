@@ -10,7 +10,7 @@ const options: { code: Lang; flag: string; name: string }[] = [
   { code: 'es', flag: '🇪🇸', name: 'Español' },
 ];
 
-export function LangSwitcher() {
+export function LangSwitcher({ direction = 'down' }: { direction?: 'down' | 'up' }) {
   const { lang, setLang } = useT();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ export function LangSwitcher() {
         <span className="text-[11px] sm:text-xs font-mono font-semibold">{labels[lang]}</span>
         <CaretDown weight="bold" className="text-[10px] opacity-50 hidden sm:inline-block group-hover:opacity-100 transition-opacity" />
       </button>
-      <div className={`lang-menu absolute right-0 top-full mt-3 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden w-44 z-50 ${open ? 'open' : ''}`}>
+      <div className={`lang-menu absolute right-0 ${direction === 'up' ? 'lang-menu-up bottom-full mb-3' : 'top-full mt-3'} bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden w-44 z-50 ${open ? 'open' : ''}`}>
         {options.map((opt, i) => (
           <div key={opt.code}>
             <button

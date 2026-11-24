@@ -10,7 +10,7 @@ import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 export function Home() {
   useRevealOnScroll();
   return (
-    <main className="pt-40 pb-20 px-6 max-w-5xl mx-auto">
+    <main className="pt-10 lg:pt-16 pb-12 px-6 lg:px-12 max-w-5xl mx-auto">
       <Hero />
       <Skills />
       <Manifesto />
