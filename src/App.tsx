@@ -10,7 +10,7 @@ import { Skills } from './sections/Skills';
 import { Manifesto } from './sections/Manifesto';
 import { Cases } from './sections/Cases';
 import { Mentoring } from './sections/Mentoring';
-import { Explorations } from './sections/Explorations';
+import { Explorations } from './pages/Explorations';
 import { Testimonials } from './sections/Testimonials';
 import { CaseRepassa } from './pages/cases/CaseRepassa';
 import { CaseFavoritas } from './pages/cases/CaseFavoritas';
@@ -34,7 +34,8 @@ function App() {
                 <Route path="/habilidades" element={<Navigate to="/" replace />} />
                 <Route path="/processo" element={<Navigate to="/" replace />} />
                 <Route path="/cases" element={<Cases />} />
-                <Route path="/exploracoes" element={<SectionPage><Explorations /></SectionPage>} />
+                <Route path="/exploracoes" element={<Explorations />} />
+                <Route path="/exploracoes/:slug" element={<Explorations />} />
                 <Route path="/mentoria" element={<SectionPage><Mentoring /></SectionPage>} />
                 <Route path="/recomendacoes" element={<SectionPage><Testimonials /></SectionPage>} />
                 <Route path="/contato" element={<Navigate to="/" replace />} />
