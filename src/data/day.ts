@@ -13,25 +13,14 @@ const img = (name: string) => `/media/fora-da-tela/${name}.jpg`;
 /** "Off screen" — a day told through illustrations, morning to weekend. */
 export const dayMoments: DayMoment[] = [
   {
-    time: '07:30',
-    image: img('cafe-macbook-figma-estilo-flat'),
-    alt: { pt: 'Café ao lado de um MacBook com o Figma aberto', en: 'Coffee next to a MacBook with Figma open', es: 'Café junto a un MacBook con Figma abierto' },
-    title: { pt: 'Café antes do primeiro frame.', en: 'Coffee before the first frame.', es: 'Café antes del primer frame.' },
-    text: {
-      pt: 'O dia começa devagar: café passado, luz entrando pela janela e o Figma aberto sem pressa de desenhar nada ainda.',
-      en: 'The day starts slow: fresh coffee, light through the window and Figma open with no rush to draw anything yet.',
-      es: 'El día empieza despacio: café recién hecho, luz por la ventana y Figma abierto sin prisa por dibujar nada todavía.',
-    },
-  },
-  {
-    time: '09:00',
+    time: '08:00',
     image: img('cafe-macbook-figjam-fluxograma'),
     alt: { pt: 'Fluxograma no FigJam na tela do notebook', en: 'Flowchart in FigJam on the laptop screen', es: 'Diagrama de flujo en FigJam en la pantalla' },
     title: { pt: 'Fluxos antes de telas.', en: 'Flows before screens.', es: 'Flujos antes que pantallas.' },
     text: {
-      pt: 'Antes de qualquer interface, o fluxo. Caixas, setas e regras até o problema fazer sentido para todo mundo.',
-      en: 'Before any interface, the flow. Boxes, arrows and rules until the problem makes sense to everyone.',
-      es: 'Antes de cualquier interfaz, el flujo. Cajas, flechas y reglas hasta que el problema tenga sentido para todos.',
+      pt: 'O dia começa com café e um fluxo aberto. Antes de qualquer interface, caixas, setas e regras até o problema fazer sentido para todo mundo.',
+      en: 'The day starts with coffee and a flow open. Before any interface, boxes, arrows and rules until the problem makes sense to everyone.',
+      es: 'El día empieza con café y un flujo abierto. Antes de cualquier interfaz, cajas, flechas y reglas hasta que el problema tenga sentido para todos.',
     },
   },
   {

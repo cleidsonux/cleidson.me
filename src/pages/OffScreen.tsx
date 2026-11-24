@@ -95,7 +95,7 @@ export function OffScreen() {
             </div>
 
             {/* Strip of thumbnails */}
-            <div className="mt-4 grid grid-cols-8 gap-2">
+            <div className="mt-4 grid gap-2" style={{ gridTemplateColumns: `repeat(${dayMoments.length}, minmax(0, 1fr))` }}>
               {dayMoments.map((m, i) => (
                 <button
                   key={m.image}
