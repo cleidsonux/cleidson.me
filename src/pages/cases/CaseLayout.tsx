@@ -28,8 +28,8 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
 
   return (
       <div className="max-w-4xl mx-auto px-6 pt-10 lg:pt-16 pb-12">
-        <Link to="/" className="mb-14 inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors group text-sm">
-          <ArrowLeft className="group-hover:-translate-x-1 transition-transform" /> {t('case.back')}
+        <Link to="/cases" className="mb-14 inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors group text-sm">
+          <ArrowLeft className="group-hover:-translate-x-1 transition-transform" /> {t('casenav.all')}
         </Link>
         <article className="animate-hero">
           {children}
@@ -60,7 +60,7 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
             )}
           </div>
           <div className="col-span-2 flex justify-center pt-6 border-t border-slate-100">
-            <Link to="/#cases" className="text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors">
+            <Link to="/cases" className="text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors">
               {t('casenav.all')}
             </Link>
           </div>

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { MagnifyingGlass, FileText, Briefcase, Quotes, Copy, Check, ChatCircleText } from '@phosphor-icons/react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { MagnifyingGlass, Copy, Check } from '@phosphor-icons/react';
+import { useNavigate } from 'react-router-dom';
 import { useT } from '../i18n/LangContext';
+import { navItems } from '../navigation';
 
 export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useT();
@@ -20,15 +21,10 @@ export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) 
     };
   }, [open, onClose]);
 
-  const { pathname } = useLocation();
   const routerNavigate = useNavigate();
 
-  const navigate = (id: string) => {
-    if (pathname === '/') {
-      document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      routerNavigate({ pathname: '/', hash: id });
-    }
+  const navigate = (path: string) => {
+    routerNavigate(path);
     onClose();
   };
 
@@ -55,18 +51,11 @@ export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) 
         </div>
         <div className="py-2">
           <div className="px-4 py-2 text-[10px] font-mono text-slate-400 uppercase tracking-widest">{t('cmdk.nav')}</div>
-          <div className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={() => navigate('#manifesto')}>
-            <span className="flex items-center gap-3"><FileText weight="fill" /> {t('nav.manifesto')}</span>
-          </div>
-          <div className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={() => navigate('#cases')}>
-            <span className="flex items-center gap-3"><Briefcase weight="fill" /> {t('nav.cases')}</span>
-          </div>
-          <div className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={() => navigate('#mentoria')}>
-            <span className="flex items-center gap-3"><ChatCircleText weight="fill" /> {t('mentoring.label')}</span>
-          </div>
-          <div className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={() => navigate('#recomendacoes')}>
-            <span className="flex items-center gap-3"><Quotes weight="fill" /> {t('nav.recomendacoes')}</span>
-          </div>
+          {navItems.map(({ path, labelKey, icon: Icon }) => (
+            <div key={path} className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={() => navigate(path)}>
+              <span className="flex items-center gap-3"><Icon weight="fill" /> {t(labelKey)}</span>
+            </div>
+          ))}
           <div className="border-t border-slate-100 my-2" />
           <div className="px-4 py-2 text-[10px] font-mono text-slate-400 uppercase tracking-widest">{t('cmdk.actions')}</div>
           <div className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={copyEmail}>

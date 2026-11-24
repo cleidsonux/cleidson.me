@@ -2,7 +2,14 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LangProvider, useT } from './i18n/LangContext';
 import { Sidebar } from './components/Sidebar';
 import { ScrollToTop } from './components/ScrollToTop';
-import { Home } from './pages/Home';
+import { SectionPage } from './pages/SectionPage';
+import { Hero } from './sections/Hero';
+import { Skills } from './sections/Skills';
+import { Manifesto } from './sections/Manifesto';
+import { Cases } from './sections/Cases';
+import { Mentoring } from './sections/Mentoring';
+import { Testimonials } from './sections/Testimonials';
+import { Contact } from './sections/Contact';
 import { CaseRepassa } from './pages/cases/CaseRepassa';
 import { CaseFavoritas } from './pages/cases/CaseFavoritas';
 import { CasePesquisaContabil } from './pages/cases/CasePesquisaContabil';
@@ -28,7 +35,13 @@ function App() {
           <div className="lg:pl-72 min-w-0 flex flex-col min-h-screen">
             <div className="flex-1 overflow-x-hidden">
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<SectionPage><Hero /></SectionPage>} />
+                <Route path="/habilidades" element={<SectionPage><Skills /></SectionPage>} />
+                <Route path="/processo" element={<SectionPage><Manifesto /></SectionPage>} />
+                <Route path="/cases" element={<SectionPage><Cases /></SectionPage>} />
+                <Route path="/mentoria" element={<SectionPage><Mentoring /></SectionPage>} />
+                <Route path="/recomendacoes" element={<SectionPage><Testimonials /></SectionPage>} />
+                <Route path="/contato" element={<SectionPage><Contact /></SectionPage>} />
                 <Route path="/cases/repassa" element={<CaseRepassa />} />
                 <Route path="/cases/favoritas" element={<CaseFavoritas />} />
                 <Route path="/cases/pesquisa-contabil" element={<CasePesquisaContabil />} />
