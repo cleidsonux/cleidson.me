@@ -167,47 +167,52 @@ function Pull({ pathname }: { pathname: string }) {
   if (!next) return null;
 
   const show = visible || progress > 0 || leaving;
-  const lift = progress * 28; // px the pill rises as it fills
-  const ring = 2 * Math.PI * 9;
+  const lift = progress * 20; // px the pill rises as the bar fills
+  const done = progress >= 1 || leaving;
 
   return (
-    <div
-      aria-hidden={!show}
-      className="next-pull pointer-events-none fixed bottom-6 left-0 right-0 lg:left-72 z-30 flex justify-center px-4"
-      style={{
-        opacity: show ? 1 : 0,
-        transform: `translateY(${show ? -lift : 24}px) scale(${leaving ? 1.06 : 1 + progress * 0.04})`,
-      }}
-    >
-      <button
-        type="button"
-        onClick={() => navigate(next.path)}
-        className={`pointer-events-auto flex items-center gap-3 pl-2 pr-5 py-2 rounded-full border shadow-lg backdrop-blur-xl press ${
-          progress >= 1 || leaving ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white/85 border-stone-200 text-slate-700'
-        }`}
+    <>
+      {/* Pill: tells you where you're going */}
+      <div
+        aria-hidden={!show}
+        className="next-pull pointer-events-none fixed bottom-8 left-0 right-0 lg:left-72 z-30 flex justify-center px-4"
+        style={{
+          opacity: show ? 1 : 0,
+          transform: `translateY(${show ? -lift : 24}px) scale(${leaving ? 1.04 : 1})`,
+        }}
       >
-        <span className="relative w-8 h-8 flex items-center justify-center">
-          <svg viewBox="0 0 22 22" className="absolute inset-0 -rotate-90">
-            <circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" strokeOpacity="0.15" strokeWidth="2" />
-            <circle
-              cx="11"
-              cy="11"
-              r="9"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeDasharray={ring}
-              strokeDashoffset={ring * (1 - progress)}
-            />
-          </svg>
-          <ArrowDown weight="bold" className={`text-xs ${progress === 0 && !leaving ? 'next-pull-bob' : ''}`} />
-        </span>
-        <span className="flex flex-col items-start leading-tight">
-          <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">{t('next.hint')}</span>
-          <span className="text-sm font-semibold">{t(next.labelKey)}</span>
-        </span>
-      </button>
-    </div>
+        <button
+          type="button"
+          onClick={() => navigate(next.path)}
+          className={`pointer-events-auto flex items-center gap-3 pl-2 pr-5 py-2 rounded-full border shadow-lg backdrop-blur-xl press ${
+            done ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white/85 border-stone-200 text-slate-700'
+          }`}
+        >
+          <span className={`w-8 h-8 flex items-center justify-center rounded-full ${done ? 'bg-white/15' : 'bg-stone-100'}`}>
+            <ArrowDown weight="bold" className={`text-xs ${progress === 0 && !leaving ? 'next-pull-bob' : ''}`} />
+          </span>
+          <span className="flex flex-col items-start leading-tight">
+            <span className="text-[10px] font-mono uppercase tracking-widest opacity-60">{t('next.hint')}</span>
+            <span className="text-sm font-semibold">{t(next.labelKey)}</span>
+          </span>
+          <span className="ml-1 font-mono text-[11px] tabular-nums opacity-50 w-8 text-right">
+            {Math.round(progress * 100)}%
+          </span>
+        </button>
+      </div>
+
+      {/* Bar: fixed to the bottom edge, fills as you keep scrolling */}
+      <div
+        aria-hidden
+        className="next-pull-bar pointer-events-none fixed bottom-0 left-0 right-0 lg:left-72 z-30"
+        style={{ opacity: show ? 1 : 0, height: done ? 6 : 3 + progress * 2 }}
+      >
+        <div className="absolute inset-0 bg-stone-300/50" />
+        <div
+          className={`absolute inset-y-0 left-0 w-full origin-left ${done ? 'bg-slate-900' : 'bg-emerald-600'}`}
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+    </>
   );
 }

@@ -199,6 +199,12 @@
 .next-pull {
   transition: opacity 0.25s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
+.next-pull-bar {
+  transition: opacity 0.25s ease, height 0.2s var(--ease-out);
+}
+.next-pull-bar > div:last-child {
+  transition: transform 0.12s linear, background-color 0.2s ease;
+}
 .next-pull-bob {
   animation: nextBob 1.6s ease-in-out infinite;
 }
