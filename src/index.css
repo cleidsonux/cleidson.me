@@ -5,7 +5,8 @@
 @layer base {
   body {
     font-family: 'Inter', system-ui, sans-serif;
-    @apply bg-white text-slate-900 antialiased;
+    @apply text-slate-900 antialiased;
+    background-color: #f8f5ee;
   }
   ::selection {
     @apply bg-emerald-100 text-emerald-900;
@@ -24,12 +25,19 @@
 }
 
 @layer utilities {
-  .bg-tech-grid {
-    background-size: 40px 40px;
-    background-image:
-      linear-gradient(to right, #f1f5f9 1px, transparent 1px),
-      linear-gradient(to bottom, #f1f5f9 1px, transparent 1px);
-  }
+}
+
+/* Paper background — warm off-white with fine grain, like a book page */
+.paper-bg {
+  background-color: #f8f5ee;
+  background-image:
+    /* soft vignette toward the edges, like an aged page */
+    radial-gradient(ellipse at center, transparent 55%, rgba(120, 100, 70, 0.04) 100%),
+    /* fine grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* faint paper fibers: low-frequency mottling */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.05' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 220px 220px, 600px 600px;
 }
 
 /* Spotlight card */

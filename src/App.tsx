@@ -29,10 +29,11 @@ function App() {
     <LangProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="bg-tech-grid relative min-h-screen">
+        <div className="relative min-h-screen">
+          <div aria-hidden className="paper-bg pointer-events-none fixed inset-0 z-0" />
           <Sidebar />
           {/* Content column: offset by the fixed sidebar on desktop */}
-          <div className="lg:pl-72 min-w-0 flex flex-col min-h-screen">
+          <div className="relative z-10 lg:pl-72 min-w-0 flex flex-col min-h-screen">
             <div className="flex-1 overflow-x-hidden">
               <Routes>
                 <Route path="/" element={<SectionPage><Hero /><Skills /><Manifesto /></SectionPage>} />

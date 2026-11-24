@@ -182,12 +182,12 @@ export function Sidebar() {
   return (
     <>
       {/* Desktop: fixed sidebar */}
-      <aside className="hidden lg:block fixed inset-y-0 left-0 w-72 z-40 border-r border-slate-200 bg-white/80 backdrop-blur-xl px-6 py-8">
+      <aside className="hidden lg:block fixed inset-y-0 left-0 w-72 z-40 border-r border-stone-300/60 bg-[#f8f5ee]/85 backdrop-blur-xl px-6 py-8">
         <SidebarContent onNavigate={() => {}} onOpenCmd={openCmd} />
       </aside>
 
       {/* Mobile: top bar */}
-      <div className="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-14 bg-white/80 backdrop-blur-xl border-b border-slate-200">
+      <div className="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-14 bg-[#f8f5ee]/85 backdrop-blur-xl border-b border-stone-300/60">
         <Link to="/" className="flex items-center gap-2.5">
           <span className="w-8 h-8 flex items-center justify-center rounded-full bg-slate-900 text-white font-bold font-mono text-xs">CF</span>
           <span className="font-bold text-sm text-slate-900 tracking-tight">Cleidson Franklin</span>
