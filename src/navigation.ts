@@ -22,6 +22,7 @@ export const navItems: NavItem[] = [
 ];
 
 export const caseItems = [
+  { path: '/cases/fozguide', nameKey: 'casename.fozguide' },
   { path: '/cases/repassa', nameKey: 'casename.repassa' },
   { path: '/cases/favoritas', nameKey: 'casename.favoritas' },
   { path: '/cases/pesquisa-contabil', nameKey: 'casename.contabil' },

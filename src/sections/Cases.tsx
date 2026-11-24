@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { Link } from 'react-router-dom';
-import { Robot, Crown, MagnifyingGlass, ArrowRight, ArrowDown, type IconProps } from '@phosphor-icons/react';
+import { Robot, Crown, MagnifyingGlass, MapTrifold, ArrowRight, ArrowDown, type IconProps } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 
 type CaseCard = {
@@ -10,6 +10,8 @@ type CaseCard = {
   tagKeys: string[];
   year?: string;
   image: string;
+  /** Phone screenshots shown instead of a photo (own products). */
+  phones?: string[];
   imageClass?: string;
   imageProps?: { referrerPolicy?: 'no-referrer' };
   bg: string; // frame colour behind the image
@@ -19,6 +21,19 @@ type CaseCard = {
 };
 
 const cases: CaseCard[] = [
+  {
+    path: '/cases/fozguide',
+    titleKey: 'cases.fozguide.title',
+    descKey: 'cases.fozguide.desc',
+    tagKeys: ['cases.fozguide.tag1', 'cases.fozguide.tag2'],
+    year: '2026',
+    image: '/media/fozguide/home.jpg',
+    phones: ['/media/fozguide/passaporte.jpg', '/media/fozguide/home.jpg', '/media/fozguide/roteiros.jpg'],
+    bg: 'bg-stone-200',
+    accent: 'text-stone-700 border-stone-300 bg-white/60',
+    hover: 'group-hover:text-stone-500',
+    icon: MapTrifold,
+  },
   {
     path: '/cases/repassa',
     titleKey: 'cases.repassa.title',
@@ -74,7 +89,22 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
 
   const frame = (
     <div className={`relative overflow-hidden rounded-[1.5rem] ${c.bg} ${panel ? 'h-full' : 'aspect-[16/10]'}`}>
-      {/* Wrapper fades the photo in once loaded; the img itself owns the slow hover zoom. */}
+      {c.phones ? (
+        // Own product: real screens in phone frames instead of a photo.
+        <div className="absolute inset-0 flex items-center justify-center gap-[4%] px-[6%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]">
+          {c.phones.map((src, i) => (
+            <div
+              key={src}
+              className={`w-[26%] rounded-[1.4rem] bg-slate-950 p-[5px] shadow-xl shadow-stone-900/25 ${
+                i === 1 ? 'w-[29%] z-10' : i === 0 ? 'translate-y-[10%] -rotate-[4deg]' : 'translate-y-[10%] rotate-[4deg]'
+              }`}
+            >
+              <img src={src} alt="" loading="lazy" className="w-full aspect-[390/844] object-cover object-top rounded-[1.1rem]" />
+            </div>
+          ))}
+        </div>
+      ) : (
+      /* Wrapper fades the photo in once loaded; the img itself owns the slow hover zoom. */
       <div className={`img-reveal absolute inset-0 ${loaded ? 'loaded' : ''}`}>
         <img
           ref={(el) => {
@@ -89,6 +119,7 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
           className={`h-full w-full object-cover opacity-90 transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03] ${c.imageClass ?? ''}`}
         />
       </div>
+      )}
       <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[1.5rem]" />
       <span className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
         <Icon />

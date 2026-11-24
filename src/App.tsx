@@ -13,6 +13,7 @@ import { Explorations } from './pages/Explorations';
 import { OffScreen } from './pages/OffScreen';
 import { Testimonials } from './sections/Testimonials';
 import { CaseRepassa } from './pages/cases/CaseRepassa';
+import { CaseFozguide } from './pages/cases/CaseFozguide';
 import { CaseFavoritas } from './pages/cases/CaseFavoritas';
 import { CasePesquisaContabil } from './pages/cases/CasePesquisaContabil';
 import { NotFound } from './pages/NotFound';
@@ -40,6 +41,7 @@ function App() {
                 <Route path="/mentoria" element={<SectionPage><Mentoring /></SectionPage>} />
                 <Route path="/recomendacoes" element={<SectionPage><Testimonials /></SectionPage>} />
                 <Route path="/contato" element={<Navigate to="/" replace />} />
+                <Route path="/cases/fozguide" element={<CaseFozguide />} />
                 <Route path="/cases/repassa" element={<CaseRepassa />} />
                 <Route path="/cases/favoritas" element={<CaseFavoritas />} />
                 <Route path="/cases/pesquisa-contabil" element={<CasePesquisaContabil />} />

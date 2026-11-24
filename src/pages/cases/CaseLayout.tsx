@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { useEffect, type ReactNode } from 'react';
 import { useT } from '../../i18n/LangContext';
 
-export type CaseSlug = 'repassa' | 'favoritas' | 'pesquisa-contabil';
+export type CaseSlug = 'fozguide' | 'repassa' | 'favoritas' | 'pesquisa-contabil';
 
 const sequence: { slug: CaseSlug; path: string; nameKey: string }[] = [
+  { slug: 'fozguide', path: '/cases/fozguide', nameKey: 'casename.fozguide' },
   { slug: 'repassa', path: '/cases/repassa', nameKey: 'casename.repassa' },
   { slug: 'favoritas', path: '/cases/favoritas', nameKey: 'casename.favoritas' },
   { slug: 'pesquisa-contabil', path: '/cases/pesquisa-contabil', nameKey: 'casename.contabil' },
