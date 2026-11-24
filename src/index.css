@@ -196,6 +196,33 @@
   @keyframes quoteFade { from { opacity: 0; } to { opacity: 1; } }
 }
 
+/* Recommendation auto-advance ring inside the "next" button. */
+.ring-progress {
+  stroke-dasharray: var(--ring);
+  stroke-dashoffset: var(--ring);
+  animation: ringFill var(--dur) linear forwards;
+}
+.ring-paused .ring-progress {
+  animation-play-state: paused;
+}
+@keyframes ringFill {
+  to { stroke-dashoffset: 0; }
+}
+/* Arrow slides in from the side it travelled, so the click feels answered. */
+.arrow-in-right { animation: arrowInRight 320ms var(--ease-out); }
+.arrow-in-left { animation: arrowInLeft 320ms var(--ease-out); }
+@keyframes arrowInRight {
+  from { transform: translateX(-14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes arrowInLeft {
+  from { transform: translateX(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow-in-right, .arrow-in-left { animation: none; }
+}
+
 /* Page entrance when switching menu items */
 .page-enter {
   animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);

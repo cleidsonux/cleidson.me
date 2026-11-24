@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { LinkedinLogo, ArrowUpRight, ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 import { testimonialsData } from '../data/testimonials';
 import { SectionHeader } from '../components/SectionHeader';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Time on screen scales with reading length: ~45ms per character, at least 6s. */
+const readingMs = (text: string) => Math.max(6000, text.length * 45);
+const RING = 2 * Math.PI * 18;
 
 /**
  * Spotlight layout: one recommendation at a time, set large in serif,
@@ -21,10 +25,40 @@ export function Testimonials() {
   const person = testimonialsData[active];
   const text = person.text[lang].replace(/^["“]|["”]$/g, '');
 
-  const go = (delta: number) => setActive((i) => (i + delta + total) % total);
+  // Direction of the last change — drives which arrow plays its nudge.
+  const [dir, setDir] = useState<1 | -1>(1);
+  // Auto-advance pauses while the pointer or focus is inside, or the tab is hidden.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const paused = hovered || focused || hidden;
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
+  const go = (delta: 1 | -1) => {
+    setDir(delta);
+    setActive((i) => (i + delta + total) % total);
+  };
+  const pick = (i: number) => {
+    setDir(i >= active ? 1 : -1);
+    setActive(i);
+  };
 
   return (
-    <section id="recomendacoes" className="flex flex-col lg:h-[calc(100svh-7rem)]">
+    <section
+      id="recomendacoes"
+      className="flex flex-col lg:h-[calc(100svh-7rem)]"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
+    >
       {/* Header + count */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 shrink-0">
         <SectionHeader
@@ -70,25 +104,53 @@ export function Testimonials() {
 
           {/* Pager */}
           <div className="mt-6 pt-5 border-t border-stone-200 flex items-center justify-between shrink-0">
-            <span className="font-mono text-xs tabular-nums text-stone-500">
-              {pad(active + 1)} <span className="text-stone-300">/</span> {pad(total)}
+            <span className="flex items-center gap-3 font-mono text-xs tabular-nums text-stone-500">
+              <span>
+                {pad(active + 1)} <span className="text-stone-300">/</span> {pad(total)}
+              </span>
+              <span className={`text-[10px] uppercase tracking-[0.18em] transition-opacity duration-200 ${paused ? 'opacity-100' : 'opacity-0'}`}>
+                {t('recomendacoes.paused')}
+              </span>
             </span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={t('casenav.prev')}
-                className="press w-10 h-10 rounded-full border border-stone-300 flex items-center justify-center text-slate-700 hover:border-slate-900 hover:text-slate-900"
+                className="press group w-11 h-11 rounded-full border border-stone-300 flex items-center justify-center text-slate-700 hover:border-slate-900 hover:text-slate-900 overflow-hidden"
               >
-                <ArrowLeft weight="bold" className="text-sm" />
+                <span key={dir === -1 ? active : 'prev'} className={dir === -1 ? 'arrow-in-left' : ''}>
+                  <ArrowLeft weight="bold" className="text-sm transition-transform duration-200 group-hover:-translate-x-0.5" />
+                </span>
               </button>
               <button
                 type="button"
                 onClick={() => go(1)}
                 aria-label={t('casenav.next')}
-                className="press w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center hover:bg-slate-800"
+                className={`press group relative w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center hover:bg-slate-800 overflow-hidden ${
+                  paused ? 'ring-paused' : ''
+                }`}
               >
-                <ArrowRight weight="bold" className="text-sm" />
+                {/* Progress ring — fills over the quote's reading time, then advances. */}
+                <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90" aria-hidden>
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="2" />
+                  <circle
+                    key={active}
+                    cx="22"
+                    cy="22"
+                    r="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    className="ring-progress"
+                    style={{ '--ring': RING, '--dur': `${readingMs(text)}ms` } as CSSProperties}
+                    onAnimationEnd={() => go(1)}
+                  />
+                </svg>
+                <span key={dir === 1 ? active : 'next'} className={`relative ${dir === 1 ? 'arrow-in-right' : ''}`}>
+                  <ArrowRight weight="bold" className="text-sm transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
               </button>
             </div>
           </div>
@@ -102,7 +164,7 @@ export function Testimonials() {
               <li key={p.name}>
                 <button
                   type="button"
-                  onClick={() => setActive(i)}
+                  onClick={() => pick(i)}
                   aria-current={isActive ? 'true' : undefined}
                   className={`press-soft w-full flex items-baseline gap-3 px-4 py-2.5 [@media(max-height:820px)]:py-1.5 rounded-2xl text-left ${
                     isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-stone-200/50'
