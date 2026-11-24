@@ -1,5 +1,7 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import type React from 'react';
+import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
+import { SectionHeader } from '../components/SectionHeader';
 
 const topicKeys = [
   'mentoring.topic1',
@@ -12,54 +14,57 @@ const topicKeys = [
 
 export function Mentoring() {
   const { t } = useT();
+
+  // "3 designers mentorados" → big numeral + the rest of the phrase.
+  const stat = t('mentoring.stat');
+  const match = stat.match(/^(\d+)\s+(.*)$/);
+  const statNumber = match?.[1];
+  const statText = match?.[2] ?? stat;
+
   return (
-    <section id="mentoria" className="py-20 md:py-24 reveal">
-      <div className="max-w-3xl">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-600 block mb-5">
-          {t('mentoring.label')}
-        </span>
-
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 leading-[1.05]">
-          {t('mentoring.headline.part1')}{' '}
-          <span className="text-slate-400 font-light italic">{t('mentoring.headline.part2')}</span>
-        </h2>
-
-        <p className="text-slate-500 mt-6 text-base md:text-lg leading-relaxed max-w-2xl">
-          {t('mentoring.description')}
-        </p>
-
-        {/* Quiet inline stat */}
-        <div className="mt-10 flex items-center gap-3 text-xs font-mono text-slate-400 uppercase tracking-widest">
-          <span className="text-slate-900 text-sm font-bold normal-case tracking-tight font-sans">
-            {t('mentoring.stat')}
-          </span>
-          <span className="h-px w-8 bg-slate-300" />
-          <span>{t('mentoring.period')}</span>
-        </div>
-
-        {/* Topic pills — outlined, not filled */}
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {topicKeys.map((key) => (
-            <li
-              key={key}
-              className="text-xs px-3 py-1.5 rounded-full border border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900 transition-colors"
-            >
-              {t(key)}
-            </li>
-          ))}
-        </ul>
-
-        {/* CTA — plain text link */}
+    <section id="mentoria" className="mb-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+      <div className="lg:col-span-7 reveal">
+        <SectionHeader
+          label={t('mentoring.label')}
+          title={t('mentoring.headline.part1')}
+          accent={t('mentoring.headline.part2')}
+          description={t('mentoring.description')}
+        />
         <a
           href="https://wa.me/5545991249512?text=Oi%20Cleidson%2C%20queria%20conversar%20sobre%20mentoria"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 mt-10 text-sm font-medium text-slate-700 hover:text-emerald-600 transition-colors group"
+          className="press mt-10 inline-flex items-center gap-2 pl-4 pr-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 group"
         >
-          <span>{t('mentoring.cta')}</span>
-          <ArrowRight weight="bold" className="text-sm group-hover:translate-x-1 transition-transform" />
+          <WhatsappLogo weight="bold" className="text-base" />
+          {t('mentoring.cta')}
+          <ArrowRight weight="bold" className="text-xs group-hover:translate-x-0.5 transition-transform" />
         </a>
       </div>
+
+      <aside className="lg:col-span-5 rounded-[2rem] border border-stone-200 bg-white/70 backdrop-blur-sm p-8 shadow-sm reveal-group">
+        <div className="reveal-item flex items-end gap-4 pb-6 border-b border-stone-200" style={{ '--i': 0 } as React.CSSProperties}>
+          {statNumber && (
+            <span className="font-serif italic text-7xl leading-[0.8] text-slate-900">{statNumber}</span>
+          )}
+          <span className="flex flex-col pb-1">
+            <span className="text-sm font-semibold text-slate-900">{statText}</span>
+            <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-stone-500 mt-1">{t('mentoring.period')}</span>
+          </span>
+        </div>
+        <ul className="mt-2">
+          {topicKeys.map((key, idx) => (
+            <li
+              key={key}
+              className="reveal-item flex items-baseline gap-4 py-3 border-b border-stone-200/70 last:border-0"
+              style={{ '--i': idx + 1 } as React.CSSProperties}
+            >
+              <span className="font-mono text-[11px] text-stone-400 w-5 shrink-0">0{idx + 1}</span>
+              <span className="text-sm text-slate-700">{t(key)}</span>
+            </li>
+          ))}
+        </ul>
+      </aside>
     </section>
   );
 }

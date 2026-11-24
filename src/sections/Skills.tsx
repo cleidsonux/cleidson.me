@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { Fragment } from 'react';
 import { useT } from '../i18n/LangContext';
 
 const tools = [
@@ -18,46 +18,24 @@ const tools = [
   'B2B SaaS',
 ];
 
+/** Running strip of tools, like a book's running header. Pauses on hover. */
 export function Skills() {
   const { t } = useT();
 
   return (
-    <section id="skills" className="max-w-5xl mx-auto mb-24">
-      <div className="flex items-center gap-4 mb-4 pl-2">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 shrink-0">
-          {t('skills.title')}
-        </span>
-        <span className="h-px flex-1 bg-slate-200" />
-      </div>
-
-      <div
-        className="overflow-hidden py-2 group"
-        style={{
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-          maskImage:
-            'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-        }}
-      >
-        <motion.div
-          className="flex w-max gap-4"
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{
-            duration: 30,
-            repeat: Infinity,
-            ease: 'linear',
-            repeatType: 'loop',
-          }}
-        >
-          {[...tools, ...tools].map((name, i) => (
-            <span
-              key={i}
-              className="text-sm font-medium text-slate-600 px-6 py-2 shrink-0 whitespace-nowrap"
-            >
-              {name}
-            </span>
+    <section id="skills" className="mb-24 md:mb-32 border-y border-stone-300/70 py-5 flex items-center gap-6">
+      <span className="hidden sm:block text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500 shrink-0">
+        {t('skills.title')}
+      </span>
+      <div className="tools-carousel flex-1 min-w-0">
+        <div className="tools-track items-center">
+          {[...tools, ...tools].map((name, idx) => (
+            <Fragment key={idx}>
+              <span className="text-base font-medium text-slate-700 whitespace-nowrap">{name}</span>
+              <span aria-hidden className="font-serif italic text-emerald-600/70 text-lg">✦</span>
+            </Fragment>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

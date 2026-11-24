@@ -30,17 +30,18 @@ export const TestimonialsColumn = ({ className, testimonials, duration = 10 }: P
           ease: 'linear',
           repeatType: 'loop',
         }}
-        className="flex flex-col gap-6 pb-6 bg-white"
+        className="flex flex-col gap-6 pb-6"
       >
         {[...new Array(2)].map((_, index) => (
           <React.Fragment key={index}>
             {testimonials.map(({ text, image, initials, gradient, name, role }, i) => (
               <div
                 key={i}
-                className="p-10 rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-900/10 max-w-xs w-full"
+                className="relative p-8 rounded-3xl border border-stone-200 bg-white/80 shadow-sm max-w-xs w-full"
               >
-                <div className="text-slate-700 leading-relaxed">{text}</div>
-                <div className="flex items-center gap-2 mt-5">
+                <span aria-hidden className="block font-serif italic text-5xl leading-none text-emerald-600/60 -mb-2">“</span>
+                <div className="text-[15px] text-slate-700 leading-relaxed">{text}</div>
+                <div className="flex items-center gap-3 mt-6 pt-5 border-t border-stone-200/80">
                   {image ? (
                     <img
                       src={image}
@@ -68,8 +69,8 @@ export const TestimonialsColumn = ({ className, testimonials, duration = 10 }: P
                     </div>
                   )}
                   <div className="flex flex-col">
-                    <div className="font-medium tracking-tight leading-5 text-slate-900">{name}</div>
-                    <div className="leading-5 opacity-60 tracking-tight text-slate-600">{role}</div>
+                    <div className="text-sm font-semibold tracking-tight leading-5 text-slate-900">{name}</div>
+                    <div className="text-xs leading-5 text-stone-500">{role}</div>
                   </div>
                 </div>
               </div>

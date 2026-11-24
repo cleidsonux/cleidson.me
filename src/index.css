@@ -243,22 +243,10 @@
   }
 }
 
-/* CMD+K palette */
-.cmdk-overlay {
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
+/* CMD+K palette — opened from the keyboard, so it appears instantly (no animation). */
 .cmdk-overlay.open {
   opacity: 1;
   visibility: visible;
-}
-.cmdk-modal {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
-  transform: scale(0.95);
-  opacity: 0;
-}
-.cmdk-overlay.open .cmdk-modal {
-  transform: scale(1);
-  opacity: 1;
 }
 .cmdk-item {
   cursor: pointer;
@@ -305,6 +293,9 @@
 }
 .tools-carousel:hover .tools-track {
   animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools-track { animation: none; }
 }
 @keyframes tools-scroll {
   from { transform: translateX(0); }
