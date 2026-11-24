@@ -6,8 +6,8 @@ import { SectionHeader } from '../components/SectionHeader';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Time on screen scales with reading length: ~45ms per character, at least 6s. */
-const readingMs = (text: string) => Math.max(6000, text.length * 45);
+/** Each recommendation stays on screen this long before advancing. */
+const AUTO_MS = 3000;
 const RING = 2 * Math.PI * 18;
 
 /**
@@ -27,11 +27,10 @@ export function Testimonials() {
 
   // Direction of the last change — drives which arrow plays its nudge.
   const [dir, setDir] = useState<1 | -1>(1);
-  // Auto-advance pauses while the pointer or focus is inside, or the tab is hidden.
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
+  // Auto-advance only pauses while the tab is hidden. (The section fills the
+  // viewport, so pausing on hover/focus would keep it paused almost always.)
   const [hidden, setHidden] = useState(false);
-  const paused = hovered || focused || hidden;
+  const paused = hidden;
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.hidden);
@@ -49,16 +48,7 @@ export function Testimonials() {
   };
 
   return (
-    <section
-      id="recomendacoes"
-      className="flex flex-col lg:h-[calc(100svh-7rem)]"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-      }}
-    >
+    <section id="recomendacoes" className="flex flex-col lg:h-[calc(100svh-7rem)]">
       {/* Header + count */}
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 shrink-0">
         <SectionHeader
@@ -104,13 +94,8 @@ export function Testimonials() {
 
           {/* Pager */}
           <div className="mt-6 pt-5 border-t border-stone-200 flex items-center justify-between shrink-0">
-            <span className="flex items-center gap-3 font-mono text-xs tabular-nums text-stone-500">
-              <span>
-                {pad(active + 1)} <span className="text-stone-300">/</span> {pad(total)}
-              </span>
-              <span className={`text-[10px] uppercase tracking-[0.18em] transition-opacity duration-200 ${paused ? 'opacity-100' : 'opacity-0'}`}>
-                {t('recomendacoes.paused')}
-              </span>
+            <span className="font-mono text-xs tabular-nums text-stone-500">
+              {pad(active + 1)} <span className="text-stone-300">/</span> {pad(total)}
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -144,7 +129,7 @@ export function Testimonials() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     className="ring-progress"
-                    style={{ '--ring': RING, '--dur': `${readingMs(text)}ms` } as CSSProperties}
+                    style={{ '--ring': RING, '--dur': `${AUTO_MS}ms` } as CSSProperties}
                     onAnimationEnd={() => go(1)}
                   />
                 </svg>
