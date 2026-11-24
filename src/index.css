@@ -236,6 +236,17 @@
   .arrow-in-right, .arrow-in-left { animation: none; }
 }
 
+/* Explorations sketch: connectors drift slowly, like data flowing. */
+.sketch-flow {
+  animation: sketchFlow 6s linear infinite;
+}
+@keyframes sketchFlow {
+  to { stroke-dashoffset: -48; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch-flow { animation: none; }
+}
+
 /* Page entrance when switching menu items */
 .page-enter {
   animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);

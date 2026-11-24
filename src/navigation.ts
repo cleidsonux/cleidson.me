@@ -4,6 +4,7 @@ import {
   Briefcase,
   ChatCircleText,
   Quotes,
+  Flask,
   type IconProps,
 } from '@phosphor-icons/react';
 
@@ -13,6 +14,7 @@ export type NavItem = { path: string; labelKey: string; icon: ComponentType<Icon
 export const navItems: NavItem[] = [
   { path: '/', labelKey: 'nav.home', icon: House },
   { path: '/cases', labelKey: 'nav.cases', icon: Briefcase },
+  { path: '/exploracoes', labelKey: 'nav.explore', icon: Flask },
   { path: '/mentoria', labelKey: 'mentoring.label', icon: ChatCircleText },
   { path: '/recomendacoes', labelKey: 'nav.recomendacoes', icon: Quotes },
 ];
