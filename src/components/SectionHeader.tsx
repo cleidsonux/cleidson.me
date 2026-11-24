@@ -10,6 +10,7 @@ export function SectionHeader({
   accent,
   description,
   tone = 'light',
+  size = 'default',
   className = '',
 }: {
   label: string;
@@ -17,19 +18,21 @@ export function SectionHeader({
   accent?: ReactNode;
   description?: ReactNode;
   tone?: 'light' | 'dark';
+  /** `compact` for pages that must fit the viewport. */
+  size?: 'default' | 'compact';
   className?: string;
 }) {
   const dark = tone === 'dark';
   return (
     <div className={className}>
-      <div className="flex items-center gap-2.5 mb-6">
+      <div className={`flex items-center gap-2.5 ${size === 'compact' ? 'mb-4' : 'mb-6'}`}>
         <span className={`w-1.5 h-1.5 rounded-full ${dark ? 'bg-emerald-400' : 'bg-emerald-600'}`} />
         <span className={`text-[11px] font-mono uppercase tracking-[0.18em] ${dark ? 'text-emerald-300' : 'text-emerald-700'}`}>
           {label}
         </span>
       </div>
       <h2
-        className={`text-4xl md:text-6xl font-semibold tracking-tight leading-[1.02] text-balance ${
+        className={`${size === 'compact' ? 'text-4xl md:text-5xl' : 'text-4xl md:text-6xl'} font-semibold tracking-tight leading-[1.02] text-balance ${
           dark ? 'text-white' : 'text-slate-900'
         }`}
       >
@@ -44,7 +47,7 @@ export function SectionHeader({
         )}
       </h2>
       {description && (
-        <p className={`mt-6 text-base md:text-lg leading-relaxed max-w-xl ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
+        <p className={`${size === 'compact' ? 'mt-4' : 'mt-6'} text-base md:text-lg leading-relaxed max-w-xl ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
           {description}
         </p>
       )}

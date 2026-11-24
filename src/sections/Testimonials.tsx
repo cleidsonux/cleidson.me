@@ -1,36 +1,18 @@
 import { useState } from 'react';
 import { LinkedinLogo, ArrowUpRight, ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
-import { testimonialsData, type TestimonialData } from '../data/testimonials';
+import { testimonialsData } from '../data/testimonials';
 import { SectionHeader } from '../components/SectionHeader';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Profile photo with an initials fallback (LinkedIn's CDN often blocks hotlinks). */
-function Avatar({ person, size }: { person: TestimonialData; size: 'sm' | 'lg' }) {
-  const [failed, setFailed] = useState(false);
-  const box = size === 'lg' ? 'w-12 h-12 text-sm' : 'w-8 h-8 text-[10px]';
-  if (!person.image || failed) {
-    return (
-      <span className={`${box} shrink-0 rounded-full bg-slate-900 text-white font-semibold flex items-center justify-center`}>
-        {person.initials}
-      </span>
-    );
-  }
-  return (
-    <img
-      src={person.image}
-      alt=""
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={`${box} shrink-0 rounded-full object-cover bg-stone-200 grayscale`}
-    />
-  );
-}
-
 /**
  * Spotlight layout: one recommendation at a time, set large in serif,
- * with the full list of people alongside to pick from.
+ * with the list of people alongside to pick from.
+ *
+ * On desktop the whole section fits the viewport (no page scroll):
+ * SectionPage adds 4rem top + 3rem bottom padding, so the section takes
+ * the remaining height and the quote/list share it.
  */
 export function Testimonials() {
   const { t, lang } = useT();
@@ -42,17 +24,18 @@ export function Testimonials() {
   const go = (delta: number) => setActive((i) => (i + delta + total) % total);
 
   return (
-    <section id="recomendacoes" className="mb-12">
+    <section id="recomendacoes" className="flex flex-col lg:h-[calc(100svh-7rem)]">
       {/* Header + count */}
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 reveal">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 shrink-0">
         <SectionHeader
+          size="compact"
           label={t('recomendacoes.label')}
           title={t('recomendacoes.title')}
           description={t('recomendacoes.subtitle')}
         />
         <div className="flex items-end gap-4 shrink-0">
-          <span className="font-serif italic text-8xl leading-[0.75] text-slate-900">{pad(total)}</span>
-          <span className="flex flex-col gap-2 pb-1">
+          <span className="font-serif italic text-7xl leading-[0.75] text-slate-900">{pad(total)}</span>
+          <span className="flex flex-col gap-2 pb-0.5">
             <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500 max-w-[10rem]">
               {t('recomendacoes.count')}
             </span>
@@ -69,26 +52,24 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+      <div className="mt-8 lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Spotlight quote */}
-        <figure className="lg:col-span-8 relative flex flex-col rounded-[2rem] border border-stone-200 bg-white/70 backdrop-blur-sm p-8 md:p-12 shadow-sm min-h-[26rem]">
+        <figure className="lg:col-span-8 lg:min-h-0 flex flex-col rounded-[2rem] border border-stone-200 bg-white/70 backdrop-blur-sm p-8 md:p-10 shadow-sm">
           {/* key → remount so each quote eases in */}
-          <div key={active} className="quote-in relative flex-1 flex flex-col">
-            <span aria-hidden className="block font-serif italic text-7xl leading-[0.6] h-8 text-stone-300 select-none">“</span>
-            <blockquote className="font-serif text-2xl md:text-[2rem] leading-[1.3] text-slate-900 text-pretty">
+          <div key={active} className="quote-in flex-1 min-h-0 flex flex-col">
+            <span aria-hidden className="block font-serif italic text-6xl leading-[0.6] h-7 text-stone-300 select-none">“</span>
+            <blockquote className="font-serif text-2xl md:text-[1.75rem] [@media(max-height:820px)]:text-[1.4rem] leading-[1.32] text-slate-900 text-pretty">
               {text}
             </blockquote>
-            <figcaption className="mt-auto pt-10 flex items-center gap-4">
-              <Avatar person={person} size="lg" />
-              <span className="flex flex-col">
-                <span className="text-base font-semibold text-slate-900">{person.name}</span>
-                <span className="text-sm text-stone-500">{person.role[lang]}</span>
-              </span>
+            <figcaption className="mt-auto pt-8 flex items-center gap-3">
+              <span className="h-px w-8 bg-slate-900" />
+              <span className="text-base font-semibold text-slate-900">{person.name}</span>
+              <span className="text-sm text-stone-500 truncate">{person.role[lang]}</span>
             </figcaption>
           </div>
 
           {/* Pager */}
-          <div className="relative mt-8 pt-6 border-t border-stone-200 flex items-center justify-between">
+          <div className="mt-6 pt-5 border-t border-stone-200 flex items-center justify-between shrink-0">
             <span className="font-mono text-xs tabular-nums text-stone-500">
               {pad(active + 1)} <span className="text-stone-300">/</span> {pad(total)}
             </span>
@@ -114,7 +95,7 @@ export function Testimonials() {
         </figure>
 
         {/* People list */}
-        <ol className="lg:col-span-4 rounded-[2rem] border border-stone-200 bg-white/40 p-3 flex flex-col">
+        <ol className="lg:col-span-4 lg:min-h-0 rounded-[2rem] border border-stone-200 bg-white/40 p-3 flex flex-col justify-between">
           {testimonialsData.map((p, i) => {
             const isActive = i === active;
             return (
@@ -123,12 +104,11 @@ export function Testimonials() {
                   type="button"
                   onClick={() => setActive(i)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`press-soft w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-left ${
+                  className={`press-soft w-full flex items-baseline gap-3 px-4 py-2.5 [@media(max-height:820px)]:py-1.5 rounded-2xl text-left ${
                     isActive ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-stone-200/50'
                   }`}
                 >
-                  <span className={`font-mono text-[10px] w-5 shrink-0 ${isActive ? 'text-stone-400' : 'text-stone-400'}`}>{pad(i + 1)}</span>
-                  <Avatar person={p} size="sm" />
+                  <span className="font-mono text-[10px] w-5 shrink-0 text-stone-400">{pad(i + 1)}</span>
                   <span className="flex flex-col min-w-0">
                     <span className="text-sm font-medium truncate">{p.name}</span>
                     <span className={`text-xs truncate ${isActive ? 'text-stone-400' : 'text-stone-500'}`}>{p.role[lang]}</span>
