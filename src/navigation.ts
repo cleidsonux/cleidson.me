@@ -1,8 +1,6 @@
 import type { ComponentType } from 'react';
 import {
   House,
-  Sparkle,
-  FileText,
   Briefcase,
   ChatCircleText,
   Quotes,
@@ -15,8 +13,6 @@ export type NavItem = { path: string; labelKey: string; icon: ComponentType<Icon
 /** Each menu item is its own page. */
 export const navItems: NavItem[] = [
   { path: '/', labelKey: 'nav.home', icon: House },
-  { path: '/habilidades', labelKey: 'nav.skills', icon: Sparkle },
-  { path: '/processo', labelKey: 'nav.manifesto', icon: FileText },
   { path: '/cases', labelKey: 'nav.cases', icon: Briefcase },
   { path: '/mentoria', labelKey: 'mentoring.label', icon: ChatCircleText },
   { path: '/recomendacoes', labelKey: 'nav.recomendacoes', icon: Quotes },

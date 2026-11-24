@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LangProvider, useT } from './i18n/LangContext';
 import { Sidebar } from './components/Sidebar';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -35,9 +35,9 @@ function App() {
           <div className="lg:pl-72 min-w-0 flex flex-col min-h-screen">
             <div className="flex-1 overflow-x-hidden">
               <Routes>
-                <Route path="/" element={<SectionPage><Hero /></SectionPage>} />
-                <Route path="/habilidades" element={<SectionPage><Skills /></SectionPage>} />
-                <Route path="/processo" element={<SectionPage><Manifesto /></SectionPage>} />
+                <Route path="/" element={<SectionPage><Hero /><Skills /><Manifesto /></SectionPage>} />
+                <Route path="/habilidades" element={<Navigate to="/" replace />} />
+                <Route path="/processo" element={<Navigate to="/" replace />} />
                 <Route path="/cases" element={<SectionPage><Cases /></SectionPage>} />
                 <Route path="/mentoria" element={<SectionPage><Mentoring /></SectionPage>} />
                 <Route path="/recomendacoes" element={<SectionPage><Testimonials /></SectionPage>} />
