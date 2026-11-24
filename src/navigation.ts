@@ -4,7 +4,6 @@ import {
   Briefcase,
   ChatCircleText,
   Quotes,
-  EnvelopeSimple,
   type IconProps,
 } from '@phosphor-icons/react';
 
@@ -16,7 +15,6 @@ export const navItems: NavItem[] = [
   { path: '/cases', labelKey: 'nav.cases', icon: Briefcase },
   { path: '/mentoria', labelKey: 'mentoring.label', icon: ChatCircleText },
   { path: '/recomendacoes', labelKey: 'nav.recomendacoes', icon: Quotes },
-  { path: '/contato', labelKey: 'nav.contact', icon: EnvelopeSimple },
 ];
 
 export const caseItems = [

@@ -11,7 +11,6 @@ import { Manifesto } from './sections/Manifesto';
 import { Cases } from './sections/Cases';
 import { Mentoring } from './sections/Mentoring';
 import { Testimonials } from './sections/Testimonials';
-import { Contact } from './sections/Contact';
 import { CaseRepassa } from './pages/cases/CaseRepassa';
 import { CaseFavoritas } from './pages/cases/CaseFavoritas';
 import { CasePesquisaContabil } from './pages/cases/CasePesquisaContabil';
@@ -36,7 +35,7 @@ function App() {
                 <Route path="/cases" element={<Cases />} />
                 <Route path="/mentoria" element={<SectionPage><Mentoring /></SectionPage>} />
                 <Route path="/recomendacoes" element={<SectionPage><Testimonials /></SectionPage>} />
-                <Route path="/contato" element={<SectionPage><Contact /></SectionPage>} />
+                <Route path="/contato" element={<Navigate to="/" replace />} />
                 <Route path="/cases/repassa" element={<CaseRepassa />} />
                 <Route path="/cases/favoritas" element={<CaseFavoritas />} />
                 <Route path="/cases/pesquisa-contabil" element={<CasePesquisaContabil />} />
