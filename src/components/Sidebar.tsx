@@ -57,7 +57,7 @@ function SidebarContent({
       {/* Search / command palette */}
       <button
         onClick={onOpenCmd}
-        className="mt-6 flex items-center justify-between w-full px-3 py-2 rounded-lg border border-slate-200 bg-white/70 text-sm text-slate-400 hover:text-slate-600 hover:border-slate-300 transition-colors"
+        className="mt-6 flex items-center justify-between w-full px-3 py-2 rounded-lg border border-stone-300/70 bg-white/60 text-sm text-slate-400 hover:text-slate-600 hover:border-stone-400 transition-colors"
       >
         <span>{t('cmdk.placeholder')}</span>
         <span className="flex items-center gap-0.5 text-[11px] font-mono border border-slate-200 rounded px-1.5 py-0.5">
@@ -78,7 +78,7 @@ function SidebarContent({
                   onClick={onNavigate}
                   aria-current={pathname === path ? 'page' : isActive ? 'true' : undefined}
                   className={`relative flex items-center gap-3 px-3 py-2 rounded-lg text-sm press-soft ${
-                    isActive ? 'text-white font-medium' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    isActive ? 'text-white font-medium' : 'text-slate-600 hover:text-slate-900 hover:bg-stone-200/60'
                   }`}
                 >
                   {/* One shared highlight slides between items instead of jumping. */}
@@ -94,7 +94,7 @@ function SidebarContent({
                 </Link>
 
                 {path === '/cases' && (
-                  <ul className="mt-0.5 mb-1 ml-5 pl-3 border-l border-slate-200 space-y-0.5">
+                  <ul className="mt-0.5 mb-1 ml-5 pl-3 border-l border-stone-300/70 space-y-0.5">
                     {caseItems.map((c) => {
                       const caseActive = pathname === c.path;
                       return (
@@ -105,8 +105,8 @@ function SidebarContent({
                             aria-current={caseActive ? 'page' : undefined}
                             className={`block px-3 py-1.5 rounded-md text-[13px] press-soft ${
                               caseActive
-                                ? 'text-slate-900 font-semibold bg-slate-100'
-                                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                                ? 'text-slate-900 font-semibold bg-stone-200/60'
+                                : 'text-slate-500 hover:text-slate-900 hover:bg-stone-200/40'
                             }`}
                           >
                             {t(c.nameKey)}
@@ -123,7 +123,7 @@ function SidebarContent({
       </nav>
 
       {/* Footer */}
-      <div className="pt-5 mt-4 border-t border-slate-200 space-y-4">
+      <div className="pt-5 mt-4 border-t border-stone-300/70 space-y-4">
         <div className="flex items-center gap-2">
           <a
             href="https://wa.me/5545991249512"
@@ -137,7 +137,7 @@ function SidebarContent({
           <a
             href="mailto:cleidson.ux@gmail.com"
             aria-label="Email"
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 press"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-stone-200/60 text-slate-600 hover:bg-stone-200 press"
           >
             <EnvelopeSimple weight="bold" />
           </a>
@@ -146,7 +146,7 @@ function SidebarContent({
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-blue-50 press"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-stone-200/60 text-slate-600 hover:bg-blue-50 press"
           >
             <LinkedinLogo weight="bold" />
           </a>
@@ -212,7 +212,7 @@ export function Sidebar() {
           onClick={() => setDrawerOpen(true)}
           aria-label={t('nav.menu')}
           aria-expanded={drawerOpen}
-          className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-700 transition-colors"
+          className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-stone-200/60 text-slate-700 transition-colors"
         >
           <List weight="bold" className="text-xl" />
         </button>
@@ -232,7 +232,7 @@ export function Sidebar() {
         <button
           onClick={() => setDrawerOpen(false)}
           aria-label="Fechar"
-          className="absolute top-5 right-4 w-9 h-9 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-500"
+          className="absolute top-5 right-4 w-9 h-9 flex items-center justify-center rounded-full hover:bg-stone-200/60 text-slate-500"
         >
           <X weight="bold" />
         </button>

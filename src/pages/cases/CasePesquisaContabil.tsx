@@ -11,34 +11,34 @@ export function CasePesquisaContabil() {
     <CaseLayout current="pesquisa-contabil">
       <header className="space-y-6 mb-16">
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="px-3 py-1 bg-violet-50 text-violet-600 text-[10px] font-bold uppercase tracking-widest rounded-full border border-violet-100">{c.tag1}</span>
-          <span className="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-widest rounded-full border border-slate-200">{c.tag2}</span>
+          <span className="px-3 py-1 bg-violet-50 text-violet-600 text-[10px] font-mono uppercase tracking-[0.16em] rounded-full border border-violet-100">{c.tag1}</span>
+          <span className="px-3 py-1 bg-white/60 text-stone-600 text-[10px] font-mono uppercase tracking-[0.16em] rounded-full border border-stone-200">{c.tag2}</span>
           <span className="text-slate-400 text-xs font-mono">{c.period}</span>
         </div>
-        <h1 className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-5xl md:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.0] text-balance">
           {c.titlePart1} <br />
-          <span className="text-violet-600">{c.titlePart2}</span>
+          <span className="font-serif italic font-normal tracking-normal text-violet-600">{c.titlePart2}</span>
         </h1>
         <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
       </header>
 
-      <div className="aspect-[21/9] bg-gradient-to-br from-violet-950 via-slate-900 to-violet-950 rounded-[2.5rem] overflow-hidden border border-slate-200 relative flex items-center justify-center shadow-xl mb-20">
+      <div className="aspect-[21/9] bg-gradient-to-br from-violet-950 via-slate-900 to-violet-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
         <img src="https://www.lafscontabilidade.com.br/blog/wp-content/uploads/2020/02/contabilidade-completa-940x414.png" alt="" className="w-full h-full object-cover object-center opacity-60" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(76,29,149,0.4) 0%, rgba(15,23,42,0.6) 100%)' }} />
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-violet-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
-            <span className="text-white text-3xl font-bold block">{c.coverHeadline}</span>
+            <span className="text-white text-3xl md:text-4xl font-serif italic block">{c.coverHeadline}</span>
             <span className="text-slate-300 text-sm">{c.coverSub}</span>
           </div>
         </div>
       </div>
 
-      <div className="grid md:grid-cols-12 gap-12 text-slate-700 leading-relaxed">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-12 text-slate-700 text-[17px] leading-relaxed">
         <div className="md:col-span-8 space-y-14">
 
           <section className="space-y-4 reveal">
-            <h2 className="text-2xl font-bold text-slate-900 underline decoration-violet-500 decoration-4 underline-offset-8">{c.s1Title}</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s1Title}</h2>
             <p>{c.s1P1}</p>
             <p><strong>{c.s1P2Label}</strong> {c.s1P2}</p>
             <p><strong>{c.s1P3Label}</strong> {c.s1P3}</p>
@@ -54,7 +54,7 @@ export function CasePesquisaContabil() {
           </section>
 
           <section className="space-y-6 reveal">
-            <h2 className="text-2xl font-bold text-slate-900 underline decoration-violet-500 decoration-4 underline-offset-8">{c.s2Title}</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s2Title}</h2>
             <p>{c.s2P1}</p>
             <div className="grid grid-cols-3 gap-4 mt-4">
               {c.s2Items.map((item, i) => {
@@ -72,9 +72,9 @@ export function CasePesquisaContabil() {
           </section>
 
           <section className="space-y-10 reveal">
-            <h2 className="text-2xl font-bold text-slate-900 underline decoration-violet-500 decoration-4 underline-offset-8">{c.s3Title}</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s3Title}</h2>
             {c.temas.map((t) => (
-              <div key={t.n} className="border border-slate-200 rounded-3xl overflow-hidden">
+              <div key={t.n} className="border border-stone-200 rounded-3xl overflow-hidden">
                 <div className="bg-violet-900 px-6 py-4 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-white text-xs font-bold">{t.n}</span>
@@ -99,10 +99,10 @@ export function CasePesquisaContabil() {
           </section>
 
           <section className="space-y-6 reveal">
-            <h2 className="text-2xl font-bold text-slate-900 underline decoration-violet-500 decoration-4 underline-offset-8">{c.s4Title}</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s4Title}</h2>
             <div className="space-y-3">
               {c.priorities.map((p, i) => (
-                <div key={p.n} className="flex gap-4 items-start p-4 bg-white border border-slate-200 rounded-2xl">
+                <div key={p.n} className="flex gap-4 items-start p-4 bg-white/70 border border-stone-200 rounded-2xl">
                   <span className={`w-8 h-8 rounded-full text-white flex items-center justify-center text-sm font-bold shrink-0 ${i === 0 || i === 1 ? 'bg-violet-600' : i === 2 ? 'bg-violet-500' : 'bg-violet-400'}`}>{p.n}</span>
                   <div>
                     <p className="font-bold text-slate-800 text-sm">{p.title}</p>
@@ -114,7 +114,7 @@ export function CasePesquisaContabil() {
           </section>
 
           <section className="space-y-5 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-violet-600">{c.s5Label}</span>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-violet-700"><span className="w-1.5 h-1.5 rounded-full bg-violet-600" />{c.s5Label}</span>
             <h2 className="text-2xl font-bold text-slate-900 leading-snug">{c.s5Title}</h2>
             <div className="p-5 bg-violet-50 border border-violet-100 rounded-2xl">
               <div className="flex gap-3">
@@ -140,10 +140,10 @@ export function CasePesquisaContabil() {
         </div>
 
         <aside className="md:col-span-4 space-y-6">
-          <div className="p-6 bg-slate-900 text-white rounded-[2rem] sticky top-8 space-y-6">
+          <div className="p-6 bg-slate-950 text-white rounded-[2rem] sticky top-8 shadow-xl shadow-stone-900/15 space-y-6">
             <div>
               <h3 className="text-[10px] font-mono text-violet-400 uppercase tracking-widest mb-3 flex items-center gap-2"><Lightbulb weight="fill" /> {c.sideStrategicLabel}</h3>
-              <p className="text-sm text-slate-300 leading-relaxed italic">{c.sideStrategic}</p>
+              <p className="font-serif text-base italic text-slate-300 leading-relaxed">{c.sideStrategic}</p>
             </div>
             <hr className="border-slate-700" />
             <div>

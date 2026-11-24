@@ -27,44 +27,43 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
   const next = idx < sequence.length - 1 ? sequence[idx + 1] : null;
 
   return (
-      <div className="max-w-4xl mx-auto px-6 pt-10 lg:pt-16 pb-12">
-        <Link to="/cases" className="mb-14 inline-flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors group text-sm">
-          <ArrowLeft className="group-hover:-translate-x-1 transition-transform" /> {t('casenav.all')}
-        </Link>
-        <article className="animate-hero">
-          {children}
-        </article>
+    <div className="page-enter max-w-5xl mx-auto px-6 lg:px-12 pt-10 lg:pt-16 pb-16">
+      <Link
+        to="/cases"
+        className="press mb-14 inline-flex items-center gap-2 pl-3 pr-4 py-2 rounded-full border border-stone-300 bg-white/50 text-sm text-slate-600 hover:text-slate-900 hover:border-slate-400 group"
+      >
+        <ArrowLeft weight="bold" className="text-xs group-hover:-translate-x-0.5 transition-transform" /> {t('casenav.all')}
+      </Link>
 
-        {/* Case-to-case navigation */}
-        <nav className="mt-20 pt-10 border-t border-slate-100 grid grid-cols-2 gap-4 items-center">
-          <div>
-            {prev && (
-              <Link to={prev.path} className="group inline-flex items-center gap-3 text-left">
-                <ArrowLeft className="text-slate-400 group-hover:-translate-x-1 group-hover:text-slate-900 transition-all shrink-0" />
-                <span className="flex flex-col">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">{t('casenav.prev')}</span>
-                  <span className="text-sm font-bold text-slate-900">{t(prev.nameKey)}</span>
-                </span>
-              </Link>
-            )}
-          </div>
-          <div className="flex justify-end">
-            {next && (
-              <Link to={next.path} className="group inline-flex items-center gap-3 text-right">
-                <span className="flex flex-col">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">{t('casenav.next')}</span>
-                  <span className="text-sm font-bold text-slate-900">{t(next.nameKey)}</span>
-                </span>
-                <ArrowRight className="text-slate-400 group-hover:translate-x-1 group-hover:text-slate-900 transition-all shrink-0" />
-              </Link>
-            )}
-          </div>
-          <div className="col-span-2 flex justify-center pt-6 border-t border-slate-100">
-            <Link to="/cases" className="text-xs font-mono uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors">
-              {t('casenav.all')}
-            </Link>
-          </div>
-        </nav>
-      </div>
+      <article className="animate-hero">{children}</article>
+
+      {/* Case-to-case navigation */}
+      <nav className="mt-24 pt-10 border-t border-stone-300/70 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {prev ? (
+          <Link
+            to={prev.path}
+            className="press group flex flex-col gap-3 p-6 rounded-[1.5rem] border border-stone-200 bg-white/60 hover:bg-white/80 hover:border-stone-300"
+          >
+            <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500">
+              <ArrowLeft weight="bold" className="group-hover:-translate-x-0.5 transition-transform" /> {t('casenav.prev')}
+            </span>
+            <span className="font-serif italic text-2xl text-slate-900">{t(prev.nameKey)}</span>
+          </Link>
+        ) : (
+          <span className="hidden sm:block" />
+        )}
+        {next && (
+          <Link
+            to={next.path}
+            className="press group flex flex-col items-end text-right gap-3 p-6 rounded-[1.5rem] border border-stone-200 bg-white/60 hover:bg-white/80 hover:border-stone-300"
+          >
+            <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500">
+              {t('casenav.next')} <ArrowRight weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
+            </span>
+            <span className="font-serif italic text-2xl text-slate-900">{t(next.nameKey)}</span>
+          </Link>
+        )}
+      </nav>
+    </div>
   );
 }

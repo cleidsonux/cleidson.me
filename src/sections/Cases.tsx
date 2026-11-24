@@ -71,7 +71,6 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
   const Icon = c.icon;
   const panel = size === 'panel';
   const [loaded, setLoaded] = useState(false);
-  const counter = `${String(index + 1).padStart(2, '0')} / ${String(cases.length).padStart(2, '0')}`;
 
   const frame = (
     <div className={`relative overflow-hidden rounded-[1.5rem] ${c.bg} ${panel ? 'h-full' : 'aspect-[16/10]'}`}>
@@ -100,7 +99,7 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
   const text = (
     <div className={`flex flex-col ${panel ? 'h-full justify-between py-4 pl-4 pr-2' : 'p-6 pt-5'}`}>
       <div>
-        <span className="font-mono text-xs tracking-widest text-slate-400">{counter}</span>
+        <span className="font-serif italic text-3xl leading-none text-stone-400">{String(index + 1).padStart(2, '0')}</span>
         <div className={`flex flex-wrap items-center gap-2 ${panel ? 'mt-10' : 'mt-3'} mb-4`}>
           {c.tagKeys.map((k) => (
             <span key={k} className={`text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded border ${c.accent}`}>
@@ -188,15 +187,18 @@ function HorizontalCases() {
       <div className="sticky top-0 h-screen overflow-hidden flex flex-col">
         <header className="flex items-end justify-between px-10 pt-8 pb-5">
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">{t('cases.portfolio')}</span>
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">{t('cases.title')}</h2>
+            <span className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+              {t('cases.portfolio')}
+            </span>
+            <h2 className="text-3xl font-semibold text-slate-900 tracking-tight mt-2">{t('cases.title')}</h2>
           </div>
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
+            <span className="flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
               <ArrowDown className={`transition-opacity ${active === cases.length - 1 ? 'opacity-0' : ''}`} />
               {String(active + 1).padStart(2, '0')} / {String(cases.length).padStart(2, '0')}
             </span>
-            <div className="w-32 h-px bg-slate-300/70 overflow-hidden">
+            <div className="w-32 h-px bg-stone-300 overflow-hidden">
               <div ref={barRef} className="h-full bg-slate-900 origin-left" style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
@@ -225,8 +227,11 @@ function StackedCases() {
   const { t } = useT();
   return (
     <section className="px-6 pt-10 pb-12 max-w-3xl mx-auto">
-      <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">{t('cases.portfolio')}</span>
-      <h2 className="text-2xl font-bold text-slate-900 tracking-tight mt-1 mb-8">{t('cases.title')}</h2>
+      <span className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+        {t('cases.portfolio')}
+      </span>
+      <h2 className="text-4xl font-semibold text-slate-900 tracking-tight mt-3 mb-10">{t('cases.title')}</h2>
       <div className="flex flex-col gap-6">
         {cases.map((c, i) => (
           <Card key={c.path} c={c} index={i} size="stack" />

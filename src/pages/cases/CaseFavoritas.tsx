@@ -11,16 +11,16 @@ export function CaseFavoritas() {
     <CaseLayout current="favoritas">
       <header className="space-y-6 mb-16">
         <div className="flex items-center gap-3 flex-wrap">
-          <span className="px-3 py-1 bg-rose-50 text-rose-700 text-[10px] font-bold uppercase tracking-widest rounded-full border border-rose-100">{c.tag1}</span>
-          <span className="px-3 py-1 bg-slate-100 text-slate-500 text-[10px] font-bold uppercase tracking-widest rounded-full border border-slate-200">{c.tag2}</span>
+          <span className="px-3 py-1 bg-rose-50 text-rose-700 text-[10px] font-mono uppercase tracking-[0.16em] rounded-full border border-rose-100">{c.tag1}</span>
+          <span className="px-3 py-1 bg-white/60 text-stone-600 text-[10px] font-mono uppercase tracking-[0.16em] rounded-full border border-stone-200">{c.tag2}</span>
           <span className="text-slate-400 text-xs font-mono">{c.period}</span>
         </div>
-        <h1 className="text-5xl md:text-7xl font-bold text-slate-900 tracking-tight leading-[1.05]">
+        <h1 className="text-5xl md:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.0] text-balance">
           {c.titlePart1}<br />
-          <span className="text-rose-600 whitespace-pre-line">{c.titlePart2}</span>
+          <span className="font-serif italic font-normal tracking-normal text-rose-600 whitespace-pre-line">{c.titlePart2}</span>
         </h1>
-        <p className="text-xl text-slate-500 max-w-2xl leading-relaxed">{c.hero}</p>
-        <div className="flex flex-wrap gap-x-8 gap-y-3 pt-2 border-t border-slate-100">
+        <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
+        <div className="flex flex-wrap gap-x-10 gap-y-4 pt-6 border-t border-stone-300/70">
           {c.meta.map((m) => (
             <div key={m.label}>
               <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 block">{m.label}</span>
@@ -30,36 +30,36 @@ export function CaseFavoritas() {
         </div>
       </header>
 
-      <div className="aspect-[21/9] bg-gradient-to-br from-rose-950 via-slate-900 to-rose-950 rounded-[2.5rem] overflow-hidden border border-slate-200 relative flex items-center justify-center shadow-xl mb-20">
+      <div className="aspect-[21/9] bg-gradient-to-br from-rose-950 via-slate-900 to-rose-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
         <img src="/media/Favoritas/Blog-TAMANHO-PADRAO-1.png" alt="Favoritas" className="w-full h-full object-cover object-top opacity-80" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(136,19,55,0.4) 0%, rgba(15,23,42,0.55) 100%)' }} />
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-rose-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
-            <span className="text-white text-3xl font-bold block">{c.coverHeadline}</span>
+            <span className="text-white text-3xl md:text-4xl font-serif italic block">{c.coverHeadline}</span>
             <span className="text-slate-300 text-sm">{c.coverSub}</span>
           </div>
         </div>
       </div>
 
-      <div className="grid md:grid-cols-12 gap-14 text-slate-700 leading-relaxed">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-14 text-slate-700 text-[17px] leading-relaxed">
         <div className="md:col-span-8 space-y-16">
 
           <section className="space-y-5 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s1Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s1Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s1Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s1Title}</h2>
             <p>{c.s1P1}</p>
             <p>{c.s1P2}</p>
             <p>{c.s1P3}</p>
-            <div className="p-6 bg-slate-50 border-l-4 border-rose-400 rounded-r-2xl">
+            <div className="p-6 bg-stone-100/70 border-l-4 border-rose-400 rounded-r-2xl">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 block mb-2">{c.s1HmwLabel}</span>
-              <p className="text-lg font-medium italic text-slate-700">{c.s1Hmw}</p>
+              <p className="font-serif text-2xl italic text-slate-800 leading-snug">{c.s1Hmw}</p>
             </div>
           </section>
 
           <section className="space-y-5 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s2Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s2Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s2Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s2Title}</h2>
             <p>{c.s2P1}</p>
             <p>{c.s2P2}</p>
             <div className="grid sm:grid-cols-3 gap-4 mt-2">
@@ -67,7 +67,7 @@ export function CaseFavoritas() {
                 const icons = [FlowArrow, Desktop, Storefront];
                 const Icon = icons[i];
                 return (
-                  <div key={i} className="p-4 bg-white border border-slate-200 rounded-2xl text-center">
+                  <div key={i} className="p-4 bg-white/70 border border-stone-200 rounded-2xl text-center">
                     <Icon weight="fill" className="text-rose-500 text-2xl mb-2 block mx-auto" />
                     <span className="text-xs font-semibold text-slate-700 block">{item.title}</span>
                     <span className="text-xs text-slate-400">{item.text}</span>
@@ -78,11 +78,11 @@ export function CaseFavoritas() {
           </section>
 
           <section className="space-y-6 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s3Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s3Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s3Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s3Title}</h2>
             <p>{c.s3P1}</p>
 
-            <div className="rounded-2xl border border-slate-200 overflow-hidden">
+            <div className="rounded-2xl border border-stone-200 overflow-hidden">
               <div className="p-5 bg-rose-50 border-b border-rose-100">
                 <div className="flex items-start gap-4">
                   <span className="w-7 h-7 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
@@ -92,8 +92,8 @@ export function CaseFavoritas() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-center justify-center py-1 bg-white border-b border-slate-100"><ArrowDown className="text-rose-300 text-lg" /></div>
-              <div className="p-5 bg-white border-b border-slate-100">
+              <div className="flex items-center justify-center py-1 bg-white/70 border-b border-stone-200/70"><ArrowDown className="text-rose-300 text-lg" /></div>
+              <div className="p-5 bg-white/70 border-b border-stone-200/70">
                 <div className="flex items-start gap-4">
                   <span className="w-7 h-7 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
                   <div className="w-full">
@@ -101,7 +101,7 @@ export function CaseFavoritas() {
                     <p className="text-xs text-slate-500 mb-3">{c.s3Step2P}</p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {c.s3Params.map((p) => (
-                        <div key={p} className="p-2 bg-slate-50 rounded-xl text-center">
+                        <div key={p} className="p-2 bg-stone-100/70 rounded-xl text-center">
                           <span className="text-[10px] font-mono text-slate-500 block leading-tight">{p}</span>
                         </div>
                       ))}
@@ -109,8 +109,8 @@ export function CaseFavoritas() {
                   </div>
                 </div>
               </div>
-              <div className="flex items-center justify-center py-1 bg-white border-b border-slate-100"><ArrowDown className="text-rose-300 text-lg" /></div>
-              <div className="p-5 bg-white border-b border-slate-100">
+              <div className="flex items-center justify-center py-1 bg-white/70 border-b border-stone-200/70"><ArrowDown className="text-rose-300 text-lg" /></div>
+              <div className="p-5 bg-white/70 border-b border-stone-200/70">
                 <div className="flex items-start gap-4">
                   <span className="w-7 h-7 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
                   <div className="w-full">
@@ -122,11 +122,11 @@ export function CaseFavoritas() {
                       ))}
                       <span className="text-[10px] font-mono text-slate-400 flex items-center">{c.s3Arrow}</span>
                     </div>
-                    <div className="p-3 bg-slate-50 rounded-xl text-xs text-slate-500 font-mono">{c.s3Example}</div>
+                    <div className="p-3 bg-stone-100/70 rounded-xl text-xs text-slate-500 font-mono">{c.s3Example}</div>
                   </div>
                 </div>
               </div>
-              <div className="flex items-center justify-center py-1 bg-white border-b border-slate-100"><ArrowDown className="text-rose-300 text-lg" /></div>
+              <div className="flex items-center justify-center py-1 bg-white/70 border-b border-stone-200/70"><ArrowDown className="text-rose-300 text-lg" /></div>
               <div className="p-5 bg-rose-50">
                 <div className="flex items-start gap-4">
                   <span className="w-7 h-7 rounded-full bg-slate-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
@@ -140,12 +140,12 @@ export function CaseFavoritas() {
           </section>
 
           <section className="space-y-6 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s4Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s4Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s4Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s4Title}</h2>
             <p>{c.s4P1}</p>
             <div className="grid sm:grid-cols-2 gap-3">
               {['Desktop.png', 'Desktop2.png', 'Desktop3.png', 'Desktop4.png'].map((name) => (
-                <div key={name} className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                <div key={name} className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
                   <img src={`/media/Favoritas/${name}`} alt={name} className="w-full object-cover object-top" />
                 </div>
               ))}
@@ -162,12 +162,12 @@ export function CaseFavoritas() {
           </section>
 
           <section className="space-y-6 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s5Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s5Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s5Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s5Title}</h2>
             <p>{c.s5P1}</p>
             <div className="grid sm:grid-cols-3 gap-3">
               {['Desktop9.png', 'Desktop10.png', 'Desktop13png.png'].map((name) => (
-                <div key={name} className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                <div key={name} className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
                   <img src={`/media/Favoritas/${name}`} alt={name} className="w-full object-cover object-top" />
                 </div>
               ))}
@@ -177,8 +177,8 @@ export function CaseFavoritas() {
 
           {/* Resultados */}
           <section className="space-y-6 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s6Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s6Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s6Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s6Title}</h2>
             <p>{c.s6P1}</p>
             <div className="grid grid-cols-2 gap-4 mt-2">
               <div className="p-6 bg-slate-900 text-white rounded-2xl">
@@ -194,7 +194,7 @@ export function CaseFavoritas() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {c.s6Kpis.map((kpi, i) => (
-                <div key={i} className="p-4 bg-white border border-slate-200 rounded-2xl text-center">
+                <div key={i} className="p-4 bg-white/70 border border-stone-200 rounded-2xl text-center">
                   <span className={`text-2xl font-bold block ${i === 2 ? 'text-rose-600' : 'text-slate-900'}`}>{kpi.value}</span>
                   <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mt-1">{kpi.label}</span>
                 </div>
@@ -213,8 +213,8 @@ export function CaseFavoritas() {
 
           {/* Decisões de Arquitetura */}
           <section className="space-y-5 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s7Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s7Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s7Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s7Title}</h2>
             <div className="grid sm:grid-cols-2 gap-5 mt-2">
               {c.s7Decisions.map((d, i) => {
                 const icons = [LockKey, SlidersHorizontal, UploadSimple, Star];
@@ -234,8 +234,8 @@ export function CaseFavoritas() {
 
           {/* Aprendizados */}
           <section className="space-y-5 reveal">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-rose-600">{c.s8Label}</span>
-            <h2 className="text-3xl font-bold text-slate-900 leading-snug">{c.s8Title}</h2>
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s8Label}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s8Title}</h2>
             <p>{c.s8P1}</p>
             <p>{c.s8P2}</p>
             <div className="space-y-4">
@@ -260,10 +260,10 @@ export function CaseFavoritas() {
         </div>
 
         <aside className="md:col-span-4 space-y-6">
-          <div className="p-6 bg-slate-900 text-white rounded-[2rem] sticky top-8 space-y-6">
+          <div className="p-6 bg-slate-950 text-white rounded-[2rem] sticky top-8 shadow-xl shadow-stone-900/15 space-y-6">
             <div>
               <h3 className="text-[10px] font-mono text-rose-400 uppercase tracking-widest mb-3 flex items-center gap-2"><Lightbulb weight="fill" /> {c.sideStrategicLabel}</h3>
-              <p className="text-sm text-slate-300 leading-relaxed italic">{c.sideStrategic}</p>
+              <p className="font-serif text-base italic text-slate-300 leading-relaxed">{c.sideStrategic}</p>
             </div>
             <hr className="border-slate-700" />
             <div>
