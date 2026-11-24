@@ -180,13 +180,7 @@ export function Explorations() {
     <div className="page-enter max-w-6xl mx-auto px-6 lg:px-12 pt-10 lg:pt-16 pb-16 grid grid-cols-1 lg:grid-cols-[13rem_minmax(0,1fr)] gap-10 lg:gap-14">
       {/* Side menu */}
       <aside className="lg:sticky lg:top-10 lg:self-start">
-        <span className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-slate-900">
-          <span className="w-1.5 h-1.5 rounded-full bg-slate-900" />
-          {t('explore.label')}
-        </span>
-        <p className="mt-3 text-sm text-stone-500 leading-relaxed">{t('explore.description')}</p>
-
-        <div className="mt-8 text-[10px] font-mono uppercase tracking-[0.18em] text-stone-400">{t('article.list')}</div>
+        <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-400">{t('article.list')}</div>
         <ol className="mt-3 space-y-1">
           {articles.map((a, i) => {
             const isOpen = a.slug === article.slug;
