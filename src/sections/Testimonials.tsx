@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { LinkedinLogo, ArrowUpRight, ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { LinkedinLogo, ArrowUpRight, ArrowLeft, ArrowRight, Pause, Play } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 import { testimonialsData } from '../data/testimonials';
 import { SectionHeader } from '../components/SectionHeader';
@@ -30,7 +30,9 @@ export function Testimonials() {
   // Auto-advance only pauses while the tab is hidden. (The section fills the
   // viewport, so pausing on hover/focus would keep it paused almost always.)
   const [hidden, setHidden] = useState(false);
-  const paused = hidden;
+  // The visitor can stop it to read at their own pace.
+  const [userPaused, setUserPaused] = useState(false);
+  const paused = hidden || userPaused;
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.hidden);
@@ -98,6 +100,19 @@ export function Testimonials() {
               {pad(active + 1)} <span className="text-stone-300">/</span> {pad(total)}
             </span>
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setUserPaused((v) => !v)}
+                aria-pressed={userPaused}
+                className="press inline-flex items-center gap-2 h-11 pl-3.5 pr-4 rounded-full border border-stone-300 text-sm font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900"
+              >
+                {/* Icons crossfade in place so the button doesn't jump */}
+                <span className="relative w-3.5 h-3.5">
+                  <Pause weight="fill" className={`absolute inset-0 text-sm icon-swap ${userPaused ? 'icon-off' : ''}`} />
+                  <Play weight="fill" className={`absolute inset-0 text-sm icon-swap ${userPaused ? '' : 'icon-off'}`} />
+                </span>
+                <span className="w-14 text-left">{userPaused ? t('recomendacoes.resume') : t('recomendacoes.pause')}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => go(-1)}
