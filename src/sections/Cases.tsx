@@ -12,9 +12,9 @@ type CaseCard = {
   image: string;
   imageClass?: string;
   imageProps?: { referrerPolicy?: 'no-referrer' };
-  bg: string; // fallback/background tint behind the image
-  overlay: string; // gradient that keeps text readable
-  accent: string; // tag + hover colour
+  bg: string; // frame colour behind the image
+  accent: string; // tag colours
+  hover: string; // title hover colour
   icon: ComponentType<IconProps>;
 };
 
@@ -27,8 +27,8 @@ const cases: CaseCard[] = [
     year: '2026',
     image: '/media/repassa_capa.png',
     bg: 'bg-slate-900',
-    overlay: 'from-slate-950/90 via-slate-950/40',
-    accent: 'text-emerald-300 border-emerald-300/30 bg-emerald-400/10',
+    accent: 'text-emerald-700 border-emerald-200 bg-emerald-50',
+    hover: 'group-hover:text-emerald-700',
     icon: Robot,
   },
   {
@@ -39,8 +39,8 @@ const cases: CaseCard[] = [
     image: '/media/Favoritas/Blog-TAMANHO-PADRAO-1.png',
     imageClass: 'object-top',
     bg: 'bg-rose-950',
-    overlay: 'from-rose-950/90 via-rose-950/40',
-    accent: 'text-rose-200 border-rose-200/30 bg-rose-400/10',
+    accent: 'text-rose-700 border-rose-200 bg-rose-50',
+    hover: 'group-hover:text-rose-700',
     icon: Crown,
   },
   {
@@ -52,8 +52,8 @@ const cases: CaseCard[] = [
     image: 'https://akadseguros.com.br/content/uploads/2023/11/seguro-rcp-contador-1-1920x0-c-default.jpg',
     imageProps: { referrerPolicy: 'no-referrer' },
     bg: 'bg-violet-950',
-    overlay: 'from-violet-950/90 via-violet-950/40',
-    accent: 'text-violet-200 border-violet-200/30 bg-violet-400/10',
+    accent: 'text-violet-700 border-violet-200 bg-violet-50',
+    hover: 'group-hover:text-violet-700',
     icon: MagnifyingGlass,
   },
 ];
@@ -62,54 +62,75 @@ const hideOnError = (e: React.SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.display = 'none';
 };
 
-/** Full-bleed card: image fills the card, text sits on a gradient at the bottom. */
+/**
+ * Split card: text on a light surface, photo framed in the case colour.
+ * `panel` is the full-height desktop version, `stack` the mobile one.
+ */
 function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 'stack' }) {
   const { t } = useT();
   const Icon = c.icon;
   const panel = size === 'panel';
+  const counter = `${String(index + 1).padStart(2, '0')} / ${String(cases.length).padStart(2, '0')}`;
 
-  return (
-    <Link
-      to={c.path}
-      className={`group relative block overflow-hidden rounded-[2rem] ${c.bg} ${
-        panel ? 'h-full w-full' : 'aspect-[4/5] sm:aspect-[16/11]'
-      }`}
-    >
+  const frame = (
+    <div className={`relative overflow-hidden rounded-[1.5rem] ${c.bg} ${panel ? 'h-full' : 'aspect-[16/10]'}`}>
       <img
         src={c.image}
         alt=""
         {...c.imageProps}
         onError={hideOnError}
-        className={`absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04] ${c.imageClass ?? ''}`}
+        className={`absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03] ${c.imageClass ?? ''}`}
       />
-      <div className={`absolute inset-0 bg-gradient-to-t ${c.overlay} to-transparent`} />
+      <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[1.5rem]" />
+      <span className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
+        <Icon />
+      </span>
+    </div>
+  );
 
-      <div className="absolute top-6 left-6 right-6 flex items-center justify-between text-white/80">
-        <span className="font-mono text-xs tracking-widest">{String(index + 1).padStart(2, '0')} / {String(cases.length).padStart(2, '0')}</span>
-        <span className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/20">
-          <Icon />
-        </span>
-      </div>
-
-      <div className={`absolute inset-x-0 bottom-0 ${panel ? 'p-10 xl:p-14' : 'p-6 sm:p-8'}`}>
-        <div className="flex flex-wrap items-center gap-2 mb-4">
+  const text = (
+    <div className={`flex flex-col ${panel ? 'h-full justify-between py-4 pl-4 pr-2' : 'p-6 pt-5'}`}>
+      <div>
+        <span className="font-mono text-xs tracking-widest text-slate-400">{counter}</span>
+        <div className={`flex flex-wrap items-center gap-2 ${panel ? 'mt-10' : 'mt-3'} mb-4`}>
           {c.tagKeys.map((k) => (
             <span key={k} className={`text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded border ${c.accent}`}>
               {t(k)}
             </span>
           ))}
-          {c.year && <span className="text-[10px] font-mono uppercase text-white/50">{c.year}</span>}
+          {c.year && <span className="text-[10px] font-mono uppercase text-slate-400">{c.year}</span>}
         </div>
-        <h3 className={`font-bold text-white tracking-tight ${panel ? 'text-4xl xl:text-6xl max-w-3xl leading-[1.05]' : 'text-2xl'}`}>
+        <h3 className={`font-bold text-slate-900 tracking-tight transition-colors ${c.hover} ${panel ? 'text-3xl xl:text-5xl leading-[1.08]' : 'text-xl'}`}>
           {t(c.titleKey)}
         </h3>
-        <p className={`text-white/70 leading-relaxed mt-4 ${panel ? 'text-lg max-w-xl' : 'text-sm line-clamp-3'}`}>
+        <p className={`text-slate-500 leading-relaxed mt-4 ${panel ? 'text-base xl:text-lg' : 'text-sm line-clamp-3'}`}>
           {t(c.descKey)}
         </p>
-        <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white group-hover:gap-4 transition-all">
-          {t('cases.cta')} <ArrowRight />
-        </span>
       </div>
+      <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-slate-900 group-hover:gap-4 transition-all">
+        {t('cases.cta')} <ArrowRight />
+      </span>
+    </div>
+  );
+
+  return (
+    <Link
+      to={c.path}
+      className={`group block bg-white/70 backdrop-blur-sm border border-stone-200 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-stone-300 transition-all duration-500 ${
+        panel ? 'h-full p-4 grid grid-cols-12 gap-6' : 'p-3 overflow-hidden'
+      }`}
+    >
+      {panel ? (
+        <>
+          <div className="col-span-5">{text}</div>
+          <div className="col-span-7 min-h-0">{frame}</div>
+        </>
+      ) : (
+        <>
+          {frame}
+          {text}
+        </>
+      )}
     </Link>
   );
 }
