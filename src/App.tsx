@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { LangProvider, useT } from './i18n/LangContext';
+import { LangProvider } from './i18n/LangContext';
 import { Sidebar } from './components/Sidebar';
 import { ScrollToTop } from './components/ScrollToTop';
 import { NextPagePull } from './components/NextPagePull';
@@ -15,15 +15,6 @@ import { CaseRepassa } from './pages/cases/CaseRepassa';
 import { CaseFavoritas } from './pages/cases/CaseFavoritas';
 import { CasePesquisaContabil } from './pages/cases/CasePesquisaContabil';
 import { NotFound } from './pages/NotFound';
-
-function Copyright() {
-  const { t } = useT();
-  return (
-    <footer className="px-6 lg:px-12 py-8 border-t border-slate-200 text-center text-[10px] text-slate-400 font-mono">
-      {t('footer.copy').replace('{year}', String(new Date().getFullYear()))}
-    </footer>
-  );
-}
 
 function App() {
   return (
@@ -50,7 +41,6 @@ function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </div>
-            <Copyright />
           </div>
           <NextPagePull />
         </div>
