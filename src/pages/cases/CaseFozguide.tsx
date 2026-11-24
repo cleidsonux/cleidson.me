@@ -1,6 +1,6 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
-import { WifiSlash, Newspaper, ShoppingBag, Translate, ArrowUpRight, ArrowRight } from '@phosphor-icons/react';
+import { WifiSlash, Newspaper, ShoppingBag, Translate, ArrowUpRight, ArrowRight, Play } from '@phosphor-icons/react';
 import { CaseLayout } from './CaseLayout';
 import { useT } from '../../i18n/LangContext';
 import { caseFozguideContent } from '../../data/caseFozguideContent';
@@ -18,46 +18,55 @@ function Phone({ src, alt, className = '' }: { src: string; alt: string; classNa
   );
 }
 
-/** Center-phone demo flow: each step shows a screen, then a simulated tap
- *  where the user would touch to reach the next one. */
-const DEMO_MS = 2800;
-const demoSteps = [
-  { src: '/media/fozguide/home.jpg', tap: { x: '38%', y: '73%' } }, // "Roteiros" shortcut
-  { src: '/media/fozguide/roteiros.jpg', tap: { x: '50%', y: '44%' } }, // first itinerary
-  { src: '/media/fozguide/passaporte.jpg', tap: { x: '10%', y: '4%' } }, // back
-];
-
-function AppDemo({ alt }: { alt: string }) {
-  const [step, setStep] = useState(0);
+/**
+ * Cover: a real recording of the app being used (fozguide.com.br in an
+ * emulated iPhone), in one large phone. Plays only while on screen; with
+ * reduced motion it stays on the poster until the visitor presses play.
+ */
+function AppVideo({ label }: { label: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
-    const id = window.setInterval(() => {
-      if (!document.hidden) setStep((s) => (s + 1) % demoSteps.length);
-    }, DEMO_MS);
-    return () => window.clearInterval(id);
+    const video = ref.current;
+    if (!video) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
   }, []);
-  const tap = demoSteps[step].tap;
   return (
-    <div className="rounded-[2.2rem] bg-slate-950 p-[7px] shadow-2xl shadow-stone-900/30">
-      <div className="relative rounded-[1.8rem] overflow-hidden bg-white aspect-[390/844]">
-        {demoSteps.map((d, i) => {
-          const state = i === step ? 'is-active' : i === (step - 1 + demoSteps.length) % demoSteps.length ? 'is-prev' : '';
-          return (
-            <img
-              key={d.src}
-              src={d.src}
-              alt={i === step ? alt : ''}
-              aria-hidden={i !== step}
-              className={`demo-screen absolute inset-0 w-full h-full object-cover object-top ${state}`}
-            />
-          );
-        })}
-        {/* Simulated tap, just before the screen changes */}
-        <span
-          key={step}
-          aria-hidden
-          className="demo-tap absolute w-10 h-10 -ml-5 -mt-5 rounded-full"
-          style={{ left: tap.x, top: tap.y, '--tap-delay': `${DEMO_MS - 750}ms` } as CSSProperties}
+    <div className="relative w-full rounded-[2.6rem] bg-slate-950 p-[9px] shadow-[0_40px_80px_-20px_rgba(28,25,23,0.45)]">
+      <div className="relative rounded-[2.1rem] overflow-hidden bg-white aspect-[600/1298]">
+        <video
+          ref={ref}
+          src="/media/fozguide/demo.mp4"
+          poster="/media/fozguide/demo-poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={label}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          className="absolute inset-0 w-full h-full object-cover"
         />
+        {!playing && (
+          <button
+            type="button"
+            onClick={() => ref.current?.play()}
+            aria-label="Play"
+            className="press absolute inset-0 m-auto w-16 h-16 rounded-full bg-slate-950/80 text-white flex items-center justify-center backdrop-blur"
+          >
+            <Play weight="fill" className="text-xl" />
+          </button>
+        )}
       </div>
     </div>
   );
@@ -104,21 +113,15 @@ export function CaseFozguide() {
         </div>
       </header>
 
-      {/* Cover: three phones on a stone stage */}
-      <div className="relative rounded-[2rem] bg-stone-200/70 border border-stone-300/60 overflow-hidden mb-20 px-6 pt-12 md:pt-16 h-[26rem] md:h-[34rem]">
-        <div className="absolute inset-x-0 top-6 text-center text-[10px] font-mono uppercase tracking-[0.2em] text-stone-500">
-          fozguide.com.br
+      {/* Cover: the real app in use, one phone, full focus */}
+      <div className="relative rounded-[2rem] overflow-hidden mb-20 bg-stone-200/70 border border-stone-300/60 py-12 md:py-16 px-6">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.75),transparent_62%)]" />
+        <div className="relative mx-auto w-[min(78vw,20rem)]">
+          <AppVideo label={c.coverVideoLabel} />
         </div>
-        <div className="flex justify-center items-start gap-4 md:gap-8">
-          <div className="w-[34%] md:w-56 mt-16 md:mt-20 -rotate-[4deg]">
-            <Phone src={c.screens[1].src} alt={c.screens[1].caption} className="demo-float" />
-          </div>
-          <div className="w-[36%] md:w-60 z-10">
-            <AppDemo alt={c.screens[0].caption} />
-          </div>
-          <div className="w-[34%] md:w-56 mt-16 md:mt-20 rotate-[4deg]">
-            <Phone src={c.screens[4].src} alt={c.screens[4].caption} className="demo-float demo-float-late" />
-          </div>
+        <div className="relative mt-8 flex items-center justify-center gap-3 text-[10px] font-mono uppercase tracking-[0.2em] text-stone-500">
+          <span className="w-1.5 h-1.5 rounded-full bg-slate-900 animate-pulse" />
+          {c.coverCaption}
         </div>
       </div>
 

@@ -10,6 +10,8 @@ export type CaseFozguideContent = {
   titlePart2: string;
   hero: string;
   meta: { label: string; value: string }[];
+  coverCaption: string;
+  coverVideoLabel: string;
   // context
   s1Label: string;
   s1Title: string;
@@ -72,6 +74,8 @@ const shots = {
 
 export const caseFozguideContent: Record<Lang, CaseFozguideContent> = {
   pt: {
+    coverCaption: 'Gravação real · fozguide.com.br',
+    coverVideoLabel: 'Gravação do Fozguide em uso: boas-vindas, lugares, Cataratas e passaporte',
     tag1: 'Produto próprio',
     tag2: 'Fundador · Product Designer',
     period: '2026',
@@ -159,6 +163,8 @@ export const caseFozguideContent: Record<Lang, CaseFozguideContent> = {
     statusText: 'Em lançamento, com foco em engajamento, primeiros usuários e parcerias com o comércio local.',
   },
   en: {
+    coverCaption: 'Real recording · fozguide.com.br',
+    coverVideoLabel: 'Recording of Fozguide in use: welcome, places, the Falls and the passport',
     tag1: 'Own product',
     tag2: 'Founder · Product Designer',
     period: '2026',
@@ -246,6 +252,8 @@ export const caseFozguideContent: Record<Lang, CaseFozguideContent> = {
     statusText: 'Launching, focused on engagement, first users and partnerships with local businesses.',
   },
   es: {
+    coverCaption: 'Grabación real · fozguide.com.br',
+    coverVideoLabel: 'Grabación de Fozguide en uso: bienvenida, lugares, Cataratas y pasaporte',
     tag1: 'Producto propio',
     tag2: 'Fundador · Product Designer',
     period: '2026',
