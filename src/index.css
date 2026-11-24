@@ -101,6 +101,30 @@
   .page-enter { animation: none; }
 }
 
+/* Next-page pull: pill + page exit */
+.next-pull {
+  transition: opacity 0.25s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.next-pull-bob {
+  animation: nextBob 1.6s ease-in-out infinite;
+}
+@keyframes nextBob {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(2px); }
+}
+.page-content {
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.7, 0, 0.84, 0), filter 0.32s ease;
+}
+.page-leaving .page-content {
+  opacity: 0;
+  transform: translateY(-48px);
+  filter: blur(4px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-pull-bob { animation: none; }
+  .page-leaving .page-content { transform: none; filter: none; }
+}
+
 /* Mobile sidebar drawer */
 .sidebar-overlay {
   opacity: 0;

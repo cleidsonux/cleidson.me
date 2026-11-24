@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { LangProvider, useT } from './i18n/LangContext';
 import { Sidebar } from './components/Sidebar';
 import { ScrollToTop } from './components/ScrollToTop';
+import { NextPagePull } from './components/NextPagePull';
 import { SectionPage } from './pages/SectionPage';
 import { Hero } from './sections/Hero';
 import { Skills } from './sections/Skills';
@@ -33,7 +34,7 @@ function App() {
           <div aria-hidden className="paper-bg pointer-events-none fixed inset-0 z-0" />
           <Sidebar />
           {/* Content column: offset by the fixed sidebar on desktop */}
-          <div className="relative z-10 lg:pl-72 min-w-0 flex flex-col min-h-screen">
+          <div className="page-content relative z-10 lg:pl-72 min-w-0 flex flex-col min-h-screen">
             <div className="flex-1 overflow-x-clip">
               <Routes>
                 <Route path="/" element={<SectionPage><Hero /><Skills /><Manifesto /></SectionPage>} />
@@ -51,6 +52,7 @@ function App() {
             </div>
             <Copyright />
           </div>
+          <NextPagePull />
         </div>
       </BrowserRouter>
     </LangProvider>
