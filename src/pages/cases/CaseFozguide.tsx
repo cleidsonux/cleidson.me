@@ -1,3 +1,4 @@
+import { useEffect, useState, type CSSProperties } from 'react';
 import type React from 'react';
 import { WifiSlash, Newspaper, ShoppingBag, Translate, ArrowUpRight, ArrowRight } from '@phosphor-icons/react';
 import { CaseLayout } from './CaseLayout';
@@ -12,6 +13,51 @@ function Phone({ src, alt, className = '' }: { src: string; alt: string; classNa
     <div className={`rounded-[2.2rem] bg-slate-950 p-[7px] shadow-2xl shadow-stone-900/25 ${className}`}>
       <div className="relative rounded-[1.8rem] overflow-hidden bg-white aspect-[390/844]">
         <img src={src} alt={alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />
+      </div>
+    </div>
+  );
+}
+
+/** Center-phone demo flow: each step shows a screen, then a simulated tap
+ *  where the user would touch to reach the next one. */
+const DEMO_MS = 2800;
+const demoSteps = [
+  { src: '/media/fozguide/home.jpg', tap: { x: '38%', y: '73%' } }, // "Roteiros" shortcut
+  { src: '/media/fozguide/roteiros.jpg', tap: { x: '50%', y: '44%' } }, // first itinerary
+  { src: '/media/fozguide/passaporte.jpg', tap: { x: '10%', y: '4%' } }, // back
+];
+
+function AppDemo({ alt }: { alt: string }) {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (!document.hidden) setStep((s) => (s + 1) % demoSteps.length);
+    }, DEMO_MS);
+    return () => window.clearInterval(id);
+  }, []);
+  const tap = demoSteps[step].tap;
+  return (
+    <div className="rounded-[2.2rem] bg-slate-950 p-[7px] shadow-2xl shadow-stone-900/30">
+      <div className="relative rounded-[1.8rem] overflow-hidden bg-white aspect-[390/844]">
+        {demoSteps.map((d, i) => {
+          const state = i === step ? 'is-active' : i === (step - 1 + demoSteps.length) % demoSteps.length ? 'is-prev' : '';
+          return (
+            <img
+              key={d.src}
+              src={d.src}
+              alt={i === step ? alt : ''}
+              aria-hidden={i !== step}
+              className={`demo-screen absolute inset-0 w-full h-full object-cover object-top ${state}`}
+            />
+          );
+        })}
+        {/* Simulated tap, just before the screen changes */}
+        <span
+          key={step}
+          aria-hidden
+          className="demo-tap absolute w-10 h-10 -ml-5 -mt-5 rounded-full"
+          style={{ left: tap.x, top: tap.y, '--tap-delay': `${DEMO_MS - 750}ms` } as CSSProperties}
+        />
       </div>
     </div>
   );
@@ -64,9 +110,15 @@ export function CaseFozguide() {
           fozguide.com.br
         </div>
         <div className="flex justify-center items-start gap-4 md:gap-8">
-          <Phone src={c.screens[3].src} alt={c.screens[3].caption} className="w-[34%] md:w-56 mt-16 md:mt-20 -rotate-[4deg]" />
-          <Phone src={c.screens[0].src} alt={c.screens[0].caption} className="w-[36%] md:w-60 z-10" />
-          <Phone src={c.screens[2].src} alt={c.screens[2].caption} className="w-[34%] md:w-56 mt-16 md:mt-20 rotate-[4deg]" />
+          <div className="w-[34%] md:w-56 mt-16 md:mt-20 -rotate-[4deg]">
+            <Phone src={c.screens[1].src} alt={c.screens[1].caption} className="demo-float" />
+          </div>
+          <div className="w-[36%] md:w-60 z-10">
+            <AppDemo alt={c.screens[0].caption} />
+          </div>
+          <div className="w-[34%] md:w-56 mt-16 md:mt-20 rotate-[4deg]">
+            <Phone src={c.screens[4].src} alt={c.screens[4].caption} className="demo-float demo-float-late" />
+          </div>
         </div>
       </div>
 
