@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { EnvelopeSimple, LinkedinLogo, WhatsappLogo, Command, List, X } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
-import { navItems, caseItems, isNavActive } from '../navigation';
+import { navItems, isNavActive } from '../navigation';
 import { LangSwitcher } from './LangSwitcher';
 import { CmdK } from './CmdK';
 
@@ -93,29 +93,6 @@ function SidebarContent({
                   <span className="relative">{t(labelKey)}</span>
                 </Link>
 
-                {path === '/cases' && (
-                  <ul className="mt-0.5 mb-1 ml-5 pl-3 border-l border-stone-300/70 space-y-0.5">
-                    {caseItems.map((c) => {
-                      const caseActive = pathname === c.path;
-                      return (
-                        <li key={c.path}>
-                          <Link
-                            to={c.path}
-                            onClick={onNavigate}
-                            aria-current={caseActive ? 'page' : undefined}
-                            className={`block px-3 py-1.5 rounded-md text-[13px] press-soft ${
-                              caseActive
-                                ? 'text-slate-900 font-semibold bg-stone-200/60'
-                                : 'text-slate-500 hover:text-slate-900 hover:bg-stone-200/40'
-                            }`}
-                          >
-                            {t(c.nameKey)}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
               </li>
             );
           })}
