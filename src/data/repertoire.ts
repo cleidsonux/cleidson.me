@@ -16,7 +16,7 @@ export type Game = { title: string; platform: string; note: Note; example?: bool
 
 export const books: Book[] = [
   {
-    title: 'A Estranha Ideia do Yoda de Origami',
+    title: 'O Estranho Caso do Yoda de Origami',
     author: 'Tom Angleberger',
     note: {
       pt: 'Às vezes o melhor conselho vem do lugar mais improvável — até de um dedo de papel dobrado.',
