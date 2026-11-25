@@ -322,31 +322,50 @@
   .tab-panel { animation: none; }
 }
 
-.record-disc {
-  transform: translateX(12%);
-  transition: transform 500ms var(--ease-out);
+/* Music player: vinyl peeks out of the cover and spins while playing. */
+.vinyl {
+  transform: translateX(16%);
+  transition: transform 600ms var(--ease-out);
 }
-.record-sleeve {
-  transition: transform 300ms var(--ease-out);
+.vinyl.is-playing {
+  transform: translateX(30%);
+  animation: vinylSpin 3s linear infinite;
 }
-@media (hover: hover) and (pointer: fine) {
-  .record:hover .record-disc {
-    transform: translateX(34%);
-    animation: recordSpin 2.4s linear infinite;
-  }
-  .record:hover .record-sleeve { transform: translateX(-6%); }
-  .cartridge:hover > div { transform: translateY(-6px); }
+@keyframes vinylSpin {
+  from { transform: translateX(30%) rotate(0deg); }
+  to { transform: translateX(30%) rotate(360deg); }
+}
+.cover-in {
+  animation: coverPop 420ms var(--ease-out);
+}
+@keyframes coverPop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+/* Equalizer */
+.eq > span {
+  flex: 1;
+  background: currentColor;
+  border-radius: 1px;
+  animation: eqBar 900ms ease-in-out infinite;
+}
+.eq > span:nth-child(2) { animation-delay: -300ms; }
+.eq > span:nth-child(3) { animation-delay: -600ms; }
+@keyframes eqBar {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
 }
 .cartridge > div {
   transition: transform 220ms var(--ease-out);
 }
-@keyframes recordSpin {
-  from { transform: translateX(34%) rotate(0deg); }
-  to { transform: translateX(34%) rotate(360deg); }
+@media (hover: hover) and (pointer: fine) {
+  .cartridge:hover > div { transform: translateY(-6px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .record-disc, .record-sleeve, .cartridge > div { transition: none; }
-  .record:hover .record-disc { animation: none; }
+  .vinyl, .cartridge > div { transition: none; }
+  .vinyl.is-playing { animation: none; }
+  .cover-in { animation: none; }
+  .eq > span { animation: none; height: 60%; }
 }
 
 /* Page entrance when switching menu items */

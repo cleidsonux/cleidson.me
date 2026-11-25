@@ -11,8 +11,19 @@ import type { Lang } from '../i18n/translations';
 type Note = Record<Lang, string>;
 
 export type Book = { title: string; author: string; note: Note; cover?: string; example?: boolean };
-/** A track (song) — `note` is optional. */
-export type Album = { title: string; artist: string; note?: Note; example?: boolean };
+/** A track (song). Cover and 30s preview come from the iTunes Search API. */
+export type Album = {
+  title: string;
+  artist: string;
+  album?: string;
+  year?: string;
+  /** Full track length in ms */
+  duration?: number;
+  cover?: string;
+  preview?: string;
+  note?: Note;
+  example?: boolean;
+};
 export type Game = { title: string; platform: string; note: Note; example?: boolean };
 
 export const books: Book[] = [
@@ -69,10 +80,42 @@ export const books: Book[] = [
 ];
 
 export const albums: Album[] = [
-  { title: 'Elephant Gun', artist: 'Beirut' },
-  { title: 'Speed of Sound', artist: 'Coldplay' },
-  { title: 'Boredom', artist: 'Tyler, The Creator' },
-  { title: 'Café com Pão', artist: 'Maglore' },
+  {
+    title: 'Elephant Gun',
+    artist: 'Beirut',
+    album: 'Lon Gisland',
+    year: '2007',
+    duration: 348893,
+    cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1e/ff/1e/1eff1e85-1d3d-3c28-99e2-619713de3e03/656605368467.jpg/600x600bb.jpg',
+    preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/18/59/ac1859e0-02d3-29c7-0457-4af661102fbc/mzaf_1747570790202975469.plus.aac.p.m4a',
+  },
+  {
+    title: 'Speed of Sound',
+    artist: 'Coldplay',
+    album: 'X&Y',
+    year: '2005',
+    duration: 288393,
+    cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/0c/82/48/0c8248a8-4a5b-d30d-8056-f32d650d2fc9/190295978068.jpg/600x600bb.jpg',
+    preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/43/70/71437058-1d39-b12c-2b37-a1b14a5d26f0/mzaf_5970876114034094619.plus.aac.p.m4a',
+  },
+  {
+    title: 'Boredom',
+    artist: 'Tyler, The Creator',
+    album: 'Flower Boy',
+    year: '2017',
+    duration: 320730,
+    cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/fd/fd/8c/fdfd8c26-b8f9-4768-41d3-b24773250c65/886446605814.jpg/600x600bb.jpg',
+    preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/01/c6/a701c678-d42a-9fb2-0dab-b4df795b33be/mzaf_16988942496007806398.plus.aac.p.m4a',
+  },
+  {
+    title: 'Café com Pão',
+    artist: 'Maglore',
+    album: 'III',
+    year: '2015',
+    duration: 216850,
+    cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e1/ea/af/e1eaafa9-53b5-fd54-99bc-4de84ee2d1bb/7898324311147.jpg/600x600bb.jpg',
+    preview: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/bf/8c/64/bf8c6483-0148-5556-31ec-55b7147fc9c8/mzaf_10220790042911012990.plus.aac.p.m4a',
+  },
 ];
 
 export const games: Game[] = [

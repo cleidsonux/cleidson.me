@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Play, Pause, SkipBack, SkipForward } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 import { SectionHeader } from '../components/SectionHeader';
 import { books, albums, games } from '../data/repertoire';
@@ -57,10 +57,10 @@ function Shelf() {
               {pad(open + 1)} / {pad(books.length)}
             </span>
             <div className="flex gap-2">
-              <button type="button" onClick={() => step(-1)} aria-label={t('casenav.prev')} className="press w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
+              <button type="button" onClick={() => step(-1)} aria-label={t('repertoire.prev')} className="press w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
                 <ArrowLeft weight="bold" className="text-xs" />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label={t('casenav.next')} className="press w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200">
+              <button type="button" onClick={() => step(1)} aria-label={t('repertoire.next')} className="press w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200">
                 <ArrowRight weight="bold" className="text-xs" />
               </button>
             </div>
@@ -111,37 +111,182 @@ function Shelf() {
 
 /* ───────────────────────── Records ───────────────────────── */
 
-function Records() {
-  const { lang } = useT();
+const fmt = (ms: number) => {
+  const total = Math.round(ms / 1000);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+};
+
+/** Animated equalizer bars shown on the playing track. */
+function Eq() {
   return (
-    <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-      {albums.map((a, i) => (
-        <li key={a.title} className="record group">
-          <div className="relative aspect-square">
-            <div className="record-disc absolute inset-[4%] rounded-full bg-[repeating-radial-gradient(circle,#1c1917_0_2px,#292524_2px_4px)] shadow-lg">
-              <div className="absolute inset-[34%] rounded-full bg-stone-300 flex items-center justify-center">
-                <span className="w-2 h-2 rounded-full bg-slate-900" />
-              </div>
+    <span className="eq flex items-end gap-[2px] h-3 w-3.5" aria-hidden>
+      <span />
+      <span />
+      <span />
+    </span>
+  );
+}
+
+/**
+ * Player: the selected track large (cover + vinyl that spins while playing),
+ * 30-second previews, and the track list below.
+ */
+function Records() {
+  const { t } = useT();
+  const audio = useRef<HTMLAudioElement>(null);
+  const [current, setCurrent] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0); // 0..1 of the preview
+  const [elapsed, setElapsed] = useState(0);
+  const track = albums[current];
+
+  useEffect(() => {
+    const el = audio.current;
+    return () => el?.pause();
+  }, []);
+
+  const playIndex = (i: number) => {
+    const el = audio.current;
+    if (!el) return;
+    if (i === current && !el.paused) {
+      el.pause();
+      return;
+    }
+    if (i !== current) {
+      setCurrent(i);
+      setProgress(0);
+      setElapsed(0);
+      el.src = albums[i].preview ?? '';
+    }
+    el.volume = 0.6;
+    el.play().catch(() => setPlaying(false));
+  };
+  const toggle = () => playIndex(current);
+  const step = (d: number) => playIndex((current + d + albums.length) % albums.length);
+
+  return (
+    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-10">
+      <audio
+        ref={audio}
+        src={albums[0].preview}
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => step(1)}
+        onTimeUpdate={(e) => {
+          const el = e.currentTarget;
+          setElapsed(el.currentTime);
+          setProgress(el.duration ? el.currentTime / el.duration : 0);
+        }}
+      />
+
+      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-center">
+        {/* Cover with vinyl */}
+        <div className="relative mx-auto md:mx-0 md:mr-20 w-52 md:w-60 aspect-square">
+          <div
+            className={`vinyl absolute inset-[3%] rounded-full bg-[repeating-radial-gradient(circle,#0c0a09_0_2px,#1c1917_2px_4px)] shadow-2xl ${
+              playing ? 'is-playing' : ''
+            }`}
+          >
+            {track.cover && (
+              <img src={track.cover} alt="" className="absolute inset-[33%] rounded-full object-cover w-[34%] h-[34%]" />
+            )}
+            <span className="absolute inset-[48.5%] rounded-full bg-slate-950" />
+          </div>
+          <img
+            key={track.cover}
+            src={track.cover}
+            alt={`${track.album ?? track.title} — ${track.artist}`}
+            className="cover-in relative w-full h-full object-cover rounded-xl shadow-[0_30px_50px_-20px_rgba(0,0,0,0.85)]"
+          />
+        </div>
+
+        {/* Now playing */}
+        <div className="min-w-0">
+          <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
+            {playing ? <Eq /> : <span className="w-1.5 h-1.5 rounded-full bg-stone-500" />}
+            {pad(current + 1)} / {pad(albums.length)} · {t('repertoire.preview')}
+          </span>
+          <div key={current} className="quote-in">
+            <h4 className="mt-5 font-serif italic text-4xl md:text-5xl leading-[1.05] text-white text-balance">{track.title}</h4>
+            <p className="mt-3 text-base text-stone-300">{track.artist}</p>
+            <p className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-stone-500">
+              {track.album}
+              {track.year && ` · ${track.year}`}
+            </p>
+          </div>
+
+          {/* Progress */}
+          <div className="mt-8 max-w-md">
+            <div className="h-1 rounded-full bg-white/10 overflow-hidden">
+              <div className="h-full bg-white rounded-full origin-left" style={{ transform: `scaleX(${progress})` }} />
             </div>
-            <div
-              className={`record-sleeve absolute inset-0 rounded-md p-4 flex flex-col justify-between shadow-md ${
-                i % 2 ? 'bg-stone-200 text-slate-900' : 'bg-slate-900 text-stone-100'
-              }`}
-            >
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-60">{pad(i + 1)}</span>
-              <span className="font-serif italic text-xl leading-tight">{a.title}</span>
+            <div className="mt-2 flex justify-between font-mono text-[10px] tabular-nums text-stone-500">
+              <span>{fmt(elapsed * 1000)}</span>
+              <span>0:30</span>
             </div>
           </div>
-          <p className="mt-4 text-sm font-semibold text-slate-900">{a.artist}</p>
-          {a.note && <p className="text-sm text-stone-500">{a.note[lang]}</p>}
-          {a.example && (
-            <div className="mt-2">
-              <ExampleTag />
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
+
+          {/* Controls */}
+          <div className="mt-5 flex items-center gap-3">
+            <button type="button" onClick={() => step(-1)} aria-label={t('repertoire.prev')} className="press w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
+              <SkipBack weight="fill" className="text-sm" />
+            </button>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? t('recomendacoes.pause') : t('repertoire.play')}
+              className="press w-14 h-14 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200"
+            >
+              <span className="relative w-5 h-5">
+                <Pause weight="fill" className={`absolute inset-0 text-xl icon-swap ${playing ? '' : 'icon-off'}`} />
+                <Play weight="fill" className={`absolute inset-0 text-xl icon-swap ${playing ? 'icon-off' : ''}`} />
+              </span>
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label={t('repertoire.next')} className="press w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
+              <SkipForward weight="fill" className="text-sm" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Track list */}
+      <ol className="mt-10 pt-4 border-t border-white/10">
+        {albums.map((a, i) => {
+          const active = i === current;
+          return (
+            <li key={a.title}>
+              <button
+                type="button"
+                onClick={() => playIndex(i)}
+                aria-current={active ? 'true' : undefined}
+                className={`press-soft w-full grid grid-cols-[1.5rem_2.5rem_1fr_auto] items-center gap-4 px-3 py-2.5 rounded-xl text-left ${
+                  active ? 'bg-white/10' : 'hover:bg-white/5'
+                }`}
+              >
+                <span className="font-mono text-[11px] text-stone-500 flex justify-center">
+                  {active && playing ? <Eq /> : pad(i + 1)}
+                </span>
+                {a.cover ? (
+                  <img src={a.cover} alt="" loading="lazy" className={`w-10 h-10 rounded-md object-cover ${active ? '' : 'grayscale opacity-80'}`} />
+                ) : (
+                  <span className="w-10 h-10 rounded-md bg-stone-700" />
+                )}
+                <span className="min-w-0">
+                  <span className={`block text-sm font-medium truncate ${active ? 'text-white' : 'text-stone-200'}`}>{a.title}</span>
+                  <span className="block text-xs text-stone-500 truncate">
+                    {a.artist}
+                    {a.album && ` · ${a.album}`}
+                  </span>
+                </span>
+                <span className="font-mono text-[11px] tabular-nums text-stone-500">{a.duration ? fmt(a.duration) : ''}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="mt-4 px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-stone-600">{t('repertoire.via')}</p>
+    </div>
   );
 }
 
