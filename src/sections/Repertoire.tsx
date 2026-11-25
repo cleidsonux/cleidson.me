@@ -21,132 +21,89 @@ function ExampleTag({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/* ───────────────────────── Bookshelf ───────────────────────── */
+/* ───────────────────────── Books ───────────────────────── */
 
-/** Spine styles — only ink and stone, each with its own small detail. */
-const spineStyles = [
-  { body: 'bg-slate-900 text-stone-100', band: 'bg-stone-300', detail: 'bands' },
-  { body: 'bg-stone-200 text-slate-900', band: 'bg-slate-900', detail: 'block' },
-  { body: 'bg-stone-600 text-stone-50', band: 'bg-stone-200', detail: 'dot' },
-  { body: 'bg-stone-300 text-slate-900', band: 'bg-stone-600', detail: 'bands' },
-  { body: 'bg-slate-800 text-stone-200', band: 'bg-stone-400', detail: 'block' },
-];
-
-function Spine({ i, title, author, open, onSelect }: { i: number; title: string; author: string; open: boolean; onSelect: () => void }) {
-  const st = spineStyles[i % spineStyles.length];
-  // Stable, varied proportions derived from the text.
-  const height = 78 + ((title.length * 7) % 20);
-  // Longer titles make thicker books, so the title fits in one or two lines.
-  const width = Math.min(5.4, 2.9 + title.length * 0.075);
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      aria-pressed={open}
-      aria-label={author ? `${title} — ${author}` : title}
-      className={`book-spine group relative flex flex-col items-center justify-between rounded-t-[4px] rounded-b-[2px] py-3 ${st.body} ${open ? 'is-open' : ''}`}
-      style={{ height: `${height}%`, width: `${width}rem` } as React.CSSProperties}
-    >
-      {/* paper edge + depth */}
-      <span className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-white/15 rounded-l-[4px]" />
-      <span className="pointer-events-none absolute inset-y-0 right-0 w-[4px] bg-black/15 rounded-r-[4px]" />
-
-      {/* top detail */}
-      {st.detail === 'bands' && (
-        <span className="flex flex-col gap-[3px] w-[60%]">
-          <span className={`h-[2px] ${st.band}`} />
-          <span className={`h-[2px] ${st.band} opacity-60`} />
-        </span>
-      )}
-      {st.detail === 'block' && <span className={`w-[62%] h-4 rounded-[2px] ${st.band}`} />}
-      {st.detail === 'dot' && <span className={`w-2.5 h-2.5 rounded-full ${st.band}`} />}
-
-      <span className="[writing-mode:vertical-rl] rotate-180 flex-1 min-h-0 w-full flex items-center justify-center gap-1.5 py-3 px-1 overflow-hidden">
-        <span className="text-[12px] font-semibold leading-[1.15] tracking-wide text-center">{title}</span>
-        {author && <span className="text-[8.5px] font-mono uppercase tracking-[0.14em] opacity-60 whitespace-nowrap">{author}</span>}
-      </span>
-
-      {/* foot: index mark */}
-      <span className="font-serif italic text-[13px] leading-none opacity-70">{pad(i + 1)}</span>
-    </button>
-  );
-}
-
+/** One dark card: the selected book large, a row of covers to pick from. */
 function Shelf() {
   const { t, lang } = useT();
   const [open, setOpen] = useState(0);
   const book = books[open];
   const step = (d: number) => setOpen((o) => (o + d + books.length) % books.length);
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-      {/* Scene */}
-      <div className="lg:col-span-7 relative rounded-[2rem] bg-white/50 border border-stone-200 overflow-hidden px-6 pt-10 flex flex-col justify-end">
-        {/* soft wall light */}
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(255,255,255,0.9),transparent_60%)]" />
-        <div className="relative flex items-end gap-[6px] h-[23rem] pl-2">
-          {books.map((b, i) => (
-            <Spine key={b.title} i={i} title={b.title} author={b.author} open={i === open} onSelect={() => setOpen(i)} />
-          ))}
-          {/* a leaning book and a small plant for character */}
-          <span className="h-[58%] w-10 rounded-t-[4px] bg-stone-400/70 origin-bottom-left rotate-[9deg] ml-2" aria-hidden />
-          <span className="ml-auto mr-2 mb-0 flex flex-col items-center" aria-hidden>
-            <span className="relative w-14 h-16">
-              <span className="absolute left-1/2 bottom-0 w-[3px] h-12 bg-stone-500 -translate-x-1/2" />
-              <span className="absolute left-[18%] top-1 w-6 h-9 rounded-[60%_40%_60%_40%] bg-stone-500/80 -rotate-[25deg]" />
-              <span className="absolute right-[14%] top-3 w-6 h-9 rounded-[40%_60%_40%_60%] bg-stone-600/80 rotate-[25deg]" />
-            </span>
-            <span className="w-12 h-10 rounded-b-xl rounded-t-sm bg-slate-900" />
-          </span>
+    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-10">
+      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
+        {/* Cover */}
+        <div key={`c-${open}`} className="book-cover mx-auto md:mx-0 w-40 md:w-52" aria-hidden>
+          {book.cover ? (
+            <div className="relative">
+              <img
+                src={book.cover}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="block w-full aspect-[2/3] object-cover rounded-r-[5px] rounded-l-[2px] shadow-[0_28px_40px_-14px_rgba(0,0,0,0.8)]"
+              />
+              <span className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/40 via-white/10 to-transparent rounded-l-[2px]" />
+              <span className="pointer-events-none absolute inset-y-[4px] -right-[6px] w-[6px] rounded-r-[2px] bg-[repeating-linear-gradient(to_bottom,#e7e5e4_0_1px,#d6d3d1_1px_2px)]" />
+            </div>
+          ) : (
+            <div className="w-full aspect-[2/3] rounded-[4px] bg-stone-700" />
+          )}
         </div>
-        {/* the plank */}
-        <div className="relative -mx-6 h-5 bg-gradient-to-b from-stone-300 to-stone-400/80 shadow-[0_14px_24px_-10px_rgba(28,25,23,0.45)]" />
-        <div className="relative -mx-6 h-10 bg-gradient-to-b from-stone-200/60 to-transparent" />
+
+        {/* Text */}
+        <div className="min-w-0 flex flex-col h-full">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
+              {pad(open + 1)} / {pad(books.length)}
+            </span>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => step(-1)} aria-label={t('casenav.prev')} className="press w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
+                <ArrowLeft weight="bold" className="text-xs" />
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label={t('casenav.next')} className="press w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200">
+                <ArrowRight weight="bold" className="text-xs" />
+              </button>
+            </div>
+          </div>
+          <div key={open} className="quote-in mt-8 md:mt-auto">
+            <h4 className="font-serif italic text-4xl md:text-5xl leading-[1.05] text-white text-balance">{book.title}</h4>
+            {book.author && <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">{book.author}</p>}
+            <div className="mt-8 pt-6 border-t border-white/10 max-w-xl">
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500">{t('repertoire.idea')}</span>
+              <p className="mt-2 text-lg leading-relaxed text-stone-200">{book.note[lang]}</p>
+            </div>
+            {book.example && (
+              <div className="mt-4">
+                <ExampleTag dark />
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Open book */}
-      <div className="lg:col-span-5 rounded-[2rem] bg-slate-950 text-stone-200 p-8 flex flex-col">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
-            {pad(open + 1)} / {pad(books.length)}
-          </span>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => step(-1)} aria-label={t('casenav.prev')} className="press w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
-              <ArrowLeft weight="bold" className="text-xs" />
+      {/* Picker: small covers */}
+      <div className="mt-10 pt-6 border-t border-white/10 flex gap-3 overflow-x-auto px-1 pt-7 pb-2">
+        {books.map((b, i) => {
+          const active = i === open;
+          return (
+            <button
+              key={b.title}
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-pressed={active}
+              aria-label={b.author ? `${b.title} — ${b.author}` : b.title}
+              className={`press-soft shrink-0 w-12 rounded-[3px] overflow-hidden ring-offset-2 ring-offset-slate-950 transition-[opacity,transform] duration-300 ${
+                active ? 'ring-2 ring-white -translate-y-1' : 'opacity-50 hover:opacity-90'
+              }`}
+            >
+              {b.cover ? (
+                <img src={b.cover} alt="" referrerPolicy="no-referrer" loading="lazy" className={`w-full aspect-[2/3] object-cover ${active ? '' : 'grayscale'}`} />
+              ) : (
+                <span className="block w-full aspect-[2/3] bg-stone-700" />
+              )}
             </button>
-            <button type="button" onClick={() => step(1)} aria-label={t('casenav.next')} className="press w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200">
-              <ArrowRight weight="bold" className="text-xs" />
-            </button>
-          </div>
-        </div>
-        <div key={open} className="quote-in mt-auto pt-10">
-          {book.cover && (
-            <div className="book-cover mb-8 w-28 md:w-32" aria-hidden>
-              <div className="relative">
-                <img
-                  src={book.cover}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  className="block w-full aspect-[2/3] object-cover rounded-r-[4px] rounded-l-[2px] shadow-[0_20px_30px_-12px_rgba(0,0,0,0.7)]"
-                />
-                {/* spine crease + page edge */}
-                <span className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/35 via-white/10 to-transparent rounded-l-[2px]" />
-                <span className="pointer-events-none absolute inset-y-[3px] -right-[5px] w-[5px] rounded-r-[2px] bg-[repeating-linear-gradient(to_bottom,#e7e5e4_0_1px,#d6d3d1_1px_2px)]" />
-              </div>
-            </div>
-          )}
-          <h4 className="font-serif italic text-4xl leading-[1.05] text-white text-balance">{book.title}</h4>
-          {book.author && <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">{book.author}</p>}
-          <div className="mt-8 pt-6 border-t border-white/10">
-            <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500">{t('repertoire.idea')}</span>
-            <p className="mt-2 text-lg leading-relaxed text-stone-200">{book.note[lang]}</p>
-          </div>
-          {book.example && (
-            <div className="mt-4">
-              <ExampleTag dark />
-            </div>
-          )}
-        </div>
+          );
+        })}
       </div>
     </div>
   );
