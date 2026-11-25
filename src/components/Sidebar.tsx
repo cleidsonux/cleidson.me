@@ -97,32 +97,32 @@ function SidebarContent({
             );
           })}
         </ul>
-
-        {/* Featured: Off screen — a black card at the end of the menu */}
-        {(() => {
-          const Icon = offscreenItem.icon;
-          const isActive = isNavActive(offscreenItem.path, pathname);
-          return (
-            <Link
-              to={offscreenItem.path}
-              onClick={onNavigate}
-              aria-current={isActive ? 'page' : undefined}
-              className={`press-soft group mt-4 flex items-center gap-3 rounded-xl bg-slate-900 text-white px-3 py-3 hover:bg-slate-800 ${
-                isActive ? 'ring-2 ring-stone-400 ring-offset-2 ring-offset-[#f8f5ee]' : ''
-              }`}
-            >
-              <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                <Icon weight="fill" className="text-base" />
-              </span>
-              <span className="flex flex-col min-w-0 leading-tight">
-                <span className="text-sm font-medium">{t(offscreenItem.labelKey)}</span>
-                <span className="text-[11px] text-stone-400 truncate">{t('offscreen.menuHint')}</span>
-              </span>
-              <ArrowUpRight weight="bold" className="ml-auto text-xs text-stone-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
-          );
-        })()}
       </nav>
+
+      {/* Featured: Off screen — black card just above the contact divider */}
+      {(() => {
+        const Icon = offscreenItem.icon;
+        const isActive = isNavActive(offscreenItem.path, pathname);
+        return (
+          <Link
+            to={offscreenItem.path}
+            onClick={onNavigate}
+            aria-current={isActive ? 'page' : undefined}
+            className={`press-soft group mt-4 flex items-center gap-3 rounded-xl bg-slate-900 text-white px-3 py-3 hover:bg-slate-800 ${
+              isActive ? 'ring-2 ring-stone-400 ring-offset-2 ring-offset-[#f8f5ee]' : ''
+            }`}
+          >
+            <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+              <Icon weight="fill" className="text-base" />
+            </span>
+            <span className="flex flex-col min-w-0 leading-tight">
+              <span className="text-sm font-medium">{t(offscreenItem.labelKey)}</span>
+              <span className="text-[11px] text-stone-400 truncate">{t('offscreen.menuHint')}</span>
+            </span>
+            <ArrowUpRight weight="bold" className="ml-auto text-xs text-stone-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </Link>
+        );
+      })()}
 
       {/* Footer */}
       <div className="pt-5 mt-4 border-t border-stone-300/70 space-y-4">
