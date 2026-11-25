@@ -11,7 +11,8 @@ import type { Lang } from '../i18n/translations';
 type Note = Record<Lang, string>;
 
 export type Book = { title: string; author: string; note: Note; cover?: string; example?: boolean };
-export type Album = { title: string; artist: string; note: Note; example?: boolean };
+/** A track (song) — `note` is optional. */
+export type Album = { title: string; artist: string; note?: Note; example?: boolean };
 export type Game = { title: string; platform: string; note: Note; example?: boolean };
 
 export const books: Book[] = [
@@ -68,30 +69,10 @@ export const books: Book[] = [
 ];
 
 export const albums: Album[] = [
-  {
-    title: 'Clube da Esquina',
-    artist: 'Milton Nascimento & Lô Borges',
-    example: true,
-    note: { pt: 'Para começar o dia.', en: 'To start the day.', es: 'Para empezar el día.' },
-  },
-  {
-    title: 'Random Access Memories',
-    artist: 'Daft Punk',
-    example: true,
-    note: { pt: 'Para prototipar.', en: 'For prototyping.', es: 'Para prototipar.' },
-  },
-  {
-    title: 'In Rainbows',
-    artist: 'Radiohead',
-    example: true,
-    note: { pt: 'Para foco longo.', en: 'For long focus.', es: 'Para foco largo.' },
-  },
-  {
-    title: 'Lofi para foco',
-    artist: 'Playlist',
-    example: true,
-    note: { pt: 'Para revisar detalhes.', en: 'For reviewing details.', es: 'Para revisar detalles.' },
-  },
+  { title: 'Elephant Gun', artist: 'Beirut' },
+  { title: 'Speed of Sound', artist: 'Coldplay' },
+  { title: 'Boredom', artist: 'Tyler, The Creator' },
+  { title: 'Café com Pão', artist: 'Maglore' },
 ];
 
 export const games: Game[] = [

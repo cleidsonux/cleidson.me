@@ -133,7 +133,7 @@ function Records() {
             </div>
           </div>
           <p className="mt-4 text-sm font-semibold text-slate-900">{a.artist}</p>
-          <p className="text-sm text-stone-500">{a.note[lang]}</p>
+          {a.note && <p className="text-sm text-stone-500">{a.note[lang]}</p>}
           {a.example && (
             <div className="mt-2">
               <ExampleTag />
