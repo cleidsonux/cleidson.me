@@ -295,12 +295,27 @@
 
 /* Repertoire: books lift off the shelf, records slide out and spin, cartridges rise. */
 .book-spine {
-  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .book-spine:hover { transform: translateY(-10px); }
 }
-.book-spine.is-open { transform: translateY(-18px); }
+.book-spine.is-open {
+  transform: translateY(-26px);
+  box-shadow: 0 18px 24px -12px rgba(28, 25, 23, 0.45);
+}
+/* Tab panel swap */
+.tab-panel {
+  animation: tabIn 320ms var(--ease-out);
+}
+@keyframes tabIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-panel { animation: none; }
+}
 
 .record-disc {
   transform: translateX(12%);
