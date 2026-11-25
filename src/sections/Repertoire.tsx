@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type React from 'react';
-import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Play, Pause, SkipBack, SkipForward, GameController } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
-import { SectionHeader } from '../components/SectionHeader';
 import { books, albums, games } from '../data/repertoire';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -24,7 +21,7 @@ function ExampleTag({ dark = false }: { dark?: boolean }) {
 /* ───────────────────────── Books ───────────────────────── */
 
 /** One dark card: the selected book large, a row of covers to pick from. */
-function Shelf() {
+export function Shelf() {
   const { t, lang } = useT();
   const [open, setOpen] = useState(0);
   const book = books[open];
@@ -131,7 +128,7 @@ function Eq() {
  * Player: the selected track large (cover + vinyl that spins while playing),
  * 30-second previews, and the track list below.
  */
-function Records() {
+export function Records() {
   const { t } = useT();
   const audio = useRef<HTMLAudioElement>(null);
   const [current, setCurrent] = useState(0);
@@ -293,7 +290,7 @@ function Records() {
 /* ───────────────────────── Games ───────────────────────── */
 
 /** Same pattern as the books: one dark card, the selected game large, a cover picker. */
-function Cartridges() {
+export function Cartridges() {
   const { t, lang } = useT();
   const [open, setOpen] = useState(0);
   const game = games[open];
@@ -390,83 +387,5 @@ function Cartridges() {
         })}
       </div>
     </div>
-  );
-}
-
-/* ───────────────────────── Tabs ───────────────────────── */
-
-type TabId = 'books' | 'music' | 'games';
-
-export function Repertoire() {
-  const { t } = useT();
-  const [tab, setTab] = useState<TabId>('books');
-  const tabs: { id: TabId; label: string; count: number }[] = [
-    { id: 'books', label: t('repertoire.books'), count: books.length },
-    { id: 'music', label: t('repertoire.music'), count: albums.length },
-    { id: 'games', label: t('repertoire.games'), count: games.length },
-  ];
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  // Arrow keys move between tabs (WAI-ARIA tabs pattern).
-  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault();
-    const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-    setTab(tabs[next].id);
-    refs.current[next]?.focus();
-  };
-
-  return (
-    <section id="repertorio" className="mt-24 pt-16 border-t border-stone-300/70">
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-        <SectionHeader
-          label={t('repertoire.label')}
-          title={t('repertoire.title')}
-          accent={t('repertoire.accent')}
-          description={t('repertoire.description')}
-        />
-
-        {/* Segmented tabs with a sliding indicator */}
-        <div role="tablist" aria-label={t('repertoire.label')} className="relative flex shrink-0 rounded-full bg-stone-200/70 p-1 w-fit">
-          {tabs.map((tb, i) => {
-            const active = tab === tb.id;
-            return (
-              <button
-                key={tb.id}
-                ref={(el) => {
-                  refs.current[i] = el;
-                }}
-                role="tab"
-                id={`tab-${tb.id}`}
-                aria-selected={active}
-                aria-controls={`panel-${tb.id}`}
-                tabIndex={active ? 0 : -1}
-                onClick={() => setTab(tb.id)}
-                onKeyDown={(e) => onKeyDown(e, i)}
-                className={`press-soft relative px-4 py-2 rounded-full text-sm font-medium ${active ? 'text-white' : 'text-slate-600 hover:text-slate-900'}`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="repertoire-tab"
-                    className="absolute inset-0 rounded-full bg-slate-900"
-                    transition={{ type: 'spring', duration: 0.35, bounce: 0.1 }}
-                  />
-                )}
-                <span className="relative flex items-center gap-2">
-                  {tb.label}
-                  <span className={`font-mono text-[10px] ${active ? 'text-stone-400' : 'text-stone-400'}`}>{pad(tb.count)}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div key={tab} id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="tab-panel mt-12 lg:min-h-[28rem]">
-        {tab === 'books' && <Shelf />}
-        {tab === 'music' && <Records />}
-        {tab === 'games' && <Cartridges />}
-      </div>
-    </section>
   );
 }

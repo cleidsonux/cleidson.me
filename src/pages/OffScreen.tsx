@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { useT } from '../i18n/LangContext';
 import { SectionHeader } from '../components/SectionHeader';
 import { dayMoments } from '../data/day';
-import { Repertoire } from '../sections/Repertoire';
+import { Shelf, Records, Cartridges } from '../sections/Repertoire';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -44,8 +47,8 @@ function useActiveChapter(count: number, refs: React.MutableRefObject<(HTMLEleme
  * thumbnails — grey except the current one — doubles as navigation.
  * Mobile: each chapter carries its own image.
  */
-export function OffScreen() {
-  const { t, lang } = useT();
+function DayView() {
+  const { lang } = useT();
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
   const active = useActiveChapter(dayMoments.length, chapterRefs);
   const current = dayMoments[active];
@@ -58,16 +61,7 @@ export function OffScreen() {
   };
 
   return (
-    <div className="page-enter max-w-6xl mx-auto px-6 lg:px-12 pt-10 lg:pt-16 pb-24">
-      <SectionHeader
-        className="reveal active"
-        label={t('offscreen.label')}
-        title={t('offscreen.title')}
-        accent={t('offscreen.accent')}
-        description={t('offscreen.description')}
-      />
-
-      <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         {/* Sticky frame — desktop */}
         <div className="hidden lg:block lg:col-span-6">
           <div className="sticky top-10">
@@ -155,8 +149,91 @@ export function OffScreen() {
           })}
         </ol>
       </div>
+  );
+}
 
-      <Repertoire />
+type View = 'dia' | 'livros' | 'musicas' | 'jogos';
+const VIEWS: View[] = ['dia', 'livros', 'musicas', 'jogos'];
+
+/**
+ * "Off screen": who I am when Figma is closed. A tab bar at the top switches
+ * between the day story and the repertoire (books, music, games). The view is
+ * kept in the URL (?v=) so it can be linked and survives a reload.
+ */
+export function OffScreen() {
+  const { t } = useT();
+  const [params, setParams] = useSearchParams();
+  const fromUrl = params.get('v') as View | null;
+  const view: View = fromUrl && VIEWS.includes(fromUrl) ? fromUrl : 'dia';
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const select = (v: View) => setParams(v === 'dia' ? {} : { v }, { replace: true });
+  const labels: Record<View, string> = {
+    dia: t('offscreen.tab.day'),
+    livros: t('offscreen.tab.books'),
+    musicas: t('offscreen.tab.music'),
+    jogos: t('offscreen.tab.games'),
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + VIEWS.length) % VIEWS.length;
+    select(VIEWS[next]);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div className="page-enter max-w-6xl mx-auto px-6 lg:px-12 pt-10 lg:pt-16 pb-24">
+      <SectionHeader
+        label={t('offscreen.label')}
+        title={t('offscreen.title')}
+        accent={t('offscreen.accent')}
+        description={t('offscreen.description')}
+      />
+
+      {/* View switcher */}
+      <div className="mt-10 -mx-6 px-6 overflow-x-auto">
+        <div role="tablist" aria-label={t('offscreen.label')} className="relative inline-flex rounded-full bg-stone-200/70 p-1">
+          {VIEWS.map((v, i) => {
+            const active = view === v;
+            return (
+              <button
+                key={v}
+                ref={(el) => {
+                  refs.current[i] = el;
+                }}
+                role="tab"
+                id={`tab-${v}`}
+                aria-selected={active}
+                aria-controls={`panel-${v}`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => select(v)}
+                onKeyDown={(e) => onKeyDown(e, i)}
+                className={`press-soft relative px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap ${
+                  active ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="offscreen-tab"
+                    className="absolute inset-0 rounded-full bg-slate-900"
+                    transition={{ type: 'spring', duration: 0.35, bounce: 0.1 }}
+                  />
+                )}
+                <span className="relative">{labels[v]}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div key={view} id={`panel-${view}`} role="tabpanel" aria-labelledby={`tab-${view}`} className="tab-panel mt-12">
+        {view === 'dia' && <DayView />}
+        {view === 'livros' && <Shelf />}
+        {view === 'musicas' && <Records />}
+        {view === 'jogos' && <Cartridges />}
+      </div>
     </div>
   );
 }

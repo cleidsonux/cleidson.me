@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { MagnifyingGlass, Copy, Check } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router-dom';
 import { useT } from '../i18n/LangContext';
-import { navItems } from '../navigation';
+import { navItems, offscreenItem } from '../navigation';
 
 export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useT();
@@ -51,7 +51,7 @@ export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) 
         </div>
         <div className="py-2">
           <div className="px-4 py-2 text-[10px] font-mono text-slate-400 uppercase tracking-widest">{t('cmdk.nav')}</div>
-          {navItems.map(({ path, labelKey, icon: Icon }) => (
+          {[...navItems, offscreenItem].map(({ path, labelKey, icon: Icon }) => (
             <div key={path} className="cmdk-item px-4 py-3 flex items-center justify-between text-slate-600" onClick={() => navigate(path)}>
               <span className="flex items-center gap-3"><Icon weight="fill" /> {t(labelKey)}</span>
             </div>

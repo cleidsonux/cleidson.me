@@ -16,10 +16,12 @@ export const navItems: NavItem[] = [
   { path: '/', labelKey: 'nav.home', icon: House },
   { path: '/cases', labelKey: 'nav.cases', icon: Briefcase },
   { path: '/exploracoes', labelKey: 'nav.explore', icon: Flask },
-  { path: '/fora-da-tela', labelKey: 'nav.offscreen', icon: SunHorizon },
   { path: '/mentoria', labelKey: 'mentoring.label', icon: ChatCircleText },
   { path: '/recomendacoes', labelKey: 'nav.recomendacoes', icon: Quotes },
 ];
+
+/** Shown apart from the main list, as a highlighted entry at the end of the menu. */
+export const offscreenItem: NavItem = { path: '/fora-da-tela', labelKey: 'nav.offscreen', icon: SunHorizon };
 
 export const caseItems = [
   { path: '/cases/fozguide', nameKey: 'casename.fozguide' },
