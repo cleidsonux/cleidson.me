@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useT } from '../i18n/LangContext';
 import { SectionHeader } from '../components/SectionHeader';
 import { dayMoments } from '../data/day';
+import { Repertoire } from '../sections/Repertoire';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -154,6 +155,8 @@ export function OffScreen() {
           })}
         </ol>
       </div>
+
+      <Repertoire />
     </div>
   );
 }

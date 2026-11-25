@@ -293,6 +293,42 @@
   .card-float { animation: none; }
 }
 
+/* Repertoire: books lift off the shelf, records slide out and spin, cartridges rise. */
+.book-spine {
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .book-spine:hover { transform: translateY(-10px); }
+}
+.book-spine.is-open { transform: translateY(-18px); }
+
+.record-disc {
+  transform: translateX(12%);
+  transition: transform 500ms var(--ease-out);
+}
+.record-sleeve {
+  transition: transform 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .record:hover .record-disc {
+    transform: translateX(34%);
+    animation: recordSpin 2.4s linear infinite;
+  }
+  .record:hover .record-sleeve { transform: translateX(-6%); }
+  .cartridge:hover > div { transform: translateY(-6px); }
+}
+.cartridge > div {
+  transition: transform 220ms var(--ease-out);
+}
+@keyframes recordSpin {
+  from { transform: translateX(34%) rotate(0deg); }
+  to { transform: translateX(34%) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-spine, .record-disc, .record-sleeve, .cartridge > div { transition: none; }
+  .record:hover .record-disc { animation: none; }
+}
+
 /* Page entrance when switching menu items */
 .page-enter {
   animation: pageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
