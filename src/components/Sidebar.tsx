@@ -99,7 +99,8 @@ function SidebarContent({
         </ul>
       </nav>
 
-      {/* Featured: Off screen — black card just above the contact divider */}
+      {/* Off screen — a quiet entry above the contact divider: no fill, just an
+          icon, the label and a serif hint; it only warms up on hover/active. */}
       {(() => {
         const Icon = offscreenItem.icon;
         const isActive = isNavActive(offscreenItem.path, pathname);
@@ -108,18 +109,20 @@ function SidebarContent({
             to={offscreenItem.path}
             onClick={onNavigate}
             aria-current={isActive ? 'page' : undefined}
-            className={`press-soft group mt-4 flex items-center gap-3 rounded-xl bg-slate-900 text-white px-3 py-3 hover:bg-slate-800 ${
-              isActive ? 'ring-2 ring-stone-400 ring-offset-2 ring-offset-[#f8f5ee]' : ''
+            className={`press-soft group mt-4 flex items-center gap-3 rounded-lg px-3 py-2 ${
+              isActive ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900 hover:bg-stone-200/40'
             }`}
           >
-            <span className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-              <Icon weight="fill" className="text-base" />
-            </span>
+            <Icon weight={isActive ? 'fill' : 'regular'} className="text-base shrink-0" />
             <span className="flex flex-col min-w-0 leading-tight">
-              <span className="text-sm font-medium">{t(offscreenItem.labelKey)}</span>
-              <span className="text-[11px] text-stone-400 truncate">{t('offscreen.menuHint')}</span>
+              <span className={`text-sm ${isActive ? 'font-medium' : ''}`}>{t(offscreenItem.labelKey)}</span>
+              <span className="font-serif italic text-[13px] text-stone-400 truncate">{t('offscreen.menuHint')}</span>
             </span>
-            <ArrowUpRight weight="bold" className="ml-auto text-xs text-stone-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            {isActive ? (
+              <span className="ml-auto w-1.5 h-1.5 rounded-full bg-slate-900 shrink-0" />
+            ) : (
+              <ArrowUpRight weight="bold" className="ml-auto text-[10px] text-stone-400 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            )}
           </Link>
         );
       })()}
