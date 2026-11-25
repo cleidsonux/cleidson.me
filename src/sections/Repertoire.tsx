@@ -80,7 +80,7 @@ function Shelf() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
       {/* Scene */}
-      <div className="lg:col-span-7 relative rounded-[2rem] bg-white/50 border border-stone-200 overflow-hidden px-6 pt-10">
+      <div className="lg:col-span-7 relative rounded-[2rem] bg-white/50 border border-stone-200 overflow-hidden px-6 pt-10 flex flex-col justify-end">
         {/* soft wall light */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(255,255,255,0.9),transparent_60%)]" />
         <div className="relative flex items-end gap-[6px] h-[23rem] pl-2">
@@ -118,7 +118,23 @@ function Shelf() {
             </button>
           </div>
         </div>
-        <div key={open} className="quote-in mt-auto pt-12">
+        <div key={open} className="quote-in mt-auto pt-10">
+          {book.cover && (
+            <div className="book-cover mb-8 w-28 md:w-32" aria-hidden>
+              <div className="relative">
+                <img
+                  src={book.cover}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="block w-full aspect-[2/3] object-cover rounded-r-[4px] rounded-l-[2px] shadow-[0_20px_30px_-12px_rgba(0,0,0,0.7)]"
+                />
+                {/* spine crease + page edge */}
+                <span className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/35 via-white/10 to-transparent rounded-l-[2px]" />
+                <span className="pointer-events-none absolute inset-y-[3px] -right-[5px] w-[5px] rounded-r-[2px] bg-[repeating-linear-gradient(to_bottom,#e7e5e4_0_1px,#d6d3d1_1px_2px)]" />
+              </div>
+            </div>
+          )}
           <h4 className="font-serif italic text-4xl leading-[1.05] text-white text-balance">{book.title}</h4>
           {book.author && <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">{book.author}</p>}
           <div className="mt-8 pt-6 border-t border-white/10">

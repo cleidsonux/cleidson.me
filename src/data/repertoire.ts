@@ -10,7 +10,7 @@ import type { Lang } from '../i18n/translations';
 
 type Note = Record<Lang, string>;
 
-export type Book = { title: string; author: string; note: Note; example?: boolean };
+export type Book = { title: string; author: string; note: Note; cover?: string; example?: boolean };
 export type Album = { title: string; artist: string; note: Note; example?: boolean };
 export type Game = { title: string; platform: string; note: Note; example?: boolean };
 
@@ -18,6 +18,7 @@ export const books: Book[] = [
   {
     title: 'O Estranho Caso do Yoda de Origami',
     author: 'Tom Angleberger',
+    cover: 'https://m.media-amazon.com/images/I/61A7zGJOtlL._SL1000_.jpg',
     note: {
       pt: 'Às vezes o melhor conselho vem do lugar mais improvável — até de um dedo de papel dobrado.',
       en: 'Sometimes the best advice comes from the most unlikely place — even a folded paper finger puppet.',
@@ -27,6 +28,7 @@ export const books: Book[] = [
   {
     title: 'A Cabana',
     author: 'William P. Young',
+    cover: 'https://m.media-amazon.com/images/I/91SS5VRSl7L._SL1000_.jpg',
     note: {
       pt: 'Uma história sobre dor, perdão e recomeço.',
       en: 'A story about grief, forgiveness and starting over.',
@@ -36,6 +38,7 @@ export const books: Book[] = [
   {
     title: 'Articulando Decisões de Design',
     author: 'Tom Greever',
+    cover: 'https://m.media-amazon.com/images/I/81JK6eRUJ4L._SL1000_.jpg',
     note: {
       pt: 'Bom design também precisa ser bem explicado para quem decide.',
       en: 'Good design also has to be explained well to the people who decide.',
@@ -43,8 +46,9 @@ export const books: Book[] = [
     },
   },
   {
-    title: 'Pesquisa Qualitativa de Ponta a Ponta',
-    author: '',
+    title: 'Pesquisa Qualitativa do Início ao Fim',
+    author: 'Robert K. Yin',
+    cover: 'https://m.media-amazon.com/images/I/918OSRsSPcL._SL1000_.jpg',
     note: {
       pt: 'Do planejamento à síntese: como conduzir uma pesquisa qualitativa inteira.',
       en: 'From planning to synthesis: how to run a full qualitative study.',
@@ -54,6 +58,7 @@ export const books: Book[] = [
   {
     title: 'A Startup Enxuta',
     author: 'Eric Ries',
+    cover: 'https://m.media-amazon.com/images/I/71YL9YiqeuL._SL1000_.jpg',
     note: {
       pt: 'Construir, medir, aprender — e aprender o mais rápido possível.',
       en: 'Build, measure, learn — and learn as fast as possible.',
