@@ -27,10 +27,10 @@ export function Shelf() {
   const book = books[open];
   const step = (d: number) => setOpen((o) => (o + d + books.length) % books.length);
   return (
-    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-10">
-      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
+    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-8 lg:h-full lg:flex lg:flex-col">
+      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center lg:flex-1 lg:min-h-0">
         {/* Cover */}
-        <div key={`c-${open}`} className="book-cover mx-auto md:mx-0 w-40 md:w-52" aria-hidden>
+        <div key={`c-${open}`} className="book-cover mx-auto md:mx-0 w-40 md:w-[min(13rem,22svh)]" aria-hidden>
           {book.cover ? (
             <div className="relative">
               <img
@@ -62,10 +62,10 @@ export function Shelf() {
               </button>
             </div>
           </div>
-          <div key={open} className="quote-in mt-8 md:mt-auto">
-            <h4 className="font-serif italic text-4xl md:text-5xl leading-[1.05] text-white text-balance">{book.title}</h4>
+          <div key={open} className="quote-in mt-6 md:mt-auto">
+            <h4 className="font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{book.title}</h4>
             {book.author && <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">{book.author}</p>}
-            <div className="mt-8 pt-6 border-t border-white/10 max-w-xl">
+            <div className="mt-6 pt-5 border-t border-white/10 max-w-xl">
               <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500">{t('repertoire.idea')}</span>
               <p className="mt-2 text-lg leading-relaxed text-stone-200">{book.note[lang]}</p>
             </div>
@@ -79,7 +79,7 @@ export function Shelf() {
       </div>
 
       {/* Picker: small covers */}
-      <div className="mt-10 pt-6 border-t border-white/10 flex gap-3 overflow-x-auto px-1 pt-7 pb-2">
+      <div className="mt-6 border-t border-white/10 flex gap-3 overflow-x-auto px-1 pt-5 pb-1 shrink-0">
         {books.map((b, i) => {
           const active = i === open;
           return (
@@ -162,7 +162,7 @@ export function Records() {
   const step = (d: number) => playIndex((current + d + albums.length) % albums.length);
 
   return (
-    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-10">
+    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-8 lg:h-full lg:flex lg:flex-col">
       <audio
         ref={audio}
         src={albums[0].preview}
@@ -177,9 +177,9 @@ export function Records() {
         }}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-14 items-center shrink-0">
         {/* Cover with vinyl */}
-        <div className="relative mx-auto md:mx-0 md:mr-20 w-52 md:w-60 aspect-square">
+        <div className="relative mx-auto md:mx-0 md:mr-20 w-52 md:w-[min(14rem,26svh)] aspect-square">
           <div
             className={`vinyl absolute inset-[3%] rounded-full bg-[repeating-radial-gradient(circle,#0c0a09_0_2px,#1c1917_2px_4px)] shadow-2xl ${
               playing ? 'is-playing' : ''
@@ -205,7 +205,7 @@ export function Records() {
             {pad(current + 1)} / {pad(albums.length)} · {t('repertoire.preview')}
           </span>
           <div key={current} className="quote-in">
-            <h4 className="mt-5 font-serif italic text-4xl md:text-5xl leading-[1.05] text-white text-balance">{track.title}</h4>
+            <h4 className="mt-5 font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{track.title}</h4>
             <p className="mt-3 text-base text-stone-300">{track.artist}</p>
             <p className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-stone-500">
               {track.album}
@@ -248,7 +248,7 @@ export function Records() {
       </div>
 
       {/* Track list */}
-      <ol className="mt-10 pt-4 border-t border-white/10">
+      <ol className="mt-6 pt-3 border-t border-white/10 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
         {albums.map((a, i) => {
           const active = i === current;
           return (
@@ -257,7 +257,7 @@ export function Records() {
                 type="button"
                 onClick={() => playIndex(i)}
                 aria-current={active ? 'true' : undefined}
-                className={`press-soft w-full grid grid-cols-[1.5rem_2.5rem_1fr_auto] items-center gap-4 px-3 py-2.5 rounded-xl text-left ${
+                className={`press-soft w-full grid grid-cols-[1.5rem_2.5rem_1fr_auto] items-center gap-4 px-3 py-2 [@media(max-height:820px)]:py-1.5 rounded-xl text-left ${
                   active ? 'bg-white/10' : 'hover:bg-white/5'
                 }`}
               >
@@ -282,7 +282,7 @@ export function Records() {
           );
         })}
       </ol>
-      <p className="mt-4 px-3 text-[10px] font-mono uppercase tracking-[0.16em] text-stone-600">{t('repertoire.via')}</p>
+      <p className="mt-3 px-3 shrink-0 text-[10px] font-mono uppercase tracking-[0.16em] text-stone-600">{t('repertoire.via')}</p>
     </div>
   );
 }
@@ -297,10 +297,10 @@ export function Cartridges() {
   const step = (d: number) => setOpen((o) => (o + d + games.length) % games.length);
   const aspect = (g: (typeof games)[number]) => (g.coverAspect === 'square' ? 'aspect-square' : 'aspect-[2/3]');
   return (
-    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-10">
-      <div className="grid grid-cols-1 md:grid-cols-[13rem_1fr] gap-8 md:gap-12 items-center">
+    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-8 lg:h-full lg:flex lg:flex-col">
+      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center lg:flex-1 lg:min-h-0">
         {/* Cover */}
-        <div key={`c-${open}`} className="book-cover mx-auto md:mx-0 w-44 md:w-52" aria-hidden>
+        <div key={`c-${open}`} className={`book-cover mx-auto md:mx-0 w-44 ${game.coverAspect === 'square' ? 'md:w-[min(13rem,30svh)]' : 'md:w-[min(12rem,22svh)]'}`} aria-hidden>
           <div className="relative">
             {game.cover ? (
               <img
@@ -332,17 +332,17 @@ export function Cartridges() {
               </button>
             </div>
           </div>
-          <div key={open} className="quote-in mt-8 md:mt-auto">
+          <div key={open} className="quote-in mt-6 md:mt-auto">
             <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-white/15 text-[10px] font-mono uppercase tracking-[0.16em] text-stone-400">
               <GameController weight="fill" className="text-xs" />
               {game.platform}
             </span>
-            <h4 className="mt-4 font-serif italic text-4xl md:text-5xl leading-[1.05] text-white text-balance">{game.title}</h4>
+            <h4 className="mt-4 font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{game.title}</h4>
             <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">
               {game.studio}
               {game.year && ` · ${game.year}`}
             </p>
-            <div className="mt-8 pt-6 border-t border-white/10 max-w-xl">
+            <div className="mt-6 pt-5 border-t border-white/10 max-w-xl">
               <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500">{t('repertoire.taught')}</span>
               <p className="mt-2 text-lg leading-relaxed text-stone-200">{game.note[lang]}</p>
             </div>
@@ -356,7 +356,7 @@ export function Cartridges() {
       </div>
 
       {/* Picker */}
-      <div className="mt-10 border-t border-white/10 flex items-end gap-3 overflow-x-auto px-1 pt-7 pb-2">
+      <div className="mt-6 border-t border-white/10 flex items-end gap-3 overflow-x-auto px-1 pt-5 pb-1 shrink-0">
         {games.map((g, i) => {
           const active = i === open;
           return (
