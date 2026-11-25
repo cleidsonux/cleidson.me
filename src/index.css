@@ -293,7 +293,7 @@
   .card-float { animation: none; }
 }
 
-/* Repertoire: books lift off the shelf, records slide out and spin, cartridges rise. */
+/* Repertoire */
 /* Book cover in the open-book panel: a slight 3D tilt, slides in on change. */
 .book-cover {
   perspective: 900px;
@@ -355,14 +355,8 @@
   0%, 100% { height: 30%; }
   50% { height: 100%; }
 }
-.cartridge > div {
-  transition: transform 220ms var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .cartridge:hover > div { transform: translateY(-6px); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .vinyl, .cartridge > div { transition: none; }
+  .vinyl { transition: none; }
   .vinyl.is-playing { animation: none; }
   .cover-in { animation: none; }
   .eq > span { animation: none; height: 60%; }

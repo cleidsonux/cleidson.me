@@ -24,7 +24,18 @@ export type Album = {
   note?: Note;
   example?: boolean;
 };
-export type Game = { title: string; platform: string; note: Note; example?: boolean };
+export type Game = {
+  title: string;
+  platform: string;
+  studio?: string;
+  year?: string;
+  cover?: string;
+  /** Box art shape: GBA boxes are square, PS4 covers portrait. */
+  coverAspect?: 'square' | 'portrait';
+  coverPosition?: string;
+  note: Note;
+  example?: boolean;
+};
 
 export const books: Book[] = [
   {
@@ -120,43 +131,56 @@ export const albums: Album[] = [
 
 export const games: Game[] = [
   {
-    title: 'Celeste',
-    platform: 'PC · Switch',
-    example: true,
+    title: 'The Legend of Zelda: The Minish Cap',
+    platform: 'Game Boy Advance',
+    studio: 'Capcom · Nintendo',
+    year: '2004',
+    cover: 'https://upload.wikimedia.org/wikipedia/en/0/0a/TLOZ-_Minish_Cap_NA_Box_art.png',
+    coverAspect: 'square',
     note: {
-      pt: 'Dificuldade alta com feedback justo faz a pessoa tentar de novo.',
-      en: 'High difficulty with fair feedback makes people try again.',
-      es: 'Dificultad alta con feedback justo hace que la persona lo intente otra vez.',
+      pt: 'Mudar de escala muda o mundo: o mesmo lugar vira outro quando você encolhe. Perspectiva é tudo.',
+      en: 'Changing scale changes the world: the same place becomes another when you shrink. Perspective is everything.',
+      es: 'Cambiar de escala cambia el mundo: el mismo lugar se vuelve otro cuando te encoges. La perspectiva lo es todo.',
     },
   },
   {
-    title: 'Zelda: Breath of the Wild',
-    platform: 'Switch',
-    example: true,
+    title: 'Pokémon FireRed',
+    platform: 'Game Boy Advance',
+    studio: 'Game Freak',
+    year: '2004',
+    cover: 'https://upload.wikimedia.org/wikipedia/en/a/a7/Pokemon_LeafGreen_box.jpg',
+    coverAspect: 'square',
+    coverPosition: 'left center', // the image shows FireRed and LeafGreen side by side
     note: {
-      pt: 'O melhor onboarding é deixar explorar sem tutorial.',
-      en: 'The best onboarding is letting people explore without a tutorial.',
-      es: 'El mejor onboarding es dejar explorar sin tutorial.',
+      pt: 'Uma coleção com objetivo claro e progresso visível segura por horas — a semente do passaporte do Fozguide.',
+      en: 'A collection with a clear goal and visible progress holds you for hours — the seed of Fozguide’s passport.',
+      es: 'Una colección con un objetivo claro y progreso visible atrapa por horas — la semilla del pasaporte de Fozguide.',
     },
   },
   {
-    title: 'Hades',
-    platform: 'PC · Switch',
-    example: true,
+    title: 'Horizon Zero Dawn',
+    platform: 'PlayStation 4',
+    studio: 'Guerrilla Games',
+    year: '2017',
+    cover: 'https://cdn.akamai.steamstatic.com/steam/apps/1151640/library_600x900.jpg',
+    coverAspect: 'portrait',
     note: {
-      pt: 'Progressão que recompensa até a derrota — inspiração para o passaporte do Fozguide.',
-      en: 'Progression that rewards even defeat — inspiration for Fozguide’s passport.',
-      es: 'Progresión que recompensa incluso la derrota — inspiración para el pasaporte de Fozguide.',
+      pt: 'Uma interface que sai do caminho: o mundo comunica o que importa e a HUD aparece só quando é preciso.',
+      en: 'An interface that gets out of the way: the world communicates what matters and the HUD appears only when needed.',
+      es: 'Una interfaz que no estorba: el mundo comunica lo importante y el HUD aparece solo cuando hace falta.',
     },
   },
   {
-    title: 'Stardew Valley',
-    platform: 'PC · Mobile',
-    example: true,
+    title: 'Ghost of Tsushima',
+    platform: 'PlayStation 4',
+    studio: 'Sucker Punch Productions',
+    year: '2020',
+    cover: 'https://cdn.akamai.steamstatic.com/steam/apps/2215430/library_600x900.jpg',
+    coverAspect: 'portrait',
     note: {
-      pt: 'Rotinas pequenas e recompensas constantes criam hábito.',
-      en: 'Small routines and steady rewards build habits.',
-      es: 'Rutinas pequeñas y recompensas constantes crean hábito.',
+      pt: 'Sem marcador no mapa: o vento mostra o caminho. Orientação pode ser parte da experiência, não um elemento a mais na tela.',
+      en: 'No map marker: the wind shows the way. Wayfinding can be part of the experience, not one more element on screen.',
+      es: 'Sin marcador en el mapa: el viento muestra el camino. La orientación puede ser parte de la experiencia, no un elemento más en pantalla.',
     },
   },
 ];

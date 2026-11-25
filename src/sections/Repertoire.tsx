@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Play, Pause, SkipBack, SkipForward } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight, Play, Pause, SkipBack, SkipForward, GameController } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 import { SectionHeader } from '../components/SectionHeader';
 import { books, albums, games } from '../data/repertoire';
@@ -290,44 +290,106 @@ function Records() {
   );
 }
 
-/* ───────────────────────── Cartridges ───────────────────────── */
+/* ───────────────────────── Games ───────────────────────── */
 
+/** Same pattern as the books: one dark card, the selected game large, a cover picker. */
 function Cartridges() {
   const { t, lang } = useT();
+  const [open, setOpen] = useState(0);
+  const game = games[open];
+  const step = (d: number) => setOpen((o) => (o + d + games.length) % games.length);
+  const aspect = (g: (typeof games)[number]) => (g.coverAspect === 'square' ? 'aspect-square' : 'aspect-[2/3]');
   return (
-    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {games.map((g, i) => (
-        <li key={g.title} className="cartridge group">
-          <div className="relative rounded-t-2xl rounded-b-md bg-slate-900 text-stone-100 p-3 pb-6 shadow-lg">
-            <div className="flex justify-center gap-1 mb-3" aria-hidden>
-              {[0, 1, 2, 3, 4].map((r) => (
-                <span key={r} className="w-6 h-1 rounded-full bg-white/10" />
-              ))}
-            </div>
-            <div className="rounded-lg bg-stone-200 text-slate-900 p-4 min-h-[8.5rem] flex flex-col">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone-500">
-                {pad(i + 1)} · {g.platform}
-              </span>
-              <span className="mt-2 font-semibold text-lg leading-tight">{g.title}</span>
-              {g.example && (
-                <span className="mt-auto pt-3">
-                  <ExampleTag />
-                </span>
-              )}
-            </div>
-            <div className="absolute bottom-1.5 inset-x-6 flex gap-[3px]" aria-hidden>
-              {Array.from({ length: 14 }).map((_, k) => (
-                <span key={k} className="flex-1 h-2 rounded-[1px] bg-stone-400/60" />
-              ))}
+    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-10">
+      <div className="grid grid-cols-1 md:grid-cols-[13rem_1fr] gap-8 md:gap-12 items-center">
+        {/* Cover */}
+        <div key={`c-${open}`} className="book-cover mx-auto md:mx-0 w-44 md:w-52" aria-hidden>
+          <div className="relative">
+            {game.cover ? (
+              <img
+                src={game.cover}
+                alt=""
+                referrerPolicy="no-referrer"
+                className={`block w-full ${aspect(game)} object-cover rounded-[6px] shadow-[0_28px_40px_-14px_rgba(0,0,0,0.8)]`}
+                style={{ objectPosition: game.coverPosition ?? 'center' }}
+              />
+            ) : (
+              <div className={`w-full ${aspect(game)} rounded-[6px] bg-stone-700`} />
+            )}
+            <span className="pointer-events-none absolute inset-0 rounded-[6px] ring-1 ring-inset ring-white/10" />
+          </div>
+        </div>
+
+        {/* Text */}
+        <div className="min-w-0 flex flex-col h-full">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
+              {pad(open + 1)} / {pad(games.length)}
+            </span>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => step(-1)} aria-label={t('repertoire.prev')} className="press w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
+                <ArrowLeft weight="bold" className="text-xs" />
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label={t('repertoire.next')} className="press w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200">
+                <ArrowRight weight="bold" className="text-xs" />
+              </button>
             </div>
           </div>
-          <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-stone-500 block mb-1">{t('repertoire.taught')}</span>
-            {g.note[lang]}
-          </p>
-        </li>
-      ))}
-    </ul>
+          <div key={open} className="quote-in mt-8 md:mt-auto">
+            <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-white/15 text-[10px] font-mono uppercase tracking-[0.16em] text-stone-400">
+              <GameController weight="fill" className="text-xs" />
+              {game.platform}
+            </span>
+            <h4 className="mt-4 font-serif italic text-4xl md:text-5xl leading-[1.05] text-white text-balance">{game.title}</h4>
+            <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">
+              {game.studio}
+              {game.year && ` · ${game.year}`}
+            </p>
+            <div className="mt-8 pt-6 border-t border-white/10 max-w-xl">
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500">{t('repertoire.taught')}</span>
+              <p className="mt-2 text-lg leading-relaxed text-stone-200">{game.note[lang]}</p>
+            </div>
+            {game.example && (
+              <div className="mt-4">
+                <ExampleTag dark />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Picker */}
+      <div className="mt-10 border-t border-white/10 flex items-end gap-3 overflow-x-auto px-1 pt-7 pb-2">
+        {games.map((g, i) => {
+          const active = i === open;
+          return (
+            <button
+              key={g.title}
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-pressed={active}
+              aria-label={g.title}
+              className={`press-soft shrink-0 ${g.coverAspect === 'square' ? 'w-14' : 'w-12'} rounded-[4px] overflow-hidden ring-offset-2 ring-offset-slate-950 transition-[opacity,transform] duration-300 ${
+                active ? 'ring-2 ring-white -translate-y-1' : 'opacity-50 hover:opacity-90'
+              }`}
+            >
+              {g.cover ? (
+                <img
+                  src={g.cover}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className={`w-full ${aspect(g)} object-cover ${active ? '' : 'grayscale'}`}
+                  style={{ objectPosition: g.coverPosition ?? 'center' }}
+                />
+              ) : (
+                <span className={`block w-full ${aspect(g)} bg-stone-700`} />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
