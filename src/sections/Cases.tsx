@@ -14,6 +14,8 @@ type CaseCard = {
   phones?: string[];
   /** Optional screen recording for the center phone. */
   phoneVideo?: { src: string; poster: string };
+  /** Code-drawn artwork shown instead of a photo. */
+  art?: ComponentType;
   imageClass?: string;
   imageProps?: { referrerPolicy?: 'no-referrer' };
   bg: string; // frame colour behind the image
@@ -23,20 +25,6 @@ type CaseCard = {
 };
 
 const cases: CaseCard[] = [
-  {
-    path: '/cases/fozguide',
-    titleKey: 'cases.fozguide.title',
-    descKey: 'cases.fozguide.desc',
-    tagKeys: ['cases.fozguide.tag1', 'cases.fozguide.tag2'],
-    year: '2026',
-    image: '/media/fozguide/home.jpg',
-    phones: ['/media/fozguide/passaporte.jpg', '/media/fozguide/home.jpg', '/media/fozguide/roteiros.jpg'],
-    phoneVideo: { src: '/media/fozguide/demo.mp4', poster: '/media/fozguide/demo-poster.jpg' },
-    bg: 'bg-stone-200',
-    accent: 'text-stone-700 border-stone-300 bg-white/60',
-    hover: 'group-hover:text-stone-500',
-    icon: MapTrifold,
-  },
   {
     path: '/cases/repassa',
     titleKey: 'cases.repassa.title',
@@ -67,12 +55,26 @@ const cases: CaseCard[] = [
     descKey: 'cases.contabil.desc',
     tagKeys: ['cases.contabil.tag'],
     year: '2024',
-    image: 'https://akadseguros.com.br/content/uploads/2023/11/seguro-rcp-contador-1-1920x0-c-default.jpg',
-    imageProps: { referrerPolicy: 'no-referrer' },
+    image: '/media/contmatic-pesquisa.png',
+    imageClass: 'object-left-top',
     bg: 'bg-violet-950',
     accent: 'text-violet-700 border-violet-200 bg-violet-50',
     hover: 'group-hover:text-violet-700',
     icon: MagnifyingGlass,
+  },
+  {
+    path: '/cases/fozguide',
+    titleKey: 'cases.fozguide.title',
+    descKey: 'cases.fozguide.desc',
+    tagKeys: ['cases.fozguide.tag1', 'cases.fozguide.tag2'],
+    year: '2026',
+    image: '/media/fozguide/home.jpg',
+    phones: ['/media/fozguide/passaporte.jpg', '/media/fozguide/home.jpg', '/media/fozguide/roteiros.jpg'],
+    phoneVideo: { src: '/media/fozguide/demo.mp4', poster: '/media/fozguide/demo-poster.jpg' },
+    bg: 'bg-stone-200',
+    accent: 'text-stone-700 border-stone-300 bg-white/60',
+    hover: 'group-hover:text-stone-500',
+    icon: MapTrifold,
   },
 ];
 
@@ -120,7 +122,11 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
 
   const frame = (
     <div className={`relative overflow-hidden rounded-[1.5rem] ${c.bg} ${panel ? 'h-full' : 'aspect-[16/10]'}`}>
-      {c.phones ? (
+      {c.art ? (
+        <div className="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]">
+          <c.art />
+        </div>
+      ) : c.phones ? (
         // Own product: real screens in phone frames instead of a photo.
         <div className="absolute inset-0 flex items-center justify-center gap-[4%] px-[6%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]">
           {c.phones.map((src, i) => (
@@ -165,7 +171,7 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
   const text = (
     <div className={`flex flex-col ${panel ? 'h-full justify-between py-4 pl-4 pr-2' : 'p-6 pt-5'}`}>
       <div>
-        <span className="font-serif italic text-3xl leading-none text-stone-400">{String(index + 1).padStart(2, '0')}</span>
+        <span className="font-accent text-3xl leading-none text-stone-400">{String(index + 1).padStart(2, '0')}</span>
         <div className={`flex flex-wrap items-center gap-2 ${panel ? 'mt-10' : 'mt-3'} mb-4`}>
           {c.tagKeys.map((k) => (
             <span key={k} className={`text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded border ${c.accent}`}>

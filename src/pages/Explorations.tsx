@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Copy, Check, Plus } from '@phosphor-icons/react';
+import { Copy, Check, Plus, FilmStrip, Article as ArticleIcon } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
 import { articles, type Article, type Block } from '../data/articles';
 import { BoardSketch } from '../components/BoardSketch';
 import { NotFound } from './NotFound';
+import { AnimationLab } from '../explorations/animations/AnimationLab';
+import { LAB_SLUG, labAnimations } from '../explorations/animations';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -52,7 +54,7 @@ function PromptCard({ step, title, text, draft }: { step: string; title: string;
     <div className="rounded-2xl bg-slate-950 text-stone-200 overflow-hidden my-6">
       <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/10">
         <span className="flex items-center gap-3 min-w-0">
-          <span className="font-serif italic text-lg text-stone-400">{step}</span>
+          <span className="font-accent text-lg text-stone-400">{step}</span>
           <span className="text-sm font-medium text-white truncate">{title}</span>
           {draft && (
             <span className="shrink-0 text-[9px] font-mono uppercase tracking-[0.16em] px-1.5 py-0.5 rounded border border-white/20 text-stone-400">
@@ -94,7 +96,7 @@ function BlockView({ block, index }: { block: Block; index: number }) {
       );
     case 'quote':
       return (
-        <blockquote className="my-10 pl-6 border-l-2 border-slate-900 font-serif italic text-2xl md:text-3xl leading-snug text-slate-900">
+        <blockquote className="my-10 pl-6 border-l-2 border-slate-900 font-accent text-2xl md:text-3xl leading-snug text-slate-900">
           {block.text}
         </blockquote>
       );
@@ -112,7 +114,7 @@ function BlockView({ block, index }: { block: Block; index: number }) {
     case 'learning':
       return (
         <div className="my-8 grid grid-cols-[2.5rem_1fr] gap-x-4">
-          <span className="font-serif italic text-3xl leading-none text-stone-400">{pad(index + 1)}</span>
+          <span className="font-accent text-3xl leading-none text-stone-400">{pad(index + 1)}</span>
           <div>
             <h3 className="text-lg font-semibold text-slate-900 tracking-tight">{block.title}</h3>
             <p className="mt-2">{block.text}</p>
@@ -138,7 +140,7 @@ function ArticleView({ article }: { article: Article }) {
         </div>
         <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.02] text-slate-900 text-balance">
           {article.title}{' '}
-          <span className="font-serif italic font-normal tracking-normal text-stone-500">{article.accent}</span>
+          <span className="font-accent font-normal text-stone-500">{article.accent}</span>
         </h1>
         <p className="mt-8 text-xl text-slate-600 leading-relaxed">{article.lede}</p>
       </header>
@@ -170,27 +172,42 @@ function ArticleView({ article }: { article: Article }) {
 export function Explorations() {
   const { t } = useT();
   const { slug } = useParams();
-  const article = slug ? articles.find((a) => a.slug === slug) : articles[0];
+  const isLab = slug === LAB_SLUG;
+  const article = isLab ? undefined : slug ? articles.find((a) => a.slug === slug) : articles[0];
   const ids = useMemo(() => article?.sections.map((s) => s.id) ?? [], [article]);
   const active = useActiveSection(ids);
 
-  if (!article) return <NotFound />;
+  if (!article && !isLab) return <NotFound />;
 
   return (
     <div className="page-enter max-w-6xl mx-auto px-6 lg:px-12 pt-10 lg:pt-16 pb-16 grid grid-cols-1 lg:grid-cols-[13rem_minmax(0,1fr)] gap-10 lg:gap-14">
       {/* Side menu */}
       <aside className="lg:sticky lg:top-10 lg:self-start">
-        <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-400">{t('article.list')}</div>
+        <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-400">{t('lab.label')}</div>
         <ol className="mt-3 space-y-1">
-          {articles.map((a, i) => {
-            const isOpen = a.slug === article.slug;
+          <li>
+            <Link
+              to={`/exploracoes/${LAB_SLUG}`}
+              className={`press-soft flex gap-3 rounded-xl px-3 py-2.5 ${isLab ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-stone-200/50'}`}
+            >
+              <FilmStrip className="mt-0.5 text-sm shrink-0 text-stone-400" />
+              <span className="flex flex-col">
+                <span className="text-sm font-medium leading-snug">{t('lab.menu')}</span>
+                <span className={`text-xs ${isLab ? 'text-stone-400' : 'text-stone-500'}`}>
+                  {labAnimations.length} · {t('lab.menuMeta')}
+                </span>
+              </span>
+            </Link>
+          </li>
+          {articles.map((a) => {
+            const isOpen = a.slug === article?.slug;
             return (
               <li key={a.slug}>
                 <Link
                   to={`/exploracoes/${a.slug}`}
                   className={`press-soft flex gap-3 rounded-xl px-3 py-2.5 ${isOpen ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-stone-200/50'}`}
                 >
-                  <span className="font-mono text-[10px] mt-0.5 text-stone-400">{pad(i + 1)}</span>
+                  <ArticleIcon className="mt-0.5 text-sm shrink-0 text-stone-400" />
                   <span className="flex flex-col">
                     <span className="text-sm font-medium leading-snug">{a.title.replace(/:$/, '')}</span>
                     <span className={`text-xs ${isOpen ? 'text-stone-400' : 'text-stone-500'}`}>
@@ -229,9 +246,10 @@ export function Explorations() {
             <span className="text-xs">{t('explore.next.title')}</span>
           </li>
         </ol>
+
       </aside>
 
-      <ArticleView article={article} />
+      {article ? <ArticleView article={article} /> : <AnimationLab />}
     </div>
   );
 }

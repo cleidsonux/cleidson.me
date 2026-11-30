@@ -1,73 +1,28 @@
-# React + TypeScript + Vite
+# design.clei — portfólio de Cleidson Franklin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio de Product Design: cases de e-commerce, marketplace e B2B, com foco em arquitetura de regras e dados, pesquisa qualitativa e NoCode aplicado a produto.
 
-Currently, two official plugins are available:
+## Cases
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Case | O que mostra |
+|---|---|
+| **Repassa · Captação Inteligente** | Reabertura da captação de peças com um fluxo NoCode que educa o vendedor antes do envio. Aprovação na triagem de 47% para 74%, ticket médio R$ 328 (+72,6%). |
+| **Repassa · Favoritas & Influencers** | Arquitetura de planos, regras de bonificação e vitrines de influencers, do backoffice ao app. |
+| **Pesquisa Exploratória Contábil** | 6 escritórios, 8 entrevistas e 44 relatos de NPS; o achado que inverteu a priorização do roadmap. |
+| **Fozguide** | Produto próprio: guia offline e trilíngue da tríplice fronteira. |
 
-## React Compiler
+## Stack do site
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React 19 · TypeScript · Vite · Tailwind CSS · Motion · React Router. Conteúdo em PT, EN e ES (`src/i18n` e `src/data`).
 
-## Expanding the ESLint configuration
+## Rodar localmente
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # servidor de desenvolvimento
+npm run build    # checagem de tipos + build de produção
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Contato
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+[LinkedIn](https://www.linkedin.com/in/cleidson-productdesigner/)

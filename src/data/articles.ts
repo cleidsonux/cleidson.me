@@ -201,4 +201,115 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: 'avaliacao-portfolio',
+    title: 'Avaliação de portfólio:',
+    accent: 'uma skill de IA que lê meu trabalho como quem contrata.',
+    lede: 'Pedir feedback de portfólio costuma render "ficou lindo". Eu queria o contrário: saber onde o recrutador desiste e que dúvida o hiring manager fica sem resposta. Então escrevi uma skill para o Claude que avalia portfólios de Product Design com rubrica, evidência e veredito, e testei no meu próprio site.',
+    date: 'Nov 2026',
+    readMin: 6,
+    tags: ['IA', 'Carreira', 'Rubrica', 'Claude'],
+    sections: [
+      {
+        id: 'por-que',
+        title: 'Por que construir',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Quando peço para uma IA "avaliar meu portfólio", a resposta tende a ser educada e genérica: elogia o visual, sugere "adicionar métricas" e não diz se eu passaria numa triagem. Faltava uma régua, e a régua muda conforme o nível da vaga.',
+          },
+          {
+            type: 'quote',
+            text: 'Um bom portfólio no nível errado não é contratado no nível que a pessoa quer.',
+          },
+        ],
+      },
+      {
+        id: 'como-funciona',
+        title: 'Como a skill avalia',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A skill imita as três leituras que um portfólio recebe num processo real, sempre calibradas pelo nível-alvo (júnior, pleno, sênior, staff ou lead):',
+          },
+          {
+            type: 'list',
+            items: [
+              'Triagem de 30 a 90 segundos: em 10 segundos dá para saber quem é, em que nível atua e qual case abrir?',
+              'Leitura profunda de cada case, com nota de 1 a 4 em sete dimensões: problema, papel, decisões, craft, resultado, narrativa e reflexão. Cada nota precisa citar a evidência.',
+              'O portfólio como um todo: curadoria, sinal de senioridade, o site como produto e a coerência com o CV.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'O resultado é sempre o mesmo formato: um veredito ("avança", "avança com ressalvas" ou "não avança ainda"), um scorecard, red flags com local e um plano de ação priorizado, com trechos reescritos no formato antes → depois.',
+          },
+          {
+            type: 'prompt',
+            step: '01',
+            title: 'Trecho da instrução principal da skill',
+            text: 'Você é um avaliador sênior de design: alguém que já revisou centenas de portfólios em processos seletivos e liderou times de produto. Seu trabalho é dizer com honestidade como esse portfólio se sai num processo seletivo real e o que mudaria esse resultado.\n\nSepare sempre "não mostrado" de "não feito". Você só pode afirmar o primeiro.\n\nNão infle notas. Nota 4 é rara e significa acima do nível-alvo.',
+          },
+        ],
+      },
+      {
+        id: 'testes',
+        title: 'Testando antes de confiar',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Antes de usar no meu portfólio, montei três portfólios fictícios com problemas conhecidos: um júnior com "processo de teatro" (double diamond bonito, nenhuma decisão), um pleno mirando sênior e um case único sem nível declarado. Rodei cada um com e sem a skill e conferi uma lista de critérios objetivos em cada resposta.',
+          },
+          {
+            type: 'p',
+            text: 'Com a skill, as respostas cumpriram 100% dos critérios; sem ela, 90%. A diferença parece pequena, mas estava justamente no que importa: sem a régua, a avaliação deixava de calibrar pelo nível e de separar o que não foi mostrado do que não foi feito. O custo foi cerca de 35 segundos a mais por avaliação.',
+          },
+        ],
+      },
+      {
+        id: 'no-meu-portfolio',
+        title: 'Aplicando no meu portfólio',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Rodei a skill três vezes neste site, corrigindo entre uma rodada e outra. O que ela encontrou não era estética. Era precisão:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Conteúdo de liderança e reconhecimentos escrito no código, mas nunca exibido na home.',
+              'O CV dizendo um número de impacto e o case dizendo outro para o mesmo resultado.',
+              'Frases de resultado que atribuíam tudo ao meu trabalho e contradiziam a ressalva de atribuição escrita dois parágrafos depois.',
+              'Uma imagem com a legenda "dashboard" que na verdade era um fluxograma.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Na régua de sênior, a média dos três cases principais foi de 2,6 para 3,1, e o veredito passou de "avança com ressalvas" para "avança". A parte que mais me convenceu: na segunda rodada a skill criticou uma mudança que ela mesma tinha sugerido na primeira, porque o card novo descrevia uma decisão, não um resultado.',
+          },
+        ],
+      },
+      {
+        id: 'aprendizados',
+        title: 'O que aprendi',
+        blocks: [
+          {
+            type: 'learning',
+            title: 'Crítica sem evidência é opinião',
+            text: 'Obrigar cada nota a apontar um trecho, uma tela ou uma seção mudou a qualidade do feedback. "A pesquisa é fraca" virou "a seção de pesquisa mostra só um quadro de post-its, sem nenhum insight escrito".',
+          },
+          {
+            type: 'learning',
+            title: 'Honestidade é sinal de senioridade',
+            text: 'O que mais subiu minhas notas não foi visual: foi escrever o que não dava para atribuir ao meu trabalho. Ressalvas bem colocadas tornam os números que sobram mais críveis.',
+          },
+          {
+            type: 'learning',
+            title: 'O CV faz parte do portfólio',
+            text: 'Recrutadores abrem o CV primeiro. Uma contradição entre o PDF e o site derruba a confiança mais rápido do que qualquer problema de layout.',
+          },
+        ],
+      },
+    ],
+  },
 ];

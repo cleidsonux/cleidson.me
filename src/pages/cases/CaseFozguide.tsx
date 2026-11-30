@@ -100,7 +100,7 @@ export function CaseFozguide() {
         <h1 className="text-5xl md:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.0] text-balance">
           {c.titlePart1}
           <br />
-          <span className="font-serif italic font-normal tracking-normal text-stone-500">{c.titlePart2}</span>
+          <span className="font-accent font-normal text-stone-500">{c.titlePart2}</span>
         </h1>
         <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
         <div className="flex flex-wrap gap-x-10 gap-y-4 pt-6 border-t border-stone-300/70">
@@ -136,7 +136,7 @@ export function CaseFozguide() {
             <p>{c.s1P3}</p>
             <div className="p-6 bg-white/70 border-l-2 border-slate-900 rounded-r-2xl">
               <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400 block mb-2">{c.s1HmwLabel}</span>
-              <p className="font-serif text-2xl italic text-slate-800 leading-snug">{c.s1Hmw}</p>
+              <p className="font-accent text-2xl text-slate-800 leading-snug">{c.s1Hmw}</p>
             </div>
           </section>
 
@@ -169,7 +169,7 @@ export function CaseFozguide() {
             <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-8 pt-2">
               {c.s3Items.map((item, i) => (
                 <li key={item.title} className="border-t border-stone-300 pt-4">
-                  <span className="font-serif italic text-2xl text-stone-400">{pad(i + 1)}</span>
+                  <span className="font-accent text-2xl text-stone-400">{pad(i + 1)}</span>
                   <h3 className="mt-1 text-base font-semibold text-slate-900">{item.title}</h3>
                   <p className="mt-1 text-sm text-slate-500 leading-relaxed">{item.text}</p>
                 </li>
@@ -185,7 +185,7 @@ export function CaseFozguide() {
               <span className="w-1.5 h-1.5 rounded-full bg-stone-400" />
               {c.asideLabel}
             </span>
-            <p className="font-serif text-lg italic text-stone-300 leading-relaxed">{c.asideQuote}</p>
+            <p className="font-accent text-lg text-stone-300 leading-relaxed">{c.asideQuote}</p>
             <div className="border-t border-white/10 pt-5 space-y-3">
               {c.asideRows.map((r) => (
                 <div key={r.label} className="flex items-center justify-between text-sm">
@@ -254,7 +254,7 @@ export function CaseFozguide() {
             <Eyebrow>{c.s5Label}</Eyebrow>
             <H2>{c.s5Title}</H2>
             <p>{c.s5P1}</p>
-            <blockquote className="my-8 pl-6 border-l-2 border-slate-900 font-serif italic text-3xl md:text-4xl leading-snug text-slate-900">
+            <blockquote className="my-8 pl-6 border-l-2 border-slate-900 font-accent text-3xl md:text-4xl leading-snug text-slate-900">
               {c.s5Quote}
             </blockquote>
             <p>{c.s5P2}</p>
@@ -282,7 +282,7 @@ export function CaseFozguide() {
             <div className="space-y-8 pt-2">
               {c.s7Items.map((item, i) => (
                 <div key={item.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4">
-                  <span className="font-serif italic text-3xl leading-none text-stone-400">{pad(i + 1)}</span>
+                  <span className="font-accent text-3xl leading-none text-stone-400">{pad(i + 1)}</span>
                   <div>
                     <h3 className="text-lg font-semibold text-slate-900 tracking-tight">{item.title}</h3>
                     <p className="mt-2">{item.text}</p>

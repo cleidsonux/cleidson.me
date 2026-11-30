@@ -24,13 +24,17 @@ export function Hero() {
 
           <h1 className="text-[2.75rem] md:text-6xl xl:text-7xl font-semibold tracking-tight text-slate-900 leading-[0.98] text-balance enter-item" style={i(1)}>
             {t('hero.h1.line1')}{' '}
-            <span className="font-serif italic font-normal tracking-normal text-stone-500">{t('hero.h1.line2')}</span>
+            <span className="font-accent font-normal text-stone-500">{t('hero.h1.line2')}</span>
           </h1>
 
           <p className="mt-8 text-slate-600 text-lg leading-relaxed max-w-lg enter-item" style={i(2)}>
             {t('hero.description.pre')}
             <strong className="text-slate-900 font-semibold">{t('hero.description.name')}</strong>
             {t('hero.description.post')}
+          </p>
+
+          <p className="mt-4 text-sm font-mono text-stone-600 max-w-lg enter-item" style={i(2)}>
+            {t('hero.now')}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3 enter-item" style={i(3)}>

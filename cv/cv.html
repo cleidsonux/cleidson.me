@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CV · Cleidson Franklin · Product Designer</title>
+<!-- Fonte do CV. Para gerar o PDF: npm run cv (Chrome headless → public/media/CV_CLEIDSON_PD.pdf) -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1e293b; font-size: 9.1pt; line-height: 1.33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { display: grid; grid-template-columns: 68mm 1fr; height: 297mm; overflow: hidden; }
+  aside { background: #1f2937; color: #e5e7eb; padding: 16mm 7mm 12mm 9mm; }
+  aside h3 { font-size: 10.5pt; letter-spacing: .02em; color: #fff; margin: 0 0 2.2mm; }
+  aside h3::after { content: ""; display: block; width: 9mm; height: 2px; background: #10b981; margin-top: 1.6mm; }
+  aside section { margin-bottom: 6mm; }
+  aside p, aside li { font-size: 8.6pt; color: #d1d5db; }
+  aside ul { list-style: none; }
+  aside li::before { content: "• "; }
+  aside h4 { font-size: 8.8pt; color: #fff; margin: 2mm 0 .5mm; }
+  .lang { display: grid; grid-template-columns: 20mm 1fr; font-size: 8.6pt; }
+  .lang b { color: #fff; } .lang span { color: #9ca3af; }
+  main { padding: 12mm 12mm 8mm 11mm; }
+  h1 { font-size: 25pt; letter-spacing: -.01em; color: #0f172a; line-height: 1.05; }
+  .role { font-size: 12pt; color: #64748b; margin-top: 1.5mm; }
+  .sec { border-top: 1px solid #e2e8f0; margin-top: 3.6mm; padding-top: 3mm; }
+  h2 { font-size: 11.5pt; color: #0f172a; margin-bottom: 2mm; }
+  .job { margin-bottom: 2.6mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .co { font-weight: 700; font-size: 10.2pt; color: #0f172a; }
+  .when { color: #94a3b8; font-size: 8.8pt; white-space: nowrap; }
+  .pos { font-style: italic; color: #64748b; font-size: 8.9pt; }
+  .where { color: #64748b; font-size: 8.8pt; white-space: nowrap; }
+  .job ul { margin: 1mm 0 0 4mm; }
+  .job li { margin-bottom: .6mm; }
+  .hl { font-weight: 700; color: #0f172a; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <section>
+      <h3>CONTATO</h3>
+      <p>Foz do Iguaçu, PR</p>
+      <p>cleidson.ux@gmail.com</p>
+      <p>+55 45 99124-9512</p>
+      <p>linkedin.com/in/<br>cleidson-productdesigner</p>
+      <p>cleiux.vercel.app</p>
+    </section>
+    <section>
+      <h3>IDIOMAS</h3>
+      <div class="lang"><b>Português</b><span>Nativo</span></div>
+      <div class="lang"><b>Espanhol</b><span>Intermediário</span></div>
+      <div class="lang"><b>Inglês</b><span>Intermediário</span></div>
+    </section>
+    <section>
+      <h3>HABILIDADES</h3>
+      <h4>UX &amp; Produto</h4>
+      <ul><li>UX Research e Discovery</li><li>Arquitetura de regras e fluxos</li><li>Métricas (KPIs, conversão)</li><li>Testes A/B</li><li>Jornada do usuário</li></ul>
+      <h4>UI &amp; Design</h4>
+      <ul><li>Style Guide e Design Tokens</li><li>Prototipagem</li><li>Acessibilidade</li><li>iOS &amp; Material Design</li></ul>
+      <h4>Tech &amp; Dados</h4>
+      <ul><li>IA aplicada ao design</li><li>NoCode (Make, n8n)</li><li>Vibe coding</li><li>Análise de dados</li><li>HTML/CSS</li></ul>
+      <h4>Ferramentas</h4>
+      <ul><li>Figma</li><li>Miro / FigJam</li><li>Notion</li><li>Supabase</li></ul>
+    </section>
+    <section>
+      <h3>RECONHECIMENTOS</h3>
+      <ul>
+        <li>2º lugar · Hackatour Cataratas 2025</li>
+        <li>3º lugar · O-Hack-ta-on 2024</li>
+        <li>Menção honrosa · Hackathon Solar Coca-Cola</li>
+        <li>Top 100 · StartupCE 2022</li>
+        <li>Grand Prix de Inovação</li>
+        <li>Pitch Day Alphilab</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <h1>Cleidson Franklin</h1>
+    <p class="role">Product Designer</p>
+
+    <div class="sec">
+      <h2>Sobre mim</h2>
+      <p>Product Designer com 5+ anos em e-commerce, marketplace, B2B e agro. Desenho regras, dados e fluxos junto com produto e engenharia, e acompanho o resultado em produção. Experiência com UX Research, Style Guides, métricas de produto e uso prático de IA e NoCode no processo de design.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Experiência profissional</h2>
+
+      <div class="job">
+        <div class="row"><span class="co">H2O Innovation</span><span class="when">Out 2026 — Atual</span></div>
+        <div class="row"><span class="pos">Product Designer · Inovação no Agro</span><span class="where">Brasil e Paraguai</span></div>
+        <ul><li>Product Designer em produtos digitais de inovação para o agronegócio, com atuação no Brasil e no Paraguai.</li></ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><span class="co">Fóton Informática</span><span class="when">Mar 2026 — Out 2026</span></div>
+        <div class="row"><span class="pos">UX/UI Designer · Caixa Econômica Federal</span><span class="where">Brasília, DF</span></div>
+        <ul><li>UX/UI Designer alocado na Caixa Econômica Federal, em interfaces de produtos digitais bancários.</li></ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><span class="co">Repassa (Grupo Renner) · via Soluevo</span><span class="when">Jul 2024 — Mar 2026</span></div>
+        <div class="row"><span class="pos">Product Designer · E-commerce e marketplace</span><span class="where">Remoto · São Paulo, SP</span></div>
+        <ul>
+          <li>Liderei a reabertura da captação de peças com um fluxo NoCode + IA que educa o vendedor antes do envio, destravando uma operação parada há 5 meses junto a marketing, comercial e diretoria.</li>
+          <li><span class="hl">Aprovação na triagem de 47% para 74%</span> e <span class="hl">ticket médio de R$ 328 (+72,6%)</span>, com 152 mil peças avaliadas no formulário de pré-aprovação.</li>
+          <li>Arquitetei o programa Favoritas &amp; Influencers (planos, regras de bonificação e vitrines), do backoffice ao app.</li>
+          <li>Estruturei o design interno do zero: Figma, design tokens, templates de discovery e Style Guide.</li>
+          <li>Conduzi 7 entrevistas e contratei a designer do time; após a saída dela, operei sozinho 3 squads (vendedores, compradores e backoffice).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><span class="co">Contmatic Phoenix</span><span class="when">Mar 2023 — Mai 2024</span></div>
+        <div class="row"><span class="pos">UX/UI Designer · ERP Contábil</span><span class="where">Remoto · São Paulo, SP</span></div>
+        <ul>
+          <li>Pesquisa exploratória com 6 escritórios de contabilidade (8 entrevistas e 44 relatos de NPS). Mostrou que a dor mais cara não era a mais citada; repriorizamos o discovery no Jira Product Discovery e o time passou às telas de lançamentos e relatórios.</li>
+          <li>Módulo contábil junto a PO/PM e evolução do Design System interno.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><span class="co">MerX Carbon</span><span class="when">Ago 2022 — Mar 2023</span></div>
+        <div class="row"><span class="pos">Product Designer · SaaS Agro</span><span class="where">Remoto · São Paulo, SP</span></div>
+        <ul><li>Ferramentas B2B para o agro, com geoprocessamento e monitoramento de CBIOs, em parceria direta com engenharia e com Atomic Design e Design System.</li></ul>
+      </div>
+
+      <div class="job">
+        <div class="row"><span class="co">Alldesk · Grupo Meirelles e Freitas</span><span class="when">Mar 2021 — Ago 2022</span></div>
+        <div class="row"><span class="pos">Operador de SAC + Co-fundador MIStech</span><span class="where">Fortaleza, CE</span></div>
+        <ul><li>Em paralelo ao SAC, cofundei a MIStech, sistema de monitoria para call centers, no programa interno de inovação; semifinal do StartupCE 2022. Primeira atuação prática em UX, UI e produto.</li></ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>Formação acadêmica</h2>
+      <div class="row"><span class="co">Tecnólogo em Tecnologia da Informação</span><span class="when">2018 — 2020</span></div>
+      <p class="pos">Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE) · Concluído</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

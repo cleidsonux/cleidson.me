@@ -17,7 +17,7 @@ export function CasePesquisaContabil() {
         </div>
         <h1 className="text-5xl md:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.0] text-balance">
           {c.titlePart1} <br />
-          <span className="font-serif italic font-normal tracking-normal text-violet-600">{c.titlePart2}</span>
+          <span className="font-accent font-normal text-violet-600">{c.titlePart2}</span>
         </h1>
         <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
       </header>
@@ -28,7 +28,7 @@ export function CasePesquisaContabil() {
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-violet-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
-            <span className="text-white text-3xl md:text-4xl font-serif italic block">{c.coverHeadline}</span>
+            <span className="text-white text-3xl md:text-4xl font-accent block">{c.coverHeadline}</span>
             <span className="text-slate-300 text-sm">{c.coverSub}</span>
           </div>
         </div>
@@ -126,6 +126,7 @@ export function CasePesquisaContabil() {
               </div>
             </div>
             <p>{c.s5P1}</p>
+            <p><strong className="text-slate-900">{c.s5OutcomeTitle}:</strong> {c.s5Outcome}</p>
             <div className="p-5 bg-amber-50 border border-amber-100 rounded-2xl">
               <div className="flex gap-3">
                 <Warning weight="fill" className="text-amber-500 text-xl mt-0.5 shrink-0" />
@@ -143,7 +144,7 @@ export function CasePesquisaContabil() {
           <div className="p-6 bg-slate-950 text-white rounded-[2rem] sticky top-8 shadow-xl shadow-stone-900/15 space-y-6">
             <div>
               <h3 className="text-[10px] font-mono text-violet-400 uppercase tracking-widest mb-3 flex items-center gap-2"><Lightbulb weight="fill" /> {c.sideStrategicLabel}</h3>
-              <p className="font-serif text-base italic text-slate-300 leading-relaxed">{c.sideStrategic}</p>
+              <p className="font-accent text-base text-slate-300 leading-relaxed">{c.sideStrategic}</p>
             </div>
             <hr className="border-slate-700" />
             <div>

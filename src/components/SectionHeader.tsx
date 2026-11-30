@@ -40,7 +40,7 @@ export function SectionHeader({
         {accent && (
           <>
             {' '}
-            <span className={`font-serif italic font-normal tracking-normal ${dark ? 'text-slate-400' : 'text-stone-500'}`}>
+            <span className={`font-accent font-normal ${dark ? 'text-slate-400' : 'text-stone-500'}`}>
               {accent}
             </span>
           </>

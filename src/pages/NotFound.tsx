@@ -7,7 +7,7 @@ export function NotFound() {
   return (
     <main className="page-enter min-h-screen flex items-center justify-center px-6">
       <div className="text-center max-w-md">
-        <span className="block font-serif italic text-[9rem] leading-none text-stone-300 select-none">
+        <span className="block font-accent text-[9rem] leading-none text-stone-300 select-none">
           {t('notfound.code')}
         </span>
         <h1 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mt-2 text-balance">

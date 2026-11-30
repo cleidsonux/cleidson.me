@@ -63,7 +63,7 @@ export function Shelf() {
             </div>
           </div>
           <div key={open} className="quote-in mt-6 md:mt-auto">
-            <h4 className="font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{book.title}</h4>
+            <h4 className="font-accent text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{book.title}</h4>
             {book.author && <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">{book.author}</p>}
             <div className="mt-6 pt-5 border-t border-white/10 max-w-xl">
               <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-500">{t('repertoire.idea')}</span>
@@ -205,7 +205,7 @@ export function Records() {
             {pad(current + 1)} / {pad(albums.length)} · {t('repertoire.preview')}
           </span>
           <div key={current} className="quote-in">
-            <h4 className="mt-5 font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{track.title}</h4>
+            <h4 className="mt-5 font-accent text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{track.title}</h4>
             <p className="mt-3 text-base text-stone-300">{track.artist}</p>
             <p className="mt-1 text-xs font-mono uppercase tracking-[0.14em] text-stone-500">
               {track.album}
@@ -337,7 +337,7 @@ export function Cartridges() {
               <GameController weight="fill" className="text-xs" />
               {game.platform}
             </span>
-            <h4 className="mt-4 font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{game.title}</h4>
+            <h4 className="mt-4 font-accent text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">{game.title}</h4>
             <p className="mt-3 text-sm font-mono uppercase tracking-[0.14em] text-stone-400">
               {game.studio}
               {game.year && ` · ${game.year}`}

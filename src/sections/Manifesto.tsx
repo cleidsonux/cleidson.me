@@ -24,7 +24,7 @@ export function Manifesto() {
             className="reveal-item group border-t border-stone-300 pt-6 hover:border-slate-900 transition-colors duration-300"
             style={{ '--i': i } as React.CSSProperties}
           >
-            <span className="block font-serif italic text-5xl leading-none text-stone-400 group-hover:text-emerald-600 transition-colors duration-300">
+            <span className="block font-accent text-5xl leading-none text-stone-400 group-hover:text-emerald-600 transition-colors duration-300">
               0{i + 1}
             </span>
             <h3 className="mt-6 text-xl font-semibold text-slate-900 tracking-tight">

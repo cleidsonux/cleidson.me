@@ -17,7 +17,7 @@ export function CaseFavoritas() {
         </div>
         <h1 className="text-5xl md:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.0] text-balance">
           {c.titlePart1}<br />
-          <span className="font-serif italic font-normal tracking-normal text-rose-600 whitespace-pre-line">{c.titlePart2}</span>
+          <span className="font-accent font-normal text-rose-600 whitespace-pre-line">{c.titlePart2}</span>
         </h1>
         <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
         <div className="flex flex-wrap gap-x-10 gap-y-4 pt-6 border-t border-stone-300/70">
@@ -36,7 +36,7 @@ export function CaseFavoritas() {
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-rose-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
-            <span className="text-white text-3xl md:text-4xl font-serif italic block">{c.coverHeadline}</span>
+            <span className="text-white text-3xl md:text-4xl font-accent block">{c.coverHeadline}</span>
             <span className="text-slate-300 text-sm">{c.coverSub}</span>
           </div>
         </div>
@@ -53,7 +53,7 @@ export function CaseFavoritas() {
             <p>{c.s1P3}</p>
             <div className="p-6 bg-stone-100/70 border-l-4 border-rose-400 rounded-r-2xl">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 block mb-2">{c.s1HmwLabel}</span>
-              <p className="font-serif text-2xl italic text-slate-800 leading-snug">{c.s1Hmw}</p>
+              <p className="font-accent text-2xl text-slate-800 leading-snug">{c.s1Hmw}</p>
             </div>
           </section>
 
@@ -180,23 +180,25 @@ export function CaseFavoritas() {
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-rose-700"><span className="w-1.5 h-1.5 rounded-full bg-rose-600" />{c.s6Label}</span>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s6Title}</h2>
             <p>{c.s6P1}</p>
-            <div className="grid grid-cols-2 gap-4 mt-2">
-              <div className="p-6 bg-slate-900 text-white rounded-2xl">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 block mb-3">{c.s6Metric1Label}</span>
-                <span className="text-4xl font-bold text-white block leading-none mb-1">{c.s6Metric1Value}</span>
-                <p className="text-xs text-slate-400 leading-relaxed">{c.s6Metric1Text}</p>
-              </div>
-              <div className="p-6 bg-rose-700 text-white rounded-2xl">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-rose-300 block mb-3">{c.s6Metric2Label}</span>
-                <span className="text-4xl font-bold text-white block leading-none mb-1">{c.s6Metric2Value}</span>
-                <p className="text-xs text-rose-200 leading-relaxed">{c.s6Metric2Text}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {/* Attributable results lead; operation-wide numbers stay as quiet context below. */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
               {c.s6Kpis.map((kpi, i) => (
-                <div key={i} className="p-4 bg-white/70 border border-stone-200 rounded-2xl text-center">
-                  <span className={`text-2xl font-bold block ${i === 2 ? 'text-rose-600' : 'text-slate-900'}`}>{kpi.value}</span>
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mt-1">{kpi.label}</span>
+                <div key={i} className={`p-5 rounded-2xl ${i === 0 ? 'bg-slate-900 text-white' : i === 2 ? 'bg-rose-700 text-white' : 'bg-white/70 border border-stone-200'}`}>
+                  <span className={`text-3xl md:text-4xl font-bold block leading-none ${i === 0 || i === 2 ? 'text-white' : 'text-slate-900'}`}>{kpi.value}</span>
+                  <span className={`text-[10px] font-mono uppercase tracking-widest block mt-3 ${i === 0 ? 'text-slate-400' : i === 2 ? 'text-rose-200' : 'text-slate-400'}`}>{kpi.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {[
+                { label: c.s6Metric1Label, value: c.s6Metric1Value, text: c.s6Metric1Text },
+                { label: c.s6Metric2Label, value: c.s6Metric2Value, text: c.s6Metric2Text },
+              ].map((m) => (
+                <div key={m.label} className="flex items-baseline gap-3 px-4 py-3 border border-dashed border-stone-300 rounded-xl">
+                  <span className="text-base font-semibold text-slate-600 shrink-0">{m.value}</span>
+                  <span className="text-xs text-slate-500 leading-snug">
+                    <span className="font-mono uppercase tracking-widest text-[10px] text-slate-400">{m.label}</span> · {m.text}
+                  </span>
                 </div>
               ))}
             </div>
@@ -263,7 +265,7 @@ export function CaseFavoritas() {
           <div className="p-6 bg-slate-950 text-white rounded-[2rem] sticky top-8 shadow-xl shadow-stone-900/15 space-y-6">
             <div>
               <h3 className="text-[10px] font-mono text-rose-400 uppercase tracking-widest mb-3 flex items-center gap-2"><Lightbulb weight="fill" /> {c.sideStrategicLabel}</h3>
-              <p className="font-serif text-base italic text-slate-300 leading-relaxed">{c.sideStrategic}</p>
+              <p className="font-accent text-base text-slate-300 leading-relaxed">{c.sideStrategic}</p>
             </div>
             <hr className="border-slate-700" />
             <div>

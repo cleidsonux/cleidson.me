@@ -45,7 +45,7 @@ export function Mentoring() {
       <aside className="lg:col-span-5 rounded-[2rem] border border-stone-200 bg-white/70 backdrop-blur-sm p-8 shadow-sm reveal-group">
         <div className="reveal-item flex items-end gap-4 pb-6 border-b border-stone-200" style={{ '--i': 0 } as React.CSSProperties}>
           {statNumber && (
-            <span className="font-serif italic text-7xl leading-[0.8] text-slate-900">{statNumber}</span>
+            <span className="font-accent text-7xl leading-[0.8] text-slate-900">{statNumber}</span>
           )}
           <span className="flex flex-col pb-1">
             <span className="text-sm font-semibold text-slate-900">{statText}</span>

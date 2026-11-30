@@ -30,7 +30,7 @@ export function CaseRepassa() {
         </div>
         <h1 className="text-5xl md:text-7xl font-semibold text-slate-900 tracking-tight leading-[1.0] text-balance">
           {c.titlePart1}<br />
-          <span className="font-serif italic font-normal tracking-normal text-emerald-600 whitespace-pre-line">{c.titlePart2}</span>
+          <span className="font-accent font-normal text-emerald-600 whitespace-pre-line">{c.titlePart2}</span>
         </h1>
         <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
         <div className="flex flex-wrap gap-x-10 gap-y-4 pt-6 border-t border-stone-300/70">
@@ -48,7 +48,7 @@ export function CaseRepassa() {
         <div className="absolute inset-0 flex flex-col items-end justify-end p-10" style={{ background: 'linear-gradient(135deg, rgba(120,113,108,0.3) 0%, rgba(15,23,42,0.6) 100%)' }}>
           <div className="text-right">
             <span className="text-emerald-400 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
-            <span className="text-white text-3xl md:text-4xl font-serif italic block">{c.coverHeadline}</span>
+            <span className="text-white text-3xl md:text-4xl font-accent block">{c.coverHeadline}</span>
             <span className="text-slate-400 text-sm">{c.coverSub}</span>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function CaseRepassa() {
             <p>{c.s1P3}</p>
             <div className="p-6 bg-stone-100/70 border-l-4 border-emerald-400 rounded-r-2xl">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 block mb-2">{c.s1HmwLabel}</span>
-              <p className="font-serif text-2xl italic text-slate-800 leading-snug">{c.s1Hmw}</p>
+              <p className="font-accent text-2xl text-slate-800 leading-snug">{c.s1Hmw}</p>
             </div>
           </section>
 
@@ -161,36 +161,24 @@ export function CaseRepassa() {
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s5Title}</h2>
             <p>{c.s5P1}</p>
 
-            {[
-              { n: 1, screen: c.s5Screens[0], img: 'screencapture-captacao-repassa-figma-site-2026-05-10-11_25_41.png' },
-              { n: 2, screen: c.s5Screens[1], img: 'screencapture-captacao-repassa-figma-site-2026-05-10-11_26_10.png' },
-            ].map(({ n, screen, img }) => (
-              <div key={n} className="space-y-2">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">{n}</span>
-                  <span className="text-sm font-semibold text-slate-700">{screen.label}</span>
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
-                  <img src={`/media/Repassa/${img}`} alt={`Tela ${n}`} className="w-full object-cover object-top" />
-                </div>
-                <p className="text-xs text-slate-400 font-mono text-center">{screen.caption}</p>
-              </div>
-            ))}
-
-            <div className="space-y-2">
-              <div className="flex items-center gap-3 mb-2">
-                <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
-                <span className="text-sm font-semibold text-slate-700">{c.s5Tela3Label}</span>
-              </div>
-              <div className="grid sm:grid-cols-2 gap-3">
-                <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
-                  <img src="/media/Repassa/screencapture-captacao-repassa-figma-site-2026-05-10-11_26_46.png" alt="Tela 3a" className="w-full object-cover object-top" />
-                </div>
-                <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-sm">
-                  <img src="/media/Repassa/screencapture-captacao-repassa-figma-site-2026-05-10-11_27_35.png" alt="Tela 3b" className="w-full object-cover object-top" />
-                </div>
-              </div>
-              <p className="text-xs text-slate-400 font-mono text-center">{c.s5Tela3Caption}</p>
+            {/* Real screens from the form (captured from its code), shown at phone width so text stays legible. */}
+            <div className="-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-3">
+              {[
+                'form-01-boas-vindas.jpg',
+                'form-02-marcas.jpg',
+                'form-03-confirmacao.jpg',
+              ].map((img, i) => (
+                <figure key={img} className="shrink-0 w-[280px] sm:w-[300px] snap-start space-y-3">
+                  <div className="flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
+                    <span className="text-sm font-semibold text-slate-700 leading-snug">{c.s5Screens[i].label}</span>
+                  </div>
+                  <a href={`/media/Repassa/${img}`} target="_blank" rel="noreferrer" className="block rounded-[1.75rem] overflow-hidden border-4 border-slate-900 shadow-md">
+                    <img src={`/media/Repassa/${img}`} alt={c.s5Screens[i].label} loading="lazy" className="w-full" />
+                  </a>
+                  <figcaption className="text-xs text-slate-500 leading-relaxed">{c.s5Screens[i].caption}</figcaption>
+                </figure>
+              ))}
             </div>
 
             <div className="p-5 bg-emerald-50 border border-emerald-100 rounded-2xl">
@@ -209,9 +197,13 @@ export function CaseRepassa() {
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s6Title}</h2>
             <p>{c.s6P1}</p>
             <div className="aspect-[16/10] bg-slate-100 rounded-2xl overflow-hidden border border-stone-200 relative shadow-md mt-4">
-              <img src="/media/discovery.png" alt="Dashboard Repassa" className="w-full h-full object-cover object-top" />
+              <img src="/media/discovery.png" alt="Fluxograma da pré-triagem" className="w-full h-full object-cover object-top" />
             </div>
-            <p className="text-xs text-slate-400 font-mono text-center">{c.s6Caption}</p>
+            <p className="text-xs text-slate-500 font-mono text-center">{c.s6Caption}</p>
+            <a href="/media/Repassa/painel-admin.jpg" target="_blank" rel="noreferrer" className="block rounded-2xl overflow-hidden border border-stone-200 shadow-md mt-6">
+              <img src="/media/Repassa/painel-admin.jpg" alt="Painel admin da captação" loading="lazy" className="w-full" />
+            </a>
+            <p className="text-xs text-slate-500 font-mono text-center">{c.s6DashCaption}</p>
           </section>
 
           <section className="space-y-5 reveal">
@@ -244,7 +236,7 @@ export function CaseRepassa() {
                 <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block mb-6">{c.s8KeyApproval}</span>
                 <div className="flex items-center gap-8">
                   <div>
-                    <span className="text-5xl font-bold text-emerald-400 tracking-tight">+84%</span>
+                    <span className="text-5xl font-bold text-emerald-400 tracking-tight">47% → 74%</span>
                     <p className="text-xs text-slate-500 mt-1">{c.s8KeyApprovalSub}</p>
                   </div>
                   <div className="ml-auto text-right hidden sm:block">
@@ -331,7 +323,7 @@ export function CaseRepassa() {
           <div className="p-6 bg-slate-950 text-white rounded-[2rem] sticky top-8 shadow-xl shadow-stone-900/15 space-y-6">
             <div>
               <h3 className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest mb-3 flex items-center gap-2"><Lightbulb weight="fill" /> {c.sideStrategicLabel}</h3>
-              <p className="font-serif text-base italic text-slate-300 leading-relaxed">{c.sideStrategic}</p>
+              <p className="font-accent text-base text-slate-300 leading-relaxed">{c.sideStrategic}</p>
             </div>
             <hr className="border-slate-700" />
             <div>

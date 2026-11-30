@@ -1,7 +1,7 @@
 import colors from 'tailwindcss/colors';
 
 /**
- * Two-colour system: ink (the title colour) + stone (the serif accent colour),
+ * Two-colour system: ink (the title colour) + stone (the accent colour),
  * each with its light/dark steps, on the paper background.
  *
  * - `slate` is the ink family: warm stone greys for 50–700 and the original
@@ -55,7 +55,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        accent: ['Archivo', 'Inter', 'system-ui', 'sans-serif'],
       },
     },
   },

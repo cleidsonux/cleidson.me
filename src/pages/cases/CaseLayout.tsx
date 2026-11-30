@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { useEffect, type ReactNode } from 'react';
 import { useT } from '../../i18n/LangContext';
 
-export type CaseSlug = 'fozguide' | 'repassa' | 'favoritas' | 'pesquisa-contabil';
+export type CaseSlug = 'fozguide' | 'repassa' | 'fidelidade' | 'favoritas' | 'pesquisa-contabil';
 
 const sequence: { slug: CaseSlug; path: string; nameKey: string }[] = [
   { slug: 'fozguide', path: '/cases/fozguide', nameKey: 'casename.fozguide' },
@@ -48,7 +48,7 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
             <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500">
               <ArrowLeft weight="bold" className="group-hover:-translate-x-0.5 transition-transform" /> {t('casenav.prev')}
             </span>
-            <span className="font-serif italic text-2xl text-slate-900">{t(prev.nameKey)}</span>
+            <span className="font-accent text-2xl text-slate-900">{t(prev.nameKey)}</span>
           </Link>
         ) : (
           <span className="hidden sm:block" />
@@ -61,7 +61,7 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
             <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500">
               {t('casenav.next')} <ArrowRight weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
             </span>
-            <span className="font-serif italic text-2xl text-slate-900">{t(next.nameKey)}</span>
+            <span className="font-accent text-2xl text-slate-900">{t(next.nameKey)}</span>
           </Link>
         )}
       </nav>

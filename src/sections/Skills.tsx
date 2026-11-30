@@ -32,7 +32,7 @@ export function Skills() {
           {[...tools, ...tools].map((name, idx) => (
             <Fragment key={idx}>
               <span className="text-base font-medium text-slate-700 whitespace-nowrap">{name}</span>
-              <span aria-hidden className="font-serif italic text-emerald-600/70 text-lg">✦</span>
+              <span aria-hidden className="font-accent text-emerald-600/70 text-lg">✦</span>
             </Fragment>
           ))}
         </div>

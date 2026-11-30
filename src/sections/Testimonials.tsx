@@ -60,7 +60,7 @@ export function Testimonials() {
           description={t('recomendacoes.subtitle')}
         />
         <div className="flex items-end gap-4 shrink-0">
-          <span className="font-serif italic text-7xl leading-[0.75] text-slate-900">{pad(total)}</span>
+          <span className="font-accent text-7xl leading-[0.75] text-slate-900">{pad(total)}</span>
           <span className="flex flex-col gap-2 pb-0.5">
             <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500 max-w-[10rem]">
               {t('recomendacoes.count')}
@@ -83,8 +83,8 @@ export function Testimonials() {
         <figure className="lg:col-span-8 lg:min-h-0 flex flex-col rounded-[2rem] border border-stone-200 bg-white/70 backdrop-blur-sm p-8 md:p-10 shadow-sm">
           {/* key → remount so each quote eases in */}
           <div key={active} className="quote-in flex-1 min-h-0 flex flex-col">
-            <span aria-hidden className="block font-serif italic text-6xl leading-[0.6] h-7 text-stone-300 select-none">“</span>
-            <blockquote className="font-serif text-2xl md:text-[1.75rem] [@media(max-height:820px)]:text-[1.4rem] leading-[1.32] text-slate-900 text-pretty">
+            <span aria-hidden className="block font-accent text-6xl leading-[0.6] h-7 text-stone-300 select-none">“</span>
+            <blockquote className="font-accent text-2xl md:text-[1.75rem] [@media(max-height:820px)]:text-[1.4rem] leading-[1.32] text-slate-900 text-pretty">
               {text}
             </blockquote>
             <figcaption className="mt-auto pt-8 flex items-center gap-3">

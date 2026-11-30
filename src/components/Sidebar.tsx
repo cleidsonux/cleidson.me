@@ -116,7 +116,7 @@ function SidebarContent({
             <Icon weight={isActive ? 'fill' : 'regular'} className="text-base shrink-0" />
             <span className="flex flex-col min-w-0 leading-tight">
               <span className={`text-sm ${isActive ? 'font-medium' : ''}`}>{t(offscreenItem.labelKey)}</span>
-              <span className="font-serif italic text-[13px] text-stone-400 truncate">{t('offscreen.menuHint')}</span>
+              <span className="font-accent text-[13px] text-stone-400 truncate">{t('offscreen.menuHint')}</span>
             </span>
             {isActive ? (
               <span className="ml-auto w-1.5 h-1.5 rounded-full bg-slate-900 shrink-0" />

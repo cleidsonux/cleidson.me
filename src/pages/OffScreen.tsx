@@ -55,8 +55,8 @@ function DayView() {
             </div>
           </div>
           <div key={active} className="quote-in mt-6 md:mt-auto">
-            <span className="day-time block font-serif italic text-6xl [@media(max-height:820px)]:text-5xl leading-none text-stone-500">{m.time}</span>
-            <h4 className="mt-4 font-serif italic text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">
+            <span className="day-time block font-accent text-6xl [@media(max-height:820px)]:text-5xl leading-none text-stone-500">{m.time}</span>
+            <h4 className="mt-4 font-accent text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">
               {m.title[lang]}
             </h4>
             <p className="mt-5 text-lg leading-relaxed text-stone-300 max-w-xl">{m.text[lang]}</p>

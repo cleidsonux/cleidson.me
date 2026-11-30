@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Teo — falando">
+  <style>
+  .agent,.body,.eyes{transform-box:view-box}
+  .agent{transform-origin:256px 422px}
+  .body{transform-origin:256px 422px}
+  .eyes{transform-origin:296px 300px}
+  .eye{transform-box:fill-box;transform-origin:center}
+  .ripple{transform-box:fill-box;transform-origin:center;opacity:0}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+  .body{animation:talk .5s ease-in-out infinite}
+  .eyes{animation:bob .5s ease-in-out infinite}
+  .eye{animation:squint .5s ease-in-out infinite}
+  @keyframes talk{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.955)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  @keyframes squint{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+  </style>
+  
+  <g class="agent">
+    <path class="body" d="M268 104 C274 98 280 102 282 112 C292 168 368 222 368 306 C368 372 318 422 256 422 C194 422 146 374 146 308 C146 236 228 178 258 116 C261 109 264 106 268 104 Z" fill="#000"/>
+    <g class="eyes" fill="#fff">
+      <ellipse class="eye" cx="262" cy="300" rx="21" ry="29"/>
+      <ellipse class="eye" cx="330" cy="300" rx="21" ry="29"/>
+    </g>
+  </g>
+</svg>
