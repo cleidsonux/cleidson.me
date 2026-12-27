@@ -5,48 +5,34 @@ import { AWARDS } from '../../site/content';
 
 /*
  * Reconhecimentos: um cartão com medalha para cada um, em carrossel de rolagem nativa (setas, dedo, trackpad e teclado).
- * Medalha simples: fita, disco e o número ou símbolo, cortado por linhas tiradas do nome do evento.
+ * Medalha simples: fita, argola, disco e o número ou símbolo.
  * Prata e bronze só para 2º e 3º lugar, e a cor do metal aparece no destaque.
  */
 
 type Award = (typeof AWARDS)[number];
 
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const polygon = (r: number, sides: number, cx = 100) =>
-  `M${range(sides).map((i) => { const a = ((i + 0.5) / sides) * Math.PI * 2; return `${(cx + r * Math.sin(a)).toFixed(2)} ${(100 - r * Math.cos(a)).toFixed(2)}`; }).join('L')}Z`;
-const ring = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
+/** Raios do sol da menção honrosa (Hackathon Solar). */
+const RAYS = Array.from({ length: 12 }, (_, i) => i * 30);
 
-/** O traço de cada medalha, num quadro de 200 × 200. */
-const LINES: Record<Award['lines'], string> = {
-  quedas: range(29).map((i) => `M${2 + i * 7} 0V200`).join(''),
-  octogonos: range(20).map((i) => polygon(4 + i * 7, 8, 30)).join(''),
-  mar: range(31).map((i) => `M-20 ${-5 + i * 7}${'q10 -7 20 0t20 0'.repeat(6)}`).join(''),
-  sol: range(60).map((i) => { const a = (i / 60) * Math.PI * 2; return `M${(100 + 14 * Math.sin(a)).toFixed(2)} ${(100 - 14 * Math.cos(a)).toFixed(2)}L${(100 + 110 * Math.sin(a)).toFixed(2)} ${(100 - 110 * Math.cos(a)).toFixed(2)}`; }).join(''),
-  pista: range(41).map((i) => `M${-200 + i * 9.9} 200l200 -200`).join(''),
-  som: range(30).map((i) => ring(100, 200, 5 + i * 7)).join(''),
-};
-
-function Medal({ award, id }: { award: Award; id: string }) {
-  const { lines, mark } = award;
+function Medal({ award }: { award: Award }) {
+  const { mark } = award;
   return (
     <svg viewBox="0 0 200 264" aria-hidden className="aw-medal" data-metal={award.metal}>
-      <defs>
-        <clipPath id={`${id}-mark`}>
-          {mark === 'sol' ? (
-            <circle cx="100" cy="100" r="50" />
-          ) : (
-            <text x="100" y="100" dy={mark === 'α' ? '0.27em' : '0.36em'} textAnchor="middle" fontWeight="700" letterSpacing="-0.05em" fontSize={[0, 136, 88, 74][mark.length]}>{mark}</text>
-          )}
-        </clipPath>
-      </defs>
       <path d="M74 -40H126V26L108 47H92L74 26Z" fill="#0a0a0a" />
       <g className="aw-metal">
         <circle cx="100" cy="57" r="9" fill="none" strokeWidth="3.4" />
         <circle cx="100" cy="164" r="98" stroke="none" />
       </g>
-      <g transform="translate(0 64)" fill="none" stroke="#fff">
-        <circle cx="100" cy="100" r="88" strokeWidth="1.4" />
-        <path d={LINES[lines]} clipPath={`url(#${id}-mark)`} strokeWidth={mark === 'sol' ? 3.2 : 5.6} />
+      <g transform="translate(0 64)" fill="#fff">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#fff" strokeWidth="1.4" />
+        {mark === 'sol' ? (
+          <>
+            <circle cx="100" cy="100" r="25" />
+            {RAYS.map((a) => <rect key={a} x="96" y="50" width="8" height="16" transform={`rotate(${a} 100 100)`} />)}
+          </>
+        ) : (
+          <text x="100" y="100" dy={mark === 'α' ? '0.27em' : '0.36em'} textAnchor="middle" fontWeight="600" letterSpacing="-0.05em" fontSize={[0, 128, 84, 72][mark.length]}>{mark}</text>
+        )}
       </g>
     </svg>
   );
@@ -55,12 +41,12 @@ function Medal({ award, id }: { award: Award; id: string }) {
 /** No celular, a cor aparece no cartão que está no meio da tela. */
 const MIDDLE = { margin: '-30% -34% -30% -34%' } as const;
 
-function Card({ award, id }: { award: Award; id: string }) {
+function Card({ award }: { award: Award }) {
   const ref = useRef<HTMLLIElement>(null);
   const middle = useInView(ref, MIDDLE);
   return (
     <li ref={ref} data-color={middle} className="aw-card">
-      <Medal award={award} id={id} />
+      <Medal award={award} />
       <div className="mt-auto">
         <h3 className="pr-display text-[22px] leading-[1.25] tracking-[-0.02em]">{award.place}</h3>
         <p className="mt-1 flex items-baseline justify-between gap-3 text-[15px] leading-[1.4] text-[var(--ink-2)]">
@@ -116,7 +102,7 @@ export function Awards() {
           </div>
         </div>
         <ul ref={track} tabIndex={0} aria-label="Reconhecimentos, role para o lado" className="aw-track mt-4 lg:col-span-2 lg:mt-0">
-          {AWARDS.map((a, i) => <Card key={a.event} award={a} id={`aw${i}`} />)}
+          {AWARDS.map((a) => <Card key={a.event} award={a} />)}
         </ul>
       </div>
     </section>

@@ -104,13 +104,13 @@ export const PRINCIPLES = [
 ] satisfies { title: [string, string]; text: string; media: Media }[];
 
 /** `metal`: prata e bronze só para pódio. `mark`: número gravado na medalha, ou o ícone (estrela, ideia, palco). */
-export const AWARDS: { place: string; event: string; year?: string; metal: 'prata' | 'bronze' | 'preta'; mark: string; lines: 'quedas' | 'octogonos' | 'mar' | 'sol' | 'pista' | 'som' }[] = [
-  { place: '2º lugar', event: 'Hackatour Cataratas', year: '2025', metal: 'prata', mark: '2', lines: 'quedas' },
-  { place: '3º lugar', event: 'O-Hack-ta-on', year: '2024', metal: 'bronze', mark: '3', lines: 'octogonos' },
-  { place: 'Top 100', event: 'StartupCE', year: '2022', metal: 'preta', mark: '100', lines: 'mar' },
-  { place: 'Menção honrosa', event: 'Hackathon Solar Coca-Cola', metal: 'preta', mark: 'sol', lines: 'sol' },
-  { place: 'Grand Prix', event: 'Inovação', metal: 'preta', mark: 'GP', lines: 'pista' },
-  { place: 'Participação', event: 'Pitch Day da Alphilab', metal: 'preta', mark: 'α', lines: 'som' },
+export const AWARDS: { place: string; event: string; year?: string; metal: 'prata' | 'bronze' | 'preta'; mark: string }[] = [
+  { place: '2º lugar', event: 'Hackatour Cataratas', year: '2025', metal: 'prata', mark: '2' },
+  { place: '3º lugar', event: 'O-Hack-ta-on', year: '2024', metal: 'bronze', mark: '3' },
+  { place: 'Top 100', event: 'StartupCE', year: '2022', metal: 'preta', mark: '100' },
+  { place: 'Menção honrosa', event: 'Hackathon Solar Coca-Cola', metal: 'preta', mark: 'sol' },
+  { place: 'Grand Prix', event: 'Inovação', metal: 'preta', mark: 'GP' },
+  { place: 'Participação', event: 'Pitch Day da Alphilab', metal: 'preta', mark: 'α' },
 ];
 
 export const SECTIONS = [
