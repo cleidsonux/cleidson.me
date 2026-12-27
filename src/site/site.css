@@ -1,0 +1,492 @@
+/*
+ * Páginas internas no modelo da home: branco, Inter Display nos títulos, Geist Pixel nos rótulos,
+ * preto e cinza no lugar das cores de cada case. Reescreve as utilidades do Tailwind das páginas
+ * antigas sem mexer página por página. As peças escuras (painéis e demos do laboratório) ficam como estão.
+ */
+.site-legacy ::selection { background: var(--ink); color: #fff; }
+
+/* títulos: Inter Display, peso regular, apertado como na home */
+.site-legacy h1,
+.site-legacy h2,
+.site-legacy .font-accent {
+  font-family: 'Inter PR', 'Inter', system-ui, sans-serif;
+  font-variation-settings: 'opsz' 32;
+  font-optical-sizing: none;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.site-legacy h3,
+.site-legacy h4 { font-weight: 500; letter-spacing: -0.01em; }
+/* a segunda parte dos títulos (antes verde e em outra fonte) vira o cinza de destaque da home */
+.site-legacy h1 .font-accent,
+.site-legacy h2 .font-accent { color: var(--ink-3); }
+
+/* rótulos em mono viram o pixel da home */
+.site-legacy .font-mono {
+  font-family: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  letter-spacing: 0.02em;
+}
+
+/* texto colorido (tons médios e escuros) vira tinta */
+.site-legacy .text-emerald-400,
+.site-legacy .text-emerald-500,
+.site-legacy .text-emerald-600,
+.site-legacy .text-emerald-700,
+.site-legacy .text-emerald-800,
+.site-legacy .text-emerald-900,
+.site-legacy .text-emerald-950,
+.site-legacy .text-amber-400,
+.site-legacy .text-amber-500,
+.site-legacy .text-amber-600,
+.site-legacy .text-amber-700,
+.site-legacy .text-amber-800,
+.site-legacy .text-amber-900,
+.site-legacy .text-amber-950,
+.site-legacy .text-violet-400,
+.site-legacy .text-violet-500,
+.site-legacy .text-violet-600,
+.site-legacy .text-violet-700,
+.site-legacy .text-violet-800,
+.site-legacy .text-violet-900,
+.site-legacy .text-violet-950,
+.site-legacy .text-teal-400,
+.site-legacy .text-teal-500,
+.site-legacy .text-teal-600,
+.site-legacy .text-teal-700,
+.site-legacy .text-teal-800,
+.site-legacy .text-teal-900,
+.site-legacy .text-teal-950,
+.site-legacy .text-sky-400,
+.site-legacy .text-sky-500,
+.site-legacy .text-sky-600,
+.site-legacy .text-sky-700,
+.site-legacy .text-sky-800,
+.site-legacy .text-sky-900,
+.site-legacy .text-sky-950,
+.site-legacy .text-orange-400,
+.site-legacy .text-orange-500,
+.site-legacy .text-orange-600,
+.site-legacy .text-orange-700,
+.site-legacy .text-orange-800,
+.site-legacy .text-orange-900,
+.site-legacy .text-orange-950,
+.site-legacy .text-red-400,
+.site-legacy .text-red-500,
+.site-legacy .text-red-600,
+.site-legacy .text-red-700,
+.site-legacy .text-red-800,
+.site-legacy .text-red-900,
+.site-legacy .text-red-950,
+.site-legacy .text-rose-400,
+.site-legacy .text-rose-500,
+.site-legacy .text-rose-600,
+.site-legacy .text-rose-700,
+.site-legacy .text-rose-800,
+.site-legacy .text-rose-900,
+.site-legacy .text-rose-950,
+.site-legacy .text-pink-400,
+.site-legacy .text-pink-500,
+.site-legacy .text-pink-600,
+.site-legacy .text-pink-700,
+.site-legacy .text-pink-800,
+.site-legacy .text-pink-900,
+.site-legacy .text-pink-950,
+.site-legacy .text-indigo-400,
+.site-legacy .text-indigo-500,
+.site-legacy .text-indigo-600,
+.site-legacy .text-indigo-700,
+.site-legacy .text-indigo-800,
+.site-legacy .text-indigo-900,
+.site-legacy .text-indigo-950,
+.site-legacy .text-blue-400,
+.site-legacy .text-blue-500,
+.site-legacy .text-blue-600,
+.site-legacy .text-blue-700,
+.site-legacy .text-blue-800,
+.site-legacy .text-blue-900,
+.site-legacy .text-blue-950,
+.site-legacy .text-green-400,
+.site-legacy .text-green-500,
+.site-legacy .text-green-600,
+.site-legacy .text-green-700,
+.site-legacy .text-green-800,
+.site-legacy .text-green-900,
+.site-legacy .text-green-950,
+.site-legacy .text-lime-400,
+.site-legacy .text-lime-500,
+.site-legacy .text-lime-600,
+.site-legacy .text-lime-700,
+.site-legacy .text-lime-800,
+.site-legacy .text-lime-900,
+.site-legacy .text-lime-950,
+.site-legacy .text-yellow-400,
+.site-legacy .text-yellow-500,
+.site-legacy .text-yellow-600,
+.site-legacy .text-yellow-700,
+.site-legacy .text-yellow-800,
+.site-legacy .text-yellow-900,
+.site-legacy .text-yellow-950,
+.site-legacy .text-cyan-400,
+.site-legacy .text-cyan-500,
+.site-legacy .text-cyan-600,
+.site-legacy .text-cyan-700,
+.site-legacy .text-cyan-800,
+.site-legacy .text-cyan-900,
+.site-legacy .text-cyan-950,
+.site-legacy .text-fuchsia-400,
+.site-legacy .text-fuchsia-500,
+.site-legacy .text-fuchsia-600,
+.site-legacy .text-fuchsia-700,
+.site-legacy .text-fuchsia-800,
+.site-legacy .text-fuchsia-900,
+.site-legacy .text-fuchsia-950,
+.site-legacy .text-purple-400,
+.site-legacy .text-purple-500,
+.site-legacy .text-purple-600,
+.site-legacy .text-purple-700,
+.site-legacy .text-purple-800,
+.site-legacy .text-purple-900,
+.site-legacy .text-purple-950 { color: var(--ink-3) !important; }
+/* texto neutro */
+.site-legacy .text-slate-900, .site-legacy .text-stone-900, .site-legacy .text-slate-800, .site-legacy .text-stone-800 { color: var(--ink); }
+.site-legacy .text-slate-700, .site-legacy .text-stone-700, .site-legacy .text-slate-600, .site-legacy .text-stone-600 { color: var(--ink-2); }
+.site-legacy .text-slate-500, .site-legacy .text-stone-500, .site-legacy .text-slate-400, .site-legacy .text-stone-400 { color: var(--muted); }
+
+/* fundos claros coloridos e de papel viram a areia da home */
+.site-legacy .bg-emerald-50,
+.site-legacy .bg-emerald-100,
+.site-legacy .bg-amber-50,
+.site-legacy .bg-amber-100,
+.site-legacy .bg-violet-50,
+.site-legacy .bg-violet-100,
+.site-legacy .bg-teal-50,
+.site-legacy .bg-teal-100,
+.site-legacy .bg-sky-50,
+.site-legacy .bg-sky-100,
+.site-legacy .bg-orange-50,
+.site-legacy .bg-orange-100,
+.site-legacy .bg-red-50,
+.site-legacy .bg-red-100,
+.site-legacy .bg-rose-50,
+.site-legacy .bg-rose-100,
+.site-legacy .bg-pink-50,
+.site-legacy .bg-pink-100,
+.site-legacy .bg-indigo-50,
+.site-legacy .bg-indigo-100,
+.site-legacy .bg-blue-50,
+.site-legacy .bg-blue-100,
+.site-legacy .bg-green-50,
+.site-legacy .bg-green-100,
+.site-legacy .bg-lime-50,
+.site-legacy .bg-lime-100,
+.site-legacy .bg-yellow-50,
+.site-legacy .bg-yellow-100,
+.site-legacy .bg-cyan-50,
+.site-legacy .bg-cyan-100,
+.site-legacy .bg-fuchsia-50,
+.site-legacy .bg-fuchsia-100,
+.site-legacy .bg-purple-50,
+.site-legacy .bg-purple-100,
+.site-legacy [class*='bg-stone-100'],
+.site-legacy [class*='bg-stone-50'],
+.site-legacy [class*='bg-white\/'] { background-color: #f6f5f2 !important; }
+/* pontos e marcadores coloridos viram preto */
+.site-legacy .bg-emerald-400,
+.site-legacy .bg-emerald-500,
+.site-legacy .bg-emerald-600,
+.site-legacy .bg-amber-400,
+.site-legacy .bg-amber-500,
+.site-legacy .bg-amber-600,
+.site-legacy .bg-violet-400,
+.site-legacy .bg-violet-500,
+.site-legacy .bg-violet-600,
+.site-legacy .bg-teal-400,
+.site-legacy .bg-teal-500,
+.site-legacy .bg-teal-600,
+.site-legacy .bg-sky-400,
+.site-legacy .bg-sky-500,
+.site-legacy .bg-sky-600,
+.site-legacy .bg-orange-400,
+.site-legacy .bg-orange-500,
+.site-legacy .bg-orange-600,
+.site-legacy .bg-red-400,
+.site-legacy .bg-red-500,
+.site-legacy .bg-red-600,
+.site-legacy .bg-rose-400,
+.site-legacy .bg-rose-500,
+.site-legacy .bg-rose-600,
+.site-legacy .bg-pink-400,
+.site-legacy .bg-pink-500,
+.site-legacy .bg-pink-600,
+.site-legacy .bg-indigo-400,
+.site-legacy .bg-indigo-500,
+.site-legacy .bg-indigo-600,
+.site-legacy .bg-blue-400,
+.site-legacy .bg-blue-500,
+.site-legacy .bg-blue-600,
+.site-legacy .bg-green-400,
+.site-legacy .bg-green-500,
+.site-legacy .bg-green-600,
+.site-legacy .bg-lime-400,
+.site-legacy .bg-lime-500,
+.site-legacy .bg-lime-600,
+.site-legacy .bg-yellow-400,
+.site-legacy .bg-yellow-500,
+.site-legacy .bg-yellow-600,
+.site-legacy .bg-cyan-400,
+.site-legacy .bg-cyan-500,
+.site-legacy .bg-cyan-600,
+.site-legacy .bg-fuchsia-400,
+.site-legacy .bg-fuchsia-500,
+.site-legacy .bg-fuchsia-600,
+.site-legacy .bg-purple-400,
+.site-legacy .bg-purple-500,
+.site-legacy .bg-purple-600 { background-color: var(--ink) !important; }
+/* bordas coloridas e de papel viram a linha da home */
+.site-legacy .border-emerald-100,
+.site-legacy .border-emerald-200,
+.site-legacy .border-emerald-300,
+.site-legacy .border-emerald-400,
+.site-legacy .border-amber-100,
+.site-legacy .border-amber-200,
+.site-legacy .border-amber-300,
+.site-legacy .border-amber-400,
+.site-legacy .border-violet-100,
+.site-legacy .border-violet-200,
+.site-legacy .border-violet-300,
+.site-legacy .border-violet-400,
+.site-legacy .border-teal-100,
+.site-legacy .border-teal-200,
+.site-legacy .border-teal-300,
+.site-legacy .border-teal-400,
+.site-legacy .border-sky-100,
+.site-legacy .border-sky-200,
+.site-legacy .border-sky-300,
+.site-legacy .border-sky-400,
+.site-legacy .border-orange-100,
+.site-legacy .border-orange-200,
+.site-legacy .border-orange-300,
+.site-legacy .border-orange-400,
+.site-legacy .border-red-100,
+.site-legacy .border-red-200,
+.site-legacy .border-red-300,
+.site-legacy .border-red-400,
+.site-legacy .border-rose-100,
+.site-legacy .border-rose-200,
+.site-legacy .border-rose-300,
+.site-legacy .border-rose-400,
+.site-legacy .border-pink-100,
+.site-legacy .border-pink-200,
+.site-legacy .border-pink-300,
+.site-legacy .border-pink-400,
+.site-legacy .border-indigo-100,
+.site-legacy .border-indigo-200,
+.site-legacy .border-indigo-300,
+.site-legacy .border-indigo-400,
+.site-legacy .border-blue-100,
+.site-legacy .border-blue-200,
+.site-legacy .border-blue-300,
+.site-legacy .border-blue-400,
+.site-legacy .border-green-100,
+.site-legacy .border-green-200,
+.site-legacy .border-green-300,
+.site-legacy .border-green-400,
+.site-legacy .border-lime-100,
+.site-legacy .border-lime-200,
+.site-legacy .border-lime-300,
+.site-legacy .border-lime-400,
+.site-legacy .border-yellow-100,
+.site-legacy .border-yellow-200,
+.site-legacy .border-yellow-300,
+.site-legacy .border-yellow-400,
+.site-legacy .border-cyan-100,
+.site-legacy .border-cyan-200,
+.site-legacy .border-cyan-300,
+.site-legacy .border-cyan-400,
+.site-legacy .border-fuchsia-100,
+.site-legacy .border-fuchsia-200,
+.site-legacy .border-fuchsia-300,
+.site-legacy .border-fuchsia-400,
+.site-legacy .border-purple-100,
+.site-legacy .border-purple-200,
+.site-legacy .border-purple-300,
+.site-legacy .border-purple-400,
+.site-legacy [class*='border-stone-'],
+.site-legacy [class*='border-slate-2'],
+.site-legacy [class*='border-slate-3'] { border-color: var(--line) !important; }
+
+/* cantos de 12px, sem sombra, como os quadros da home (pílulas e pontos continuam redondos) */
+.site-legacy [class*='rounded-2xl'],
+.site-legacy [class*='rounded-3xl'],
+.site-legacy [class*='rounded-[1'],
+.site-legacy [class*='rounded-[2'] { border-radius: 12px !important; }
+.site-legacy [class*='rounded-r-2xl'] { border-radius: 0 12px 12px 0 !important; }
+.site-legacy [class*='shadow-'] { box-shadow: none !important; }
+
+/* quadros fixos ao rolar: abaixo do menu fixo (72px) */
+.site-legacy .sticky { top: 96px !important; }
+/* âncoras não ficam escondidas atrás do menu */
+.site-legacy [id] { scroll-margin-top: 96px; }
+
+/* painéis escuros: preto da home, com texto claro (a troca de paleta escurecia o texto aqui) */
+.site-legacy :is(.bg-slate-900, .bg-slate-950) { background-color: var(--ink); }
+.site-legacy :is(.bg-slate-900, .bg-slate-950):is([class*='text-emerald-'], [class*='text-amber-'], [class*='text-violet-'], [class*='text-teal-'], [class*='text-sky-'], [class*='text-orange-'], [class*='text-red-'], [class*='text-rose-'], [class*='text-blue-']),
+.site-legacy :is(.bg-slate-900, .bg-slate-950) :is([class*='text-emerald-'], [class*='text-amber-'], [class*='text-violet-'], [class*='text-teal-'], [class*='text-sky-'], [class*='text-orange-'], [class*='text-red-'], [class*='text-rose-'], [class*='text-blue-']) { color: #fff !important; }
+.site-legacy :is(.bg-slate-900, .bg-slate-950) :is(.text-slate-400, .text-slate-500, .text-stone-400, .text-stone-500) { color: #b5b5b0; }
+.site-legacy .bg-slate-800 { background-color: #262624; }
+.site-legacy .border-slate-700 { border-color: #3a3a37; }
+/* botões translúcidos dentro dos painéis escuros continuam escuros */
+.site-legacy :is(.bg-slate-900, .bg-slate-950) [class*='bg-white\/'] { background-color: #262624 !important; }
+
+/* ---- mockups das telas ---- */
+.mk-stage { overflow: hidden; background: #f1efe9; }
+.mk-phone { container-type: inline-size; width: 100%; }
+.mk-phone-body {
+  position: relative;
+  padding: 3.2cqw;
+  border-radius: 16.5cqw;
+  background: #0b0b0c;
+  box-shadow: inset 0 0 0 0.9cqw #55555a, inset 0 0 0 1.3cqw #1b1b1d, 0 1.5cqw 3cqw rgb(40 34 22 / 0.12), 0 9cqw 18cqw -5cqw rgb(40 34 22 / 0.32);
+}
+.mk-key { position: absolute; width: 1.3cqw; border-radius: 0.6cqw; background: #3a3a3e; }
+.mk-screen { position: relative; overflow: hidden; border-radius: 13.4cqw; background: #fff; }
+.mk-screen img { display: block; width: 100%; height: auto; object-fit: cover; object-position: top; }
+.mk-android .mk-phone-body { border-radius: 10cqw; }
+.mk-android .mk-screen { border-radius: 7cqw; }
+.mk-status {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 14.5cqw;
+  padding: 1.5cqw 5cqw 0;
+  color: #0a0a0a;
+  font-size: 4.3cqw;
+  font-weight: 600;
+  line-height: 1;
+}
+.mk-status > :first-child { padding-left: 4cqw; }
+.mk-island { width: 27cqw; height: 7.8cqw; border-radius: 99px; background: #000; }
+.mk-status-icons { display: flex; justify-content: flex-end; gap: 1cqw; font-size: 4.8cqw; }
+.mk-window {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(40 34 22 / 0.1), 0 4px 10px rgb(40 34 22 / 0.06), 0 28px 48px -16px rgb(40 34 22 / 0.24);
+}
+.mk-window img { display: block; width: 100%; height: auto; object-fit: cover; }
+.mk-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.mk-dots { display: flex; gap: 6px; }
+.mk-dots i { width: 9px; height: 9px; border-radius: 50%; background: #d6d5d0; }
+.mk-title { font-size: 12px; line-height: 1; color: var(--muted); }
+
+/* três aparelhos lado a lado; no celular, um por vez com arraste lateral */
+.mk-row { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * clamp(20px, 2.25vw, 32px)); padding-inline: clamp(20px, 2.25vw, 32px); scroll-padding-inline: clamp(20px, 2.25vw, 32px); }
+.mk-row > li { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }
+.mk-row .mk-stage { padding: 32px 28px; }
+/* no tablet a coluna do texto é estreita: continua o arraste, sem sair da coluna */
+@media (min-width: 768px) {
+  .mk-row { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+}
+@media (min-width: 1100px) {
+  .mk-row { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0 16px; margin: 0; padding: 0; overflow: visible; }
+  .mk-row .mk-stage { padding: 24px 16px 28px; }
+}
+.mk-link .mk-phone, .mk-link .mk-window { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mk-link:hover .mk-phone, .mk-link:hover .mk-window { transform: translateY(-6px); }
+}
+
+/* apresentação animada de um fluxo num só iPhone (PhoneTour) */
+.tour { padding-top: 24px; }
+.tour-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px); }
+.tour-steps button { display: block; width: 100%; padding: 0 0 16px; text-align: left; color: var(--muted); transition: color 0.2s ease; cursor: pointer; }
+.tour-steps button[aria-current] { color: var(--ink); }
+.tour-bar { display: block; height: 2px; margin-bottom: 14px; overflow: hidden; background: var(--line); }
+.tour-bar i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+.tour-num { display: none; font-size: 13px; line-height: 1.35; }
+.tour-name { display: block; font-size: 13px; line-height: 1.35; letter-spacing: -0.01em; }
+.tour-stage { position: relative; display: grid; place-items: center; height: 580px; overflow: hidden; background: #f1efe9; }
+.tour-phone { width: 262px; }
+.tour-view { position: relative; aspect-ratio: 776 / 1417; overflow: hidden; background: #efefef; }
+.tour-layer, .tour-body { position: absolute; inset: 0; overflow: hidden; }
+.tour-body { clip-path: inset(16.45% 0 0 0); }
+.tour-view img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* a tela que chega entra sem o próprio cabeçalho, que fica parado em .tour-head */
+.tour-body img + img { clip-path: inset(16.45% 0 0 0); }
+.tour-head { clip-path: inset(0 0 83.5% 0); }
+.tour-touch { position: absolute; width: 13%; aspect-ratio: 1; margin: -6.5% 0 0 -6.5%; border-radius: 50%; background: rgb(20 20 22 / 0.28); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85), 0 2px 8px rgb(0 0 0 / 0.28); }
+.tour-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-top: 18px; }
+.tour-captions, .tour-texts { display: grid; }
+.tour-captions p, .tour-texts p { grid-area: 1 / 1; visibility: hidden; opacity: 0; margin: 0; }
+.tour-captions p[data-on='true'], .tour-texts p[data-on='true'] { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
+.tour-captions strong { display: block; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.tour-captions span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.tour-play { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; line-height: 1; color: var(--ink); cursor: pointer; }
+.tour-texts { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.tour :is(button):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .tour-steps button:hover { color: var(--ink); }
+  .tour-play:hover { border-color: var(--ink); }
+}
+@media (min-width: 640px) {
+  .tour-num { display: block; }
+  .tour-name { margin-top: 2px; font-size: 16px; }
+  .tour-stage { height: 660px; }
+  .tour-phone { width: 300px; }
+}
+
+/* Filme do Fozguide (FozFilm.tsx) */
+.film { position: relative; }
+.film-stage { position: relative; height: 520px; overflow: hidden; background: #f1efe9; contain: layout paint; }
+.film-map { position: absolute; inset: 0; background-size: 100% 100%; }
+.film-night { position: absolute; inset: 0; background: #15171b; }
+.film-item { position: absolute; left: 0; top: 0; height: 0; }
+.film-place, .film-phone { transform-origin: 0 0; }
+.film-item { transform-origin: 0 0; }
+.film-mid { display: block; transform: translate(-50%, -50%); }
+.film-phone { z-index: 2; }
+.film-item img { display: block; width: 100%; height: auto; }
+.film-place .film-mid { filter: drop-shadow(0 10px 10px rgb(40 34 22 / 0.22)); }
+.film-place[data-hero='true'] img { animation: film-float 4.6s ease-in-out 1.2s infinite; }
+.film[data-running='false'] .film-place img { animation-play-state: paused; }
+@keyframes film-float { 50% { transform: translateY(-2.5%); } }
+.film .film-sheet { clip-path: inset(10.1% 0 0 0 round 9% 9% 0 0 / 5% 5% 0 0); }
+.film-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-route path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.film-tag { z-index: 4; }
+.film-tag span { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 5px; border-radius: 99px; background: #fff; box-shadow: 0 2px 8px rgb(40 34 22 / 0.14); font-size: 13px; line-height: 1; white-space: nowrap; color: var(--ink); }
+.film-tag b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 500; }
+.film-logo { position: absolute; left: 50%; top: 26%; width: min(58%, 440px); margin-left: calc(min(58%, 440px) / -2); }
+.film-wifi { position: absolute; right: 16px; top: 16px; font-size: 26px; color: #fff; }
+.film-osm { position: absolute; right: 10px; bottom: 8px; z-index: 5; font-size: 11px; line-height: 1; color: #55524c; opacity: 0; transition: opacity 0.2s ease; }
+.film-osm[data-on='true'] { opacity: 1; }
+.film-lines { display: grid; margin-top: 18px; }
+.film-lines p { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; }
+.film-lines p[data-on='true'] { visibility: visible; opacity: 1; transition: opacity 0.35s ease 0.15s; }
+.film-lines strong { display: block; font-size: 24px; font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink); }
+.film-lines span { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.film-bar { margin-top: 20px; }
+.film .tour-play { margin-top: 4px; }
+.film button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) {
+  .film .tour-steps button:hover { color: var(--ink); }
+}
+@media (min-width: 640px) { .film-stage { height: 600px; } }
+@media (min-width: 860px) {
+  .film-stage { height: auto; aspect-ratio: 16 / 9; }
+  .film-bar { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 32px; }
+  .film .tour-play { margin-top: 0; }
+  /* o texto vai para dentro do palco, à esquerda do celular */
+  .film-map { mask-image: linear-gradient(90deg, transparent 14%, #000 46%); }
+  .film-lines { position: absolute; left: 4.5%; top: 0; z-index: 5; width: 24.5%; margin: 0; aspect-ratio: 24.5 / 56.25; align-items: center; pointer-events: none; }
+  .film-lines strong { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; transition: color 0.4s ease; }
+  .film-lines span { margin-top: 16px; font-size: 16px; transition: color 0.4s ease; }
+  .film-lines p { transform: translateY(10px); }
+  .film-lines p[data-on='true'] { transform: none; transition: opacity 0.45s ease 0.25s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s; }
+  .film[data-dark='true'] .film-lines :is(strong, span) { color: #fff; }
+  .film-lines p[data-end='true'] { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-place[data-hero='true'] img { animation: none; }
+  .film-lines p { transform: none; }
+}

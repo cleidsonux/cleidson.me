@@ -10,6 +10,8 @@ type CaseCard = {
   tagKeys: string[];
   year?: string;
   image: string;
+  /** Versão vertical da capa para o painel alto do desktop. */
+  imagePanel?: string;
   /** Phone screenshots shown instead of a photo (own products). */
   phones?: string[];
   /** Optional screen recording for the center phone. */
@@ -31,8 +33,9 @@ const cases: CaseCard[] = [
     descKey: 'cases.repassa.desc',
     tagKeys: ['cases.repassa.tag'],
     year: '2026',
-    image: '/media/repassa_capa.png',
-    bg: 'bg-slate-900',
+    image: '/media/repassa_capa-recorte.png',
+    imageClass: '!object-contain p-[3%]',
+    bg: 'bg-transparent',
     accent: 'text-emerald-700 border-emerald-200 bg-emerald-50',
     hover: 'group-hover:text-emerald-700',
     icon: Robot,
@@ -55,8 +58,8 @@ const cases: CaseCard[] = [
     descKey: 'cases.contabil.desc',
     tagKeys: ['cases.contabil.tag'],
     year: '2024',
-    image: '/media/contmatic-pesquisa.png',
-    imageClass: 'object-left-top',
+    image: '/media/proposta/contmatic-escritorio.jpg',
+    imageClass: 'object-[50%_30%]',
     bg: 'bg-violet-950',
     accent: 'text-violet-700 border-violet-200 bg-violet-50',
     hover: 'group-hover:text-violet-700',
@@ -68,9 +71,8 @@ const cases: CaseCard[] = [
     descKey: 'cases.fozguide.desc',
     tagKeys: ['cases.fozguide.tag1', 'cases.fozguide.tag2'],
     year: '2026',
-    image: '/media/fozguide/home.jpg',
-    phones: ['/media/fozguide/passaporte.jpg', '/media/fozguide/home.jpg', '/media/fozguide/roteiros.jpg'],
-    phoneVideo: { src: '/media/fozguide/demo.mp4', poster: '/media/fozguide/demo-poster.jpg' },
+    image: '/media/proposta/foz-marco.jpg',
+    imageClass: 'object-[50%_26%]',
     bg: 'bg-stone-200',
     accent: 'text-stone-700 border-stone-300 bg-white/60',
     hover: 'group-hover:text-stone-500',
@@ -152,7 +154,7 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
             // Cached images can finish before onLoad is attached.
             if (el?.complete && el.naturalWidth > 0) setLoaded(true);
           }}
-          src={c.image}
+          src={panel && c.imagePanel ? c.imagePanel : c.image}
           alt=""
           {...c.imageProps}
           onLoad={() => setLoaded(true)}
@@ -161,8 +163,13 @@ function Card({ c, index, size }: { c: CaseCard; index: number; size: 'panel' | 
         />
       </div>
       )}
-      <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[1.5rem]" />
-      <span className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white">
+      {c.bg !== 'bg-transparent' && <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-[1.5rem]" />}
+      {/* sobre o fundo da página (imagem recortada) o selo do ícone fica escuro para aparecer */}
+      <span
+        className={`absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full backdrop-blur-md border ${
+          c.bg === 'bg-transparent' ? 'bg-slate-900/5 border-slate-900/10 text-slate-700' : 'bg-white/15 border-white/25 text-white'
+        }`}
+      >
         <Icon />
       </span>
     </div>

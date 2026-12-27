@@ -72,28 +72,28 @@ export const casePesquisaContent: Record<Lang, Content> = {
       {
         n: '01', title: 'Relatórios', nps: '15 relatos NPS · Out–Nov/2023',
         dor: 'Lentidão crítica ao gerar o Razão em períodos longos. Em muitos casos, o relatório não gera PDF, obrigando o usuário a fragmentar a consulta. O excesso de campos e filtros dificulta a navegação no dia a dia.',
-        quote: '"Os clientes realizam a consulta em períodos menores porque senão não gera. Assim conseguem fazer o processo com maior agilidade."',
+        quote: '"Lentidão ao gerar o Razão impacta nas rotinas, procuramos consultar sempre períodos mais curtos, senão não gera."',
         tags: ['Lentidão na geração', 'Falha no PDF', 'Filtros complexos'],
         rec: 'Otimizar performance em períodos longos, simplificar a configuração de filtros e reduzir etapas para gerar relatório no formato desejado.',
       },
       {
         n: '02', title: 'Contador Online & Robomatic', nps: '10 relatos NPS · Out–Nov/2023',
         dor: 'Nenhum escritório entrevistado utiliza essas ferramentas. Muitos nem sabiam que existiam. Os que tentaram desistiram pela complexidade de configuração, erros sem feedback claro e falta de treinamento.',
-        quote: '"Eu não lembro como usa, eu pra ser sincero nem lembro o que ele faz. A gente tem tanta rotina pra fazer que vai passando o mês e não consegue parar para ver o que poderia ajudar."',
+        quote: '"Eu não lembro como que usa, eu pra ser sincero nem lembro o que ele faz. É como eu te falei, a gente tem tanta rotina pra fazer que vai passando o mês e não consegue parar para ver o que poderia ajudar."',
         tags: ['Baixa adoção', 'Onboarding inexistente', 'Configuração opaca'],
         rec: 'Criar onboarding progressivo, reposicionar a proposta de valor dessas ferramentas e investir em treinamentos práticos e acessíveis.',
       },
       {
         n: '03', title: 'Layout do Sistema', nps: '9 relatos NPS · Out–Nov/2023',
         dor: 'A interface é percebida como visualmente defasada e sobrecarregada. Usuários selecionam campos por engano com frequência e o excesso de informação na tela gera carga cognitiva elevada.',
-        quote: '"Às vezes, até para vender o sistema, a pessoa vê e pensa: \'o sistema parece o Windows 97\'. Então vamos colocar uma coisa mais moderna."',
+        quote: '"Às vezes, até para vender o sistema, a pessoa vê e pensa: \'o sistema parece o Windows 97\'. Então vamos colocar uma coisa mais moderna, né?"',
         tags: ['Interface defasada', 'Sobrecarga visual', 'Alto índice de erro'],
         rec: 'Reduzir carga cognitiva, categorizar ações em componentes contextuais e modernizar a hierarquia visual da interface.',
       },
       {
         n: '04', title: 'Lançamentos', nps: '13 relatos NPS · Out–Nov/2023',
         dor: 'O lançamento manual funciona bem, mas a importação de dados é problemática. Usuários exportam para Excel, corrigem manualmente e reimportam porque não há opção de edição direta no sistema. Erros recorrentes com extratos dos bancos Sicoob e Safra em PDF.',
-        quote: '"Às vezes é mais fácil corrigir na planilha e importar do que corrigir ali no sistema. Simplificar esse processo seria mais conveniente."',
+        quote: '"Às vezes é mais fácil eu corrigir na planilha e importar do que corrigir ali no sistema."',
         tags: ['Importação frágil', 'Workaround via Excel', 'Erros bancários PDF'],
         rec: 'Habilitar edição direta de lançamentos importados, melhorar o tratamento de erros na importação e resolver compatibilidade com extratos Sicoob e Safra.',
       },
@@ -154,7 +154,7 @@ export const casePesquisaContent: Record<Lang, Content> = {
       {
         n: '01', title: 'Reports', nps: '15 NPS reports · Oct–Nov/2023',
         dor: 'Critical slowness generating the General Ledger over long periods. In many cases, the report does not generate PDF, forcing the user to fragment the query. The excess of fields and filters makes day-to-day navigation difficult.',
-        quote: '"Clients run queries in smaller periods because otherwise it does not generate. This way they can do the process more quickly."',
+        quote: '"The slow General Ledger hurts our routine. We always try to query shorter periods, otherwise it does not generate."',
         tags: ['Slow generation', 'PDF failure', 'Complex filters'],
         rec: 'Optimize performance over long periods, simplify filter configuration and reduce steps to generate a report in the desired format.',
       },
@@ -175,7 +175,7 @@ export const casePesquisaContent: Record<Lang, Content> = {
       {
         n: '04', title: 'Entries', nps: '13 NPS reports · Oct–Nov/2023',
         dor: 'Manual entries work well, but data import is problematic. Users export to Excel, fix manually and reimport because there is no direct editing option in the system. Recurring errors with Sicoob and Safra bank statements in PDF.',
-        quote: '"Sometimes it\'s easier to fix in the spreadsheet and import than to fix it in the system. Simplifying this process would be more convenient."',
+        quote: '"Sometimes it\'s easier to fix in the spreadsheet and import than to fix it in the system."',
         tags: ['Fragile import', 'Excel workaround', 'PDF bank errors'],
         rec: 'Enable direct editing of imported entries, improve error handling on import and resolve compatibility with Sicoob and Safra statements.',
       },
@@ -236,7 +236,7 @@ export const casePesquisaContent: Record<Lang, Content> = {
       {
         n: '01', title: 'Reportes', nps: '15 reportes NPS · Oct–Nov/2023',
         dor: 'Lentitud crítica al generar el Mayor en períodos largos. En muchos casos, el reporte no genera PDF, obligando al usuario a fragmentar la consulta. El exceso de campos y filtros dificulta la navegación en el día a día.',
-        quote: '"Los clientes realizan la consulta en períodos menores porque sino no se genera. Así logran hacer el proceso con mayor agilidad."',
+        quote: '"La lentitud al generar el Mayor afecta las rutinas; siempre buscamos consultar períodos más cortos, si no, no se genera."',
         tags: ['Lentitud al generar', 'Falla en PDF', 'Filtros complejos'],
         rec: 'Optimizar performance en períodos largos, simplificar la configuración de filtros y reducir etapas para generar reporte en el formato deseado.',
       },
@@ -257,7 +257,7 @@ export const casePesquisaContent: Record<Lang, Content> = {
       {
         n: '04', title: 'Asientos', nps: '13 reportes NPS · Oct–Nov/2023',
         dor: 'El asiento manual funciona bien, pero la importación de datos es problemática. Los usuarios exportan a Excel, corrigen manualmente y reimportan porque no hay edición directa en el sistema. Errores recurrentes con extractos de los bancos Sicoob y Safra en PDF.',
-        quote: '"A veces es más fácil corregir en la planilla e importar que corregir ahí en el sistema. Simplificar ese proceso sería más conveniente."',
+        quote: '"A veces es más fácil corregir en la planilla e importar que corregir ahí en el sistema."',
         tags: ['Importación frágil', 'Workaround vía Excel', 'Errores PDF bancos'],
         rec: 'Habilitar edición directa de asientos importados, mejorar el tratamiento de errores en la importación y resolver compatibilidad con extractos Sicoob y Safra.',
       },

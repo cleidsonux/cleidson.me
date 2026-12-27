@@ -1,19 +1,23 @@
 import { UsersThree, Layout, Robot, ChartBar, FigmaLogo, UserPlus, Stack, DeviceMobile, Lightning as LightningIcon, ChartLine, HandPalm, Eye, Warning, Lightbulb, Prohibit } from '@phosphor-icons/react';
 import { CaseLayout } from './CaseLayout';
+import { StatGrid, Stat, ItemList, StepList, BarList, Closing } from '../../site/CaseCards';
+import { WindowMockup } from '../../site/Mockups';
+import { PhoneTour } from '../../site/PhoneTour';
 import { useT } from '../../i18n/LangContext';
 import { caseRepassaContent } from '../../data/caseRepassaContent';
+import { repassaTour } from '../../data/caseRepassaTour';
 
 const brands = [
-  { name: 'Zara', pct: 100, color: 'bg-blue-700' },
-  { name: 'Renner', pct: 65, color: 'bg-blue-600' },
-  { name: 'Farm', pct: 43, color: 'bg-blue-500' },
-  { name: 'Hering', pct: 41, color: 'bg-teal-500' },
-  { name: 'Adidas', pct: 38, color: 'bg-emerald-500' },
-  { name: 'Nike', pct: 30, color: 'bg-emerald-400' },
-  { name: 'Arezzo', pct: 27, color: 'bg-green-400' },
-  { name: 'La La Blanc', pct: 25, color: 'bg-lime-400' },
-  { name: 'Calvin Klein', pct: 22, color: 'bg-yellow-300' },
-  { name: 'Animale', pct: 20, color: 'bg-yellow-200' },
+  { name: 'Zara', pct: 100 },
+  { name: 'Renner', pct: 65 },
+  { name: 'Farm', pct: 43 },
+  { name: 'Hering', pct: 41 },
+  { name: 'Adidas', pct: 38 },
+  { name: 'Nike', pct: 30 },
+  { name: 'Arezzo', pct: 27 },
+  { name: 'La La Blanc', pct: 25 },
+  { name: 'Calvin Klein', pct: 22 },
+  { name: 'Animale', pct: 20 },
 ];
 
 export function CaseRepassa() {
@@ -43,15 +47,21 @@ export function CaseRepassa() {
         </div>
       </header>
 
-      <div className="aspect-[21/9] bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
-        <img src="/media/repassa_capa.png" alt="Repassa" className="w-full h-full object-cover opacity-70" />
-        <div className="absolute inset-0 flex flex-col items-end justify-end p-10" style={{ background: 'linear-gradient(135deg, rgba(120,113,108,0.3) 0%, rgba(15,23,42,0.6) 100%)' }}>
+      <div className="aspect-[4/3] md:aspect-[21/9] relative flex items-center justify-center mb-6 md:mb-20">
+        <img src="/media/repassa_capa-recorte.png" alt="Sacola da Repassa com roupas coloridas" className="w-full h-full object-contain object-center md:object-left md:pl-[6%]" />
+        <div className="absolute inset-0 hidden md:flex flex-col items-end justify-end p-10">
           <div className="text-right">
-            <span className="text-emerald-400 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
-            <span className="text-white text-3xl md:text-4xl font-accent block">{c.coverHeadline}</span>
-            <span className="text-slate-400 text-sm">{c.coverSub}</span>
+            <span className="text-emerald-700 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
+            <span className="text-slate-900 text-3xl md:text-4xl font-accent block">{c.coverHeadline}</span>
+            <span className="text-slate-500 text-sm">{c.coverSub}</span>
           </div>
         </div>
+      </div>
+      {/* No celular, o texto da capa vai abaixo da foto para não cobrir a imagem. */}
+      <div className="md:hidden mb-20">
+        <span className="text-emerald-700 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
+        <span className="text-slate-900 text-3xl font-accent block">{c.coverHeadline}</span>
+        <span className="text-slate-500 text-sm">{c.coverSub}</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-14 text-slate-700 text-[17px] leading-relaxed">
@@ -73,22 +83,12 @@ export function CaseRepassa() {
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{c.s2Label}</span>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s2Title}</h2>
             <p>{c.s2P1}</p>
-            <div className="grid sm:grid-cols-2 gap-4 mt-2">
-              <div className="p-5 bg-red-50 border border-red-100 rounded-2xl">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-red-400 block mb-3">{c.s2RejectLabel}</span>
-                <span className="text-4xl font-bold text-red-500 block mb-1">{c.s2RejectValue}</span>
-                <p className="text-xs text-slate-500 leading-relaxed">{c.s2RejectText}</p>
-              </div>
-              <div className="p-5 bg-stone-100/70 border border-stone-200 rounded-2xl">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 block mb-3">{c.s2TicketLabel}</span>
-                <span className="text-4xl font-bold text-slate-500 block mb-1">{c.s2TicketValue}</span>
-                <p className="text-xs text-slate-500 leading-relaxed">{c.s2TicketText}</p>
-              </div>
-              <div className="p-5 bg-white/70 border border-stone-200 rounded-2xl col-span-2">
-                <Prohibit weight="fill" className="text-orange-400 text-2xl mb-3 block" />
-                <h4 className="font-bold text-sm text-slate-900 mb-1">{c.s2NoFormTitle}</h4>
-                <p className="text-xs text-slate-500 leading-relaxed">{c.s2NoFormText}</p>
-              </div>
+            <div className="space-y-8 pt-3">
+              <StatGrid>
+                <Stat label={c.s2RejectLabel} value={c.s2RejectValue} note={c.s2RejectText} />
+                <Stat label={c.s2TicketLabel} value={c.s2TicketValue} note={c.s2TicketText} />
+              </StatGrid>
+              <ItemList icons={[Prohibit]} items={[{ title: c.s2NoFormTitle, text: c.s2NoFormText }]} />
             </div>
           </section>
 
@@ -97,37 +97,11 @@ export function CaseRepassa() {
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s3Title}</h2>
             <p>{c.s3P1}</p>
             <p>{c.s3P2}</p>
-            <ul className="space-y-4 mt-2">
-              {c.s3Items.map((item, i) => {
-                const icons = [UsersThree, Layout, Robot, ChartBar];
-                const Icon = icons[i];
-                return (
-                  <li key={i} className="flex gap-4">
-                    <Icon className="text-emerald-500 text-xl mt-0.5 shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-slate-900 text-sm">{item.title}</h4>
-                      <p className="text-sm text-slate-500 mt-0.5">{item.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <ItemList icons={[UsersThree, Layout, Robot, ChartBar]} items={c.s3Items} />
             <div className="mt-8 pt-8 border-t border-stone-200/70 space-y-5">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">{c.s3OpsLabel}</span>
               <p>{c.s3OpsP}</p>
-              <div className="grid sm:grid-cols-3 gap-4">
-                {c.s3Ops.map((op, i) => {
-                  const icons = [FigmaLogo, UserPlus, Stack];
-                  const Icon = icons[i];
-                  return (
-                    <div key={i} className="p-5 bg-stone-100/70 border border-stone-200 rounded-2xl space-y-2">
-                      <Icon className="text-emerald-500 text-xl block" />
-                      <h4 className="font-semibold text-slate-900 text-sm">{op.title}</h4>
-                      <p className="text-xs text-slate-500 leading-relaxed">{op.text}</p>
-                    </div>
-                  );
-                })}
-              </div>
+              <ItemList columns={3} icons={[FigmaLogo, UserPlus, Stack]} items={c.s3Ops} />
             </div>
           </section>
 
@@ -135,25 +109,7 @@ export function CaseRepassa() {
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{c.s4Label}</span>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s4Title}</h2>
             <p>{c.s4P1}</p>
-            <div className="space-y-4 mt-2">
-              {c.s4Layers.map((layer, i) => {
-                const icons = [DeviceMobile, LightningIcon, ChartLine];
-                const colors = ['emerald', 'blue', 'violet'];
-                const Icon = icons[i];
-                const color = colors[i];
-                return (
-                  <div key={i} className="flex gap-5 p-5 bg-white/70 border border-stone-200 rounded-2xl">
-                    <div className={`w-10 h-10 rounded-xl bg-${color}-50 border border-${color}-100 flex items-center justify-center shrink-0`}>
-                      <Icon className={`text-${color}-${color === 'blue' ? '500' : '600'} text-lg`} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 text-sm mb-1">{layer.title}</h4>
-                      <p className="text-sm text-slate-500 leading-relaxed">{layer.text}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ItemList icons={[DeviceMobile, LightningIcon, ChartLine]} items={c.s4Layers} />
           </section>
 
           <section className="space-y-6 reveal">
@@ -161,136 +117,60 @@ export function CaseRepassa() {
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s5Title}</h2>
             <p>{c.s5P1}</p>
 
-            {/* Real screens from the form (captured from its code), shown at phone width so text stays legible. */}
-            <div className="-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-3">
-              {[
-                'form-01-boas-vindas.jpg',
-                'form-02-marcas.jpg',
-                'form-03-confirmacao.jpg',
-              ].map((img, i) => (
-                <figure key={img} className="shrink-0 w-[280px] sm:w-[300px] snap-start space-y-3">
-                  <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0">{i + 1}</span>
-                    <span className="text-sm font-semibold text-slate-700 leading-snug">{c.s5Screens[i].label}</span>
-                  </div>
-                  <a href={`/media/Repassa/${img}`} target="_blank" rel="noreferrer" className="block rounded-[1.75rem] overflow-hidden border-4 border-slate-900 shadow-md">
-                    <img src={`/media/Repassa/${img}`} alt={c.s5Screens[i].label} loading="lazy" className="w-full" />
-                  </a>
-                  <figcaption className="text-xs text-slate-500 leading-relaxed">{c.s5Screens[i].caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+            {/* O formulário de ponta a ponta, apresentado num só iPhone. */}
+            <PhoneTour shots={repassaTour} steps={c.s5Steps} labels={c.s5Tour} />
 
-            <div className="p-5 bg-emerald-50 border border-emerald-100 rounded-2xl">
-              <div className="flex gap-3">
-                <Lightbulb weight="fill" className="text-emerald-500 text-xl mt-0.5 shrink-0" />
-                <div>
-                  <h4 className="font-bold text-sm text-emerald-900 mb-1">{c.s5CalloutTitle}</h4>
-                  <p className="text-sm text-emerald-800 leading-relaxed">{c.s5CalloutText}</p>
-                </div>
-              </div>
-            </div>
+            <ItemList icons={[Lightbulb]} items={[{ title: c.s5CalloutTitle, text: c.s5CalloutText }]} />
+          </section>
+
+          <section className="space-y-5 reveal">
+            <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{c.s5bLabel}</span>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s5bTitle}</h2>
+            <p>{c.s5bP1}</p>
+            <StepList items={c.s5bItems} />
           </section>
 
           <section className="space-y-4 reveal">
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{c.s6Label}</span>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s6Title}</h2>
             <p>{c.s6P1}</p>
-            <div className="aspect-[16/10] bg-slate-100 rounded-2xl overflow-hidden border border-stone-200 relative shadow-md mt-4">
-              <img src="/media/discovery.png" alt="Fluxograma da pré-triagem" className="w-full h-full object-cover object-top" />
-            </div>
-            <p className="text-xs text-slate-500 font-mono text-center">{c.s6Caption}</p>
-            <a href="/media/Repassa/painel-admin.jpg" target="_blank" rel="noreferrer" className="block rounded-2xl overflow-hidden border border-stone-200 shadow-md mt-6">
-              <img src="/media/Repassa/painel-admin.jpg" alt="Painel admin da captação" loading="lazy" className="w-full" />
-            </a>
-            <p className="text-xs text-slate-500 font-mono text-center">{c.s6DashCaption}</p>
+            <figure className="pt-3">
+              <a href="/media/discovery.png" target="_blank" rel="noreferrer" className="mk-link mk-stage block p-4 sm:p-10">
+                <WindowMockup src="/media/discovery.png" alt="Fluxograma da pré-triagem" title="FigJam" ratio="16 / 10" position="76% 50%" />
+              </a>
+              <figcaption className="mt-3 text-[14px] leading-[1.5] text-[var(--ink-2)]">{c.s6Caption}</figcaption>
+            </figure>
+            <figure className="pt-6">
+              <a href="/media/Repassa/painel-admin.jpg" target="_blank" rel="noreferrer" className="mk-link mk-stage block p-4 sm:p-10">
+                <WindowMockup src="/media/Repassa/painel-admin.jpg" alt="Painel admin da captação" title="Painel Admin" ratio="2880 / 1800" />
+              </a>
+              <figcaption className="mt-3 text-[14px] leading-[1.5] text-[var(--ink-2)]">{c.s6DashCaption}</figcaption>
+            </figure>
           </section>
 
           <section className="space-y-5 reveal">
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{c.s7Label}</span>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s7Title}</h2>
-            <div className="grid sm:grid-cols-2 gap-5 mt-2">
-              {c.s7Decisions.map((d, i) => {
-                const icons = [HandPalm, DeviceMobile, LightningIcon, Eye];
-                const Icon = icons[i];
-                return (
-                  <div key={i} className="flex gap-4">
-                    <Icon weight="fill" className="text-emerald-500 text-xl mt-0.5 shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-slate-900 text-sm">{d.title}</h4>
-                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">{d.text}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <ItemList columns={2} icons={[HandPalm, DeviceMobile, LightningIcon, Eye]} items={c.s7Decisions} />
           </section>
 
           <section className="space-y-6 pt-10 border-t border-stone-200/70 reveal">
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-emerald-700"><span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />{c.s8Label}</span>
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s8Title}</h2>
             <p>{c.s8P1}</p>
-            <div className="grid grid-cols-2 gap-4 mt-2">
-              <div className="col-span-2 bg-slate-900 rounded-[2rem] p-8 text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-56 h-56 bg-emerald-500/10 rounded-full -translate-y-1/3 translate-x-1/3" />
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block mb-6">{c.s8KeyApproval}</span>
-                <div className="flex items-center gap-8">
-                  <div>
-                    <span className="text-5xl font-bold text-emerald-400 tracking-tight">47% → 74%</span>
-                    <p className="text-xs text-slate-500 mt-1">{c.s8KeyApprovalSub}</p>
-                  </div>
-                  <div className="ml-auto text-right hidden sm:block">
-                    <p className="text-xs text-slate-400 leading-relaxed max-w-[220px]">{c.s8KeyApprovalNote}</p>
-                  </div>
-                </div>
-              </div>
-              <div className="col-span-2 bg-emerald-900 rounded-[2rem] p-8 text-white relative overflow-hidden">
-                <div className="absolute bottom-0 left-0 w-40 h-40 bg-emerald-400/10 rounded-full translate-y-1/3 -translate-x-1/3" />
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block mb-6">{c.s8KeyTicket}</span>
-                <div className="flex items-center gap-8">
-                  <div>
-                    <span className="text-5xl font-bold text-white tracking-tight">{c.s8KeyTicketLabel}</span>
-                    <p className="text-xs text-emerald-300 mt-1">{c.s8KeyTicketSub}</p>
-                  </div>
-                  <div className="ml-auto text-right hidden sm:block">
-                    <span className="text-3xl font-bold text-emerald-300">{c.s8KeyTicketDelta}</span>
-                    <p className="text-xs text-emerald-200 mt-1">{c.s8KeyTicketDeltaSub}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-slate-900 rounded-[2rem] p-8 text-white col-span-2 sm:col-span-1 relative overflow-hidden">
-                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block mb-4">{c.s8PiecesLabel}</span>
-                <span className="text-5xl font-bold tracking-tight block mb-1">{c.s8PiecesValue}</span>
-                <p className="text-xs text-slate-400 uppercase tracking-widest font-medium">{c.s8PiecesSub}</p>
-              </div>
-              <div className="bg-emerald-50 rounded-[2rem] p-8 border border-emerald-100 col-span-2 sm:col-span-1">
-                <span className="text-[10px] font-mono text-emerald-600 uppercase tracking-widest block mb-4">{c.s8SatLabel}</span>
-                <span className="text-5xl font-bold text-slate-900 tracking-tight block mb-2">{c.s8SatValue}<span className="text-2xl text-slate-400 font-normal">/5.0</span></span>
-                <p className="text-[10px] text-emerald-700 tracking-widest font-bold uppercase">{c.s8SatSub}</p>
-              </div>
-              <div className="bg-white/70 border border-stone-200 rounded-[2rem] p-7">
-                <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-3">{c.s8SubsLabel}</span>
-                <span className="text-4xl font-bold text-slate-900 tracking-tight block mb-1">{c.s8SubsValue}</span>
-                <p className="text-xs text-slate-400 font-medium">{c.s8SubsSub}</p>
-              </div>
-              <div className="bg-white/70 border border-stone-200 rounded-[2rem] p-7">
-                <span className="text-[10px] font-mono text-slate-400 uppercase tracking-widest block mb-3">{c.s8TimeLabel}</span>
-                <span className="text-4xl font-bold text-blue-600 tracking-tight block mb-1">{c.s8TimeValue}</span>
-                <p className="text-xs text-slate-400 font-medium">{c.s8TimeSub}</p>
-              </div>
-            </div>
-            <div className="bg-stone-100/70 border border-stone-200 rounded-2xl p-6 mt-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 block mb-4">{c.s8BrandsTitle}</span>
-              <div className="space-y-2.5">
-                {brands.map((b) => (
-                  <div key={b.name} className="flex items-center gap-3">
-                    <span className="text-xs text-slate-500 w-20 text-right shrink-0">{b.name}</span>
-                    <div className={`h-2 rounded-full ${b.color}`} style={{ width: `${b.pct}%` }} />
-                  </div>
-                ))}
-              </div>
+            {/* os dois números do negócio em destaque; os quatro da operação no mesmo desenho, menores */}
+            <div className="space-y-12 pt-3">
+              <StatGrid>
+                <Stat lead label={c.s8KeyApproval} value="47% → 74%" note={<>{c.s8KeyApprovalSub}. {c.s8KeyApprovalNote}</>} />
+                <Stat lead label={c.s8KeyTicket} value={c.s8KeyTicketLabel} suffix={c.s8KeyTicketDelta} note={c.s8KeyTicketSub} />
+              </StatGrid>
+              <StatGrid>
+                <Stat label={c.s8PiecesLabel} value={c.s8PiecesValue} note={c.s8PiecesSub} />
+                <Stat label={c.s8SatLabel} value={c.s8SatValue} suffix="/ 5" note={c.s8SatSub} />
+                <Stat label={c.s8SubsLabel} value={c.s8SubsValue} note={c.s8SubsSub} />
+                <Stat label={c.s8TimeLabel} value={c.s8TimeValue} note={c.s8TimeSub} />
+              </StatGrid>
+              <BarList title={c.s8BrandsTitle} items={brands} />
             </div>
           </section>
 
@@ -299,22 +179,8 @@ export function CaseRepassa() {
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s9Title}</h2>
             <p>{c.s9P1}</p>
             <p>{c.s9P2}</p>
-            <div className="space-y-4 mt-2">
-              {c.s9Lessons.map((l, i) => (
-                <div key={i} className="p-5 bg-amber-50 border border-amber-100 rounded-2xl">
-                  <div className="flex gap-3">
-                    <Warning weight="fill" className="text-amber-500 text-xl mt-0.5 shrink-0" />
-                    <div>
-                      <h4 className="font-bold text-sm text-amber-900 mb-1">{l.title}</h4>
-                      <p className="text-sm text-amber-800 leading-relaxed">{l.text}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="p-6 bg-slate-900 text-white rounded-2xl mt-2">
-              <p className="text-base leading-relaxed text-slate-200">{c.s9Final}</p>
-            </div>
+            <ItemList icons={[Warning]} items={c.s9Lessons} />
+            <Closing>{c.s9Final}</Closing>
           </section>
 
         </div>
@@ -341,7 +207,7 @@ export function CaseRepassa() {
             <div>
               <h3 className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest mb-3">{c.sideStackLabel}</h3>
               <div className="flex flex-wrap gap-2">
-                {['Figma', 'Make', 'n8n', 'Supabase', 'NoCode'].map((t) => (
+                {['Figma', 'Figma Make', 'Supabase', 'SendGrid', 'NoCode'].map((t) => (
                   <span key={t} className="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded font-mono">{t}</span>
                 ))}
               </div>

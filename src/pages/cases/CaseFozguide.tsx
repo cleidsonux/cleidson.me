@@ -1,76 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
 import type React from 'react';
-import { WifiSlash, Newspaper, ShoppingBag, Translate, ArrowUpRight, ArrowRight, Play } from '@phosphor-icons/react';
+import { WifiSlash, Newspaper, ShoppingBag, Translate, ArrowUpRight, ArrowRight } from '@phosphor-icons/react';
 import { CaseLayout } from './CaseLayout';
+import { ItemList, StepList } from '../../site/CaseCards';
+import { PhoneMockup } from '../../site/Mockups';
+import { FozFilm } from '../../site/FozFilm';
 import { useT } from '../../i18n/LangContext';
 import { caseFozguideContent } from '../../data/caseFozguideContent';
 
 const pad = (n: number) => String(n).padStart(2, '0');
-
-/** A real screenshot inside a minimal phone frame. */
-function Phone({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
-  return (
-    <div className={`rounded-[2.2rem] bg-slate-950 p-[7px] shadow-2xl shadow-stone-900/25 ${className}`}>
-      <div className="relative rounded-[1.8rem] overflow-hidden bg-white aspect-[390/844]">
-        <img src={src} alt={alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top" />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Cover: a real recording of the app being used (fozguide.com.br in an
- * emulated iPhone), in one large phone. Plays only while on screen; with
- * reduced motion it stays on the poster until the visitor presses play.
- */
-function AppVideo({ label }: { label: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(video);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div className="relative w-full rounded-[2.6rem] bg-slate-950 p-[9px] shadow-[0_40px_80px_-20px_rgba(28,25,23,0.45)]">
-      <div className="relative rounded-[2.1rem] overflow-hidden bg-white aspect-[600/1298]">
-        <video
-          ref={ref}
-          src="/media/fozguide/demo.mp4"
-          poster="/media/fozguide/demo-poster.jpg"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={label}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        {!playing && (
-          <button
-            type="button"
-            onClick={() => ref.current?.play()}
-            aria-label="Play"
-            className="press absolute inset-0 m-auto w-16 h-16 rounded-full bg-slate-950/80 text-white flex items-center justify-center backdrop-blur"
-          >
-            <Play weight="fill" className="text-xl" />
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-stone-700">
@@ -86,7 +23,6 @@ const H2 = ({ children }: { children: React.ReactNode }) => (
 export function CaseFozguide() {
   const { lang } = useT();
   const c = caseFozguideContent[lang];
-  const painIcons = [WifiSlash, Newspaper, ShoppingBag, Translate];
 
   return (
     <CaseLayout current="fozguide">
@@ -113,16 +49,9 @@ export function CaseFozguide() {
         </div>
       </header>
 
-      {/* Cover: the real app in use, one phone, full focus */}
-      <div className="relative rounded-[2rem] overflow-hidden mb-20 bg-stone-200/70 border border-stone-300/60 py-12 md:py-16 px-6">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.75),transparent_62%)]" />
-        <div className="relative mx-auto w-[min(78vw,20rem)]">
-          <AppVideo label={c.coverVideoLabel} />
-        </div>
-        <div className="relative mt-8 flex items-center justify-center gap-3 text-[10px] font-mono uppercase tracking-[0.2em] text-stone-500">
-          <span className="w-1.5 h-1.5 rounded-full bg-slate-900 animate-pulse" />
-          {c.coverCaption}
-        </div>
+      {/* Filme: mapa, ilustrações, telas e carimbos reais do app */}
+      <div className="mb-20">
+        <FozFilm text={c.film} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-14 text-slate-700 text-[17px] leading-relaxed">
@@ -145,20 +74,7 @@ export function CaseFozguide() {
             <Eyebrow>{c.s2Label}</Eyebrow>
             <H2>{c.s2Title}</H2>
             <p>{c.s2P1}</p>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {c.s2Items.map((item, i) => {
-                const Icon = painIcons[i];
-                return (
-                  <div key={item.title} className="p-5 rounded-2xl bg-white/70 border border-stone-200">
-                    <span className="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-slate-900">
-                      <Icon weight="bold" />
-                    </span>
-                    <h3 className="mt-4 text-base font-semibold text-slate-900">{item.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500 leading-relaxed">{item.text}</p>
-                  </div>
-                );
-              })}
-            </div>
+            <ItemList columns={2} icons={[WifiSlash, Newspaper, ShoppingBag, Translate]} items={c.s2Items} />
           </section>
 
           {/* 3. Decisions */}
@@ -166,15 +82,7 @@ export function CaseFozguide() {
             <Eyebrow>{c.s3Label}</Eyebrow>
             <H2>{c.s3Title}</H2>
             <p>{c.s3P1}</p>
-            <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-8 pt-2">
-              {c.s3Items.map((item, i) => (
-                <li key={item.title} className="border-t border-stone-300 pt-4">
-                  <span className="font-accent text-2xl text-stone-400">{pad(i + 1)}</span>
-                  <h3 className="mt-1 text-base font-semibold text-slate-900">{item.title}</h3>
-                  <p className="mt-1 text-sm text-slate-500 leading-relaxed">{item.text}</p>
-                </li>
-              ))}
-            </ol>
+            <StepList items={c.s3Items} />
           </section>
         </div>
 
@@ -213,18 +121,17 @@ export function CaseFozguide() {
         <div className="mt-5">
           <H2>{c.screensTitle}</H2>
         </div>
-        <div className="mt-10 -mx-6 px-6 overflow-x-auto pb-4 [scrollbar-width:thin]">
-          <ol className="flex gap-6 w-max">
-            {c.screens.map((s, i) => (
-              <li key={s.src} className="w-52 md:w-56 shrink-0">
-                <Phone src={s.src} alt={s.caption} />
-                <p className="mt-4 text-sm text-slate-600 leading-snug">
-                  <span className="font-mono text-[11px] text-stone-400 mr-2">{pad(i + 1)}</span>
-                  {s.caption}
-                </p>
-              </li>
-            ))}
-          </ol>
+        <div className="mt-10">
+        <ol className="mk-row" style={{ '--cols': c.screens.length } as React.CSSProperties} tabIndex={0} aria-label={c.screensLabel}>
+          {c.screens.map((s) => (
+            <li key={s.src}>
+              <a href={s.src} target="_blank" rel="noreferrer" className="mk-link mk-stage block">
+                <PhoneMockup ratio="725 / 1568" src={s.src} alt={s.caption} />
+              </a>
+              <p className="mt-3 text-[14px] leading-[1.5] text-[var(--ink-2)]">{s.caption}</p>
+            </li>
+          ))}
+        </ol>
         </div>
       </section>
 
@@ -265,38 +172,21 @@ export function CaseFozguide() {
             <Eyebrow>{c.s6Label}</Eyebrow>
             <H2>{c.s6Title}</H2>
             <p>{c.s6P1}</p>
-            <div className="grid sm:grid-cols-3 gap-4">
-              {c.s6Items.map((item) => (
-                <div key={item.title} className="p-5 rounded-2xl bg-white/70 border border-stone-200">
-                  <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
-                  <p className="mt-1 text-sm text-slate-500 leading-relaxed">{item.text}</p>
-                </div>
-              ))}
-            </div>
+            <ItemList columns={3} items={c.s6Items} />
           </section>
 
           {/* 7. Learnings */}
           <section className="space-y-6 reveal">
             <Eyebrow>{c.s7Label}</Eyebrow>
             <H2>{c.s7Title}</H2>
-            <div className="space-y-8 pt-2">
-              {c.s7Items.map((item, i) => (
-                <div key={item.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4">
-                  <span className="font-accent text-3xl leading-none text-stone-400">{pad(i + 1)}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold text-slate-900 tracking-tight">{item.title}</h3>
-                    <p className="mt-2">{item.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <StepList items={c.s7Items} />
           </section>
 
           {/* Status */}
           <section className="reveal">
-            <div className="rounded-[2rem] border border-stone-200 bg-white/70 p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="border-t border-[var(--ink)] pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-stone-400">{c.statusLabel}</span>
+                <span className="pr-pixel text-[13px] text-[var(--ink-2)]">{c.statusLabel}</span>
                 <p className="mt-2 text-slate-800 max-w-md">{c.statusText}</p>
               </div>
               <a

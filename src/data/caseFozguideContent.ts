@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/translations';
+import type { FilmText } from '../site/FozFilm';
 
 type Item = { title: string; text: string };
 
@@ -10,8 +11,7 @@ export type CaseFozguideContent = {
   titlePart2: string;
   hero: string;
   meta: { label: string; value: string }[];
-  coverCaption: string;
-  coverVideoLabel: string;
+  film: FilmText;
   // context
   s1Label: string;
   s1Title: string;
@@ -74,8 +74,25 @@ const shots = {
 
 export const caseFozguideContent: Record<Lang, CaseFozguideContent> = {
   pt: {
-    coverCaption: 'Gravação real · fozguide.com.br',
-    coverVideoLabel: 'Gravação do Fozguide em uso: boas-vindas, lugares, Cataratas e passaporte',
+    film: {
+      play: "Continuar",
+      pause: "Pausar",
+      chapters: ["Descobrir", "Decidir", "Sem sinal", "Colecionar"],
+      places: ["Cataratas", "Parque das Aves", "Três Fronteiras"],
+      scenes: [
+        { label: "Três países num mapa só", caption: "As atrações do Brasil, da Argentina e do Paraguai aparecem juntas, cada uma com a sua ilustração." },
+        { label: "Uma pergunta antes de tudo", caption: "Quem já chegou vê o que está perto. Quem ainda vai viajar começa pelos roteiros." },
+        { label: "A home responde", caption: "Os lugares mostram se estão abertos e a quantos minutos ficam." },
+        { label: "Lugares com rosto próprio", caption: "Cada ponto tem uma ilustração isométrica só dele, que acompanha o turista pelo app." },
+        { label: "O que ajuda a decidir", caption: "Tempo de carro, a pé e horário, com a rota a um toque." },
+        { label: "Um dia já resolvido", caption: "O roteiro clássico passa por três paradas em cerca de 6 horas." },
+        { label: "O sinal caiu, o guia não", caption: "Sem internet, o app avisa e segue com o mapa e os dados salvos." },
+        { label: "Três idiomas", caption: "O mesmo lugar em português, espanhol e inglês." },
+        { label: "Visitar vira colecionar", caption: "Depois da visita, o carimbo fica pronto para ser aplicado." },
+        { label: "Carimbado", caption: "Cada lugar tem o seu carimbo, e as missões liberam os mais raros." },
+        { label: "fozguide.com.br", caption: "O guia honesto da tríplice fronteira." },
+      ],
+    },
     tag1: 'Produto próprio',
     tag2: 'Fundador · Product Designer',
     period: '2026',
@@ -163,8 +180,25 @@ export const caseFozguideContent: Record<Lang, CaseFozguideContent> = {
     statusText: 'Em lançamento, com foco em engajamento, primeiros usuários e parcerias com o comércio local.',
   },
   en: {
-    coverCaption: 'Real recording · fozguide.com.br',
-    coverVideoLabel: 'Recording of Fozguide in use: welcome, places, the Falls and the passport',
+    film: {
+      play: "Play",
+      pause: "Pause",
+      chapters: ["Discover", "Decide", "No signal", "Collect"],
+      places: ["Iguaçu Falls", "Bird Park", "Three Borders"],
+      scenes: [
+        { label: "Three countries, one map", caption: "Places in Brazil, Argentina and Paraguay appear together, each with its own illustration." },
+        { label: "One question first", caption: "If you're already here, you see what's nearby. If you're still planning, you start with itineraries." },
+        { label: "The home answers", caption: "Places show whether they're open and how many minutes away they are." },
+        { label: "Places with a face", caption: "Every spot has its own isometric illustration, which follows the visitor through the app." },
+        { label: "What helps you decide", caption: "Driving time, walking time and hours, with directions one tap away." },
+        { label: "A day already planned", caption: "The classic itinerary has three stops in about 6 hours." },
+        { label: "Signal dropped, guide didn't", caption: "Offline, the app says so and carries on with the saved map and data." },
+        { label: "Three languages", caption: "The same place in Portuguese, Spanish and English." },
+        { label: "Visiting becomes collecting", caption: "After the visit, the stamp is ready to be applied." },
+        { label: "Stamped", caption: "Each place has its own stamp, and missions unlock the rarest ones." },
+        { label: "fozguide.com.br", caption: "The honest guide to the triple border." },
+      ],
+    },
     tag1: 'Own product',
     tag2: 'Founder · Product Designer',
     period: '2026',
@@ -252,8 +286,25 @@ export const caseFozguideContent: Record<Lang, CaseFozguideContent> = {
     statusText: 'Launching, focused on engagement, first users and partnerships with local businesses.',
   },
   es: {
-    coverCaption: 'Grabación real · fozguide.com.br',
-    coverVideoLabel: 'Grabación de Fozguide en uso: bienvenida, lugares, Cataratas y pasaporte',
+    film: {
+      play: "Continuar",
+      pause: "Pausar",
+      chapters: ["Descubrir", "Decidir", "Sin señal", "Coleccionar"],
+      places: ["Cataratas", "Parque das Aves", "Tres Fronteras"],
+      scenes: [
+        { label: "Tres países en un solo mapa", caption: "Las atracciones de Brasil, Argentina y Paraguay aparecen juntas, cada una con su ilustración." },
+        { label: "Una pregunta antes de todo", caption: "Quien ya llegó ve lo que está cerca. Quien todavía va a viajar empieza por los itinerarios." },
+        { label: "La home responde", caption: "Los lugares muestran si están abiertos y a cuántos minutos quedan." },
+        { label: "Lugares con rostro propio", caption: "Cada punto tiene su propia ilustración isométrica, que acompaña al turista por la app." },
+        { label: "Lo que ayuda a decidir", caption: "Tiempo en auto, a pie y horario, con la ruta a un toque." },
+        { label: "Un día ya resuelto", caption: "El itinerario clásico pasa por tres paradas en unas 6 horas." },
+        { label: "Se cayó la señal, la guía no", caption: "Sin internet, la app avisa y sigue con el mapa y los datos guardados." },
+        { label: "Tres idiomas", caption: "El mismo lugar en portugués, español e inglés." },
+        { label: "Visitar es coleccionar", caption: "Después de la visita, el sello queda listo para aplicarse." },
+        { label: "Sellado", caption: "Cada lugar tiene su sello, y las misiones liberan los más raros." },
+        { label: "fozguide.com.br", caption: "La guía honesta de la triple frontera." },
+      ],
+    },
     tag1: 'Producto propio',
     tag2: 'Fundador · Product Designer',
     period: '2026',

@@ -5,9 +5,9 @@ import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 function SectionContent({ children }: { children: ReactNode }) {
   useRevealOnScroll();
   return (
-    <main className="page-enter pt-10 lg:pt-16 pb-12 px-6 lg:px-12 max-w-5xl mx-auto">
+    <div className="page-enter pr-wrap mx-auto max-w-[1200px] pb-12 pt-[clamp(40px,8vh,96px)]">
       {children}
-    </main>
+    </div>
   );
 }
 

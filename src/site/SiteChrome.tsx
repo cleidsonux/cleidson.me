@@ -1,0 +1,227 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, ArrowUp, List, X } from '@phosphor-icons/react';
+import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV, CV_NAME } from './content';
+import '../pages/proposta/proposta.css';
+
+/* Menu e rodapé do site: os mesmos na home e em todas as páginas. */
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const SECTION_PAD = 'pt-[clamp(80px,12vh,160px)]';
+
+/** Seções observadas para o destaque da nav. */
+function useActiveSection() {
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const pairs = OBSERVED.map((id) => [id, document.getElementById(id)?.closest('section, footer')] as const).filter(
+      (p): p is readonly [string, HTMLElement] => !!p[1],
+    );
+    if (!pairs.length) return;
+    // Vale a seção que cruza uma linha perto do topo, onde o título para ao clicar no menu; no fim da página, a última.
+    const read = () => {
+      const line = Math.min(innerHeight / 4, 220);
+      const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+      const hit = atEnd
+        ? pairs[pairs.length - 1]
+        : pairs.find(([, el]) => {
+            const r = el.getBoundingClientRect();
+            return r.top <= line && r.bottom > line;
+          });
+      setActive(hit?.[0] ?? null);
+    };
+    const first = requestAnimationFrame(read);
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    return () => {
+      cancelAnimationFrame(first);
+      removeEventListener('scroll', read);
+      removeEventListener('resize', read);
+    };
+  }, []);
+  return [active, setActive] as const;
+}
+
+export function SiteNav() {
+  const home = useLocation().pathname === '/';
+  const [active, setActive] = useActiveSection();
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    menu.current?.querySelector('a')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btn.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+  const items = [...SECTIONS, { id: 'sobre', label: 'Sobre', n: undefined as number | undefined }, { id: 'contato', label: 'Contato', n: undefined as number | undefined }];
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 bg-white">
+      <div className="pr-wrap flex h-[72px] items-center justify-between gap-6">
+        <Link to={home ? '#top' : '/'} className="flex min-h-11 items-center gap-2 whitespace-nowrap">
+          <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
+          <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
+        </Link>
+        <nav aria-label="Seções" className="hidden xl:block">
+          <ul className="flex items-center gap-[clamp(10px,calc(10.6vw-104px),64px)]">
+            {items.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to={home ? `#${s.id}` : `/#${s.id}`}
+                  onClick={() => setActive(s.id)}
+                  className="pr-navlink pr-pixel"
+                  aria-current={active === s.id ? 'location' : undefined}
+                >
+                  {s.label}
+                  {s.n != null && (
+                    <span aria-hidden className="pr-count ml-1">
+                      [{pad(s.n)}]
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={CV} download={CV_NAME} className="pr-navlink pr-pixel">
+                CV <ArrowUpRight aria-hidden className="ml-1" />
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <button
+          ref={btn}
+          type="button"
+          className="pr-pixel inline-flex min-h-11 items-center gap-2 text-[14px] uppercase xl:hidden"
+          aria-expanded={open}
+          aria-controls="pr-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X aria-hidden /> : <List aria-hidden />} Menu
+        </button>
+      </div>
+      {open && (
+        <nav ref={menu} id="pr-menu" aria-label="Seções" className="pr-wrap border-t border-[var(--line)] pb-4 xl:hidden">
+          <ul>
+            {items.map((s) => (
+              <li key={s.id} className="border-b border-[var(--line)]">
+                <Link to={home ? `#${s.id}` : `/#${s.id}`} onClick={() => setOpen(false)} aria-current={active === s.id ? 'location' : undefined} className="pr-menulink pr-pixel flex min-h-12 items-center text-[16px] uppercase">
+                  {s.label}
+                  {s.n != null && (
+                    <span aria-hidden className="pr-count ml-2">
+                      [{pad(s.n)}]
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href={CV} download={CV_NAME} className="pr-pixel flex min-h-12 items-center text-[16px] uppercase">
+                CV <ArrowUpRight aria-hidden className="ml-1" />
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+const FOOT_LINK = 'inline-flex min-h-9 items-center transition-colors hover:text-white/60';
+
+export function SiteFooter() {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <footer className={`pr-wrap pb-[clamp(20px,2.25vw,32px)] ${SECTION_PAD}`}>
+      <div className="pr-foot">
+        <div className="mx-auto max-w-[1200px] px-[clamp(20px,4vw,64px)] pb-10 pt-[clamp(48px,7vw,112px)]">
+          <p id="contato" className="pr-pixel max-w-[22ch] scroll-mt-[160px] text-balance text-[clamp(1.35rem,2.25vw,2rem)] leading-[1.2] tracking-[-0.04em]">
+            Para vagas, projetos ou mentoria, fale comigo.
+          </p>
+          <a href={`mailto:${EMAIL}`} className="mt-6 block transition-colors hover:text-white/60" aria-label={`Enviar e-mail para ${EMAIL}`}>
+            <svg aria-hidden viewBox="0 0 1000 96" className="block w-full">
+              <text
+                x="0"
+                y="76"
+                textLength="1000"
+                lengthAdjust="spacing"
+                fill="currentColor"
+                style={{ font: '300 78px "Inter PR", Inter, system-ui, sans-serif', fontVariationSettings: "'opsz' 32" }}
+              >
+                {EMAIL.toUpperCase()}
+              </text>
+            </svg>
+          </a>
+
+          <div className="mt-[clamp(40px,5.5vw,88px)] grid gap-8 border-t border-white/25 pt-4 sm:grid-cols-3">
+            <div>
+              <p className="pr-label text-white/60">E-mail</p>
+              <p className="mt-3 select-all break-all text-[18px] lg:text-[20px]">{EMAIL}</p>
+              <button type="button" onClick={copy} className="pr-label mt-2 inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
+                {copied ? 'Copiado' : 'Copiar e-mail'}
+              </button>
+              <span role="status" className="sr-only">
+                {copied ? 'E-mail copiado' : ''}
+              </span>
+            </div>
+            <div>
+              <p className="pr-label text-white/60">Páginas</p>
+              <ul className="mt-3 space-y-1 text-[18px] lg:text-[20px]">
+                {[
+                  ['/cases', 'Todos os cases'],
+                  ['/time-de-ia', 'Meu time de IA'],
+                  ['/mentoria', 'Mentoria'],
+                  ['/exploracoes', 'Laboratório'],
+                  ['/fora-da-tela', 'Fora da tela'],
+                ].map(([to, label]) => (
+                  <li key={label}>
+                    <Link to={to} className={FOOT_LINK}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="pr-label text-white/60">Me encontre</p>
+              <ul className="mt-3 space-y-1 text-[18px] lg:text-[20px]">
+                <li><a href={LINKEDIN} target="_blank" rel="noreferrer" className={FOOT_LINK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a></li>
+                <li><a href={GITHUB} target="_blank" rel="noreferrer" className={FOOT_LINK}>GitHub<span className="sr-only"> (abre em nova aba)</span></a></li>
+                <li>
+                  <a href={CV} download={CV_NAME} className={`${FOOT_LINK} gap-2`}>
+                    CV <ArrowUpRight aria-hidden />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-[clamp(40px,5vw,72px)] flex flex-col gap-3 text-[13px] sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p>© 2026 · Cleidson Franklin · Product Designer</p>
+              <p className="mt-1 text-white/60">
+                Vídeos editados. Praia: <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2">Nature video, HD - 4K<span className="sr-only"> (abre em nova aba)</span></a> (CC BY 3.0). Cataratas: <a href="https://commons.wikimedia.org/wiki/File:Iguazu_Falls,_Garganta_del_Diablo.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2">Arian Zwegers<span className="sr-only"> (abre em nova aba)</span></a> (CC BY 2.0) e{' '}
+                <a href="https://commons.wikimedia.org/wiki/File:Iguazu_Falls_(Cataratas_de_Iguasu)_in_Argentina.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2">redwing115<span className="sr-only"> (abre em nova aba)</span></a> (CC BY 3.0)
+              </p>
+            </div>
+            <a href="#top" className="pr-label inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-1 transition-colors hover:text-white/60">
+              Voltar ao topo <ArrowUp aria-hidden />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+

@@ -1,5 +1,6 @@
 import { Student, Users, ChatDots, ChartLine, Lightbulb, Warning } from '@phosphor-icons/react';
 import { CaseLayout } from './CaseLayout';
+import { ItemList, StepList } from '../../site/CaseCards';
 import { useT } from '../../i18n/LangContext';
 import { casePesquisaContent } from '../../data/casePesquisaContent';
 
@@ -22,16 +23,22 @@ export function CasePesquisaContabil() {
         <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">{c.hero}</p>
       </header>
 
-      <div className="aspect-[21/9] bg-gradient-to-br from-violet-950 via-slate-900 to-violet-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-20">
-        <img src="https://www.lafscontabilidade.com.br/blog/wp-content/uploads/2020/02/contabilidade-completa-940x414.png" alt="" className="w-full h-full object-cover object-center opacity-60" />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(120,113,108,0.35) 0%, rgba(15,23,42,0.6) 100%)' }} />
-        <div className="absolute inset-0 flex flex-col items-end justify-end p-10">
+      <div className="aspect-[4/3] md:aspect-[21/9] bg-gradient-to-br from-violet-950 via-slate-900 to-violet-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-6 md:mb-20">
+        <img src="/media/proposta/contmatic-escritorio.jpg" alt="Equipe de contabilidade trabalhando com notebooks e plantas impressas numa mesa de escritório" className="w-full h-full object-cover object-[50%_30%]" />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, transparent 55%, rgba(15,23,42,0.55) 100%)' }} />
+        <div className="absolute inset-0 hidden md:flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-violet-300 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
             <span className="text-white text-3xl md:text-4xl font-accent block">{c.coverHeadline}</span>
             <span className="text-slate-300 text-sm">{c.coverSub}</span>
           </div>
         </div>
+      </div>
+      {/* No celular, o texto da capa vai abaixo da foto para não cobrir a imagem. */}
+      <div className="md:hidden mb-20">
+        <span className="text-violet-700 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
+        <span className="text-slate-900 text-3xl font-accent block">{c.coverHeadline}</span>
+        <span className="text-slate-500 text-sm">{c.coverSub}</span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12 text-slate-700 text-[17px] leading-relaxed">
@@ -42,100 +49,46 @@ export function CasePesquisaContabil() {
             <p>{c.s1P1}</p>
             <p><strong>{c.s1P2Label}</strong> {c.s1P2}</p>
             <p><strong>{c.s1P3Label}</strong> {c.s1P3}</p>
-            <div className="p-5 bg-violet-50 border border-violet-100 rounded-2xl mt-2">
-              <div className="flex gap-3">
-                <Student weight="fill" className="text-violet-500 text-xl mt-0.5 shrink-0" />
-                <div>
-                  <h4 className="font-bold text-sm text-violet-900 mb-1">{c.s1WhyTitle}</h4>
-                  <p className="text-sm text-violet-800 leading-relaxed">{c.s1WhyText}</p>
-                </div>
-              </div>
-            </div>
+            <ItemList icons={[Student]} items={[{ title: c.s1WhyTitle, text: c.s1WhyText }]} />
           </section>
 
           <section className="space-y-6 reveal">
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s2Title}</h2>
             <p>{c.s2P1}</p>
-            <div className="grid grid-cols-3 gap-4 mt-4">
-              {c.s2Items.map((item, i) => {
-                const icons = [Users, ChatDots, ChartLine];
-                const Icon = icons[i];
-                return (
-                  <div key={item.title} className="bg-violet-50 border border-violet-100 rounded-2xl p-4 text-center">
-                    <Icon className="text-2xl text-violet-500 mb-2 block mx-auto" />
-                    <span className="text-xs font-bold text-slate-700 block">{item.title}</span>
-                    <span className="text-[11px] text-slate-500 block mt-1">{item.sub}</span>
-                  </div>
-                );
-              })}
-            </div>
+            <ItemList columns={3} icons={[Users, ChatDots, ChartLine]} items={c.s2Items.map((x) => ({ title: x.title, text: x.sub }))} />
           </section>
 
           <section className="space-y-10 reveal">
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s3Title}</h2>
             {c.temas.map((t) => (
-              <div key={t.n} className="border border-stone-200 rounded-3xl overflow-hidden">
-                <div className="bg-violet-900 px-6 py-4 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-white text-xs font-bold">{t.n}</span>
-                    <span className="text-white font-bold">{t.title}</span>
-                  </div>
-                  <span className="text-[10px] font-mono text-violet-300">{t.nps}</span>
-                </div>
-                <div className="p-6 space-y-4">
-                  <p><strong>{lang === 'pt' ? 'Dor principal:' : lang === 'en' ? 'Main pain:' : 'Dolor principal:'}</strong> {t.dor}</p>
-                  <div className="bg-violet-50 border-l-4 border-violet-400 rounded-r-2xl p-4">
-                    <p className="text-sm italic text-slate-600">{t.quote}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    {t.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] font-mono bg-slate-100 text-slate-600 px-2 py-1 rounded">{tag}</span>
-                    ))}
-                  </div>
-                  <p className="text-sm text-slate-500"><strong className="text-slate-700">{lang === 'pt' ? 'Recomendação:' : lang === 'en' ? 'Recommendation:' : 'Recomendación:'}</strong> {t.rec}</p>
-                </div>
-              </div>
+              <article key={t.n} className="border-t border-[var(--ink)] pt-4">
+                <p className="pr-pixel flex justify-between gap-4 text-[13px] leading-[1.35] text-[var(--ink-2)]">
+                  <span>{t.n}</span>
+                  <span>{t.nps}</span>
+                </p>
+                <h3 className="pr-display mt-4 text-[1.75rem] leading-[1.15] tracking-[-0.03em] text-[var(--ink)]">{t.title}</h3>
+                <p className="mt-4">{t.dor}</p>
+                <blockquote className="mt-5 border-l-2 border-[var(--ink)] pl-5 text-[var(--ink)]">{t.quote}</blockquote>
+                <p className="mt-5 text-[14px] leading-[1.55] text-[var(--ink-2)]">{t.tags.join(' · ')}</p>
+                <p className="mt-4 text-[14px] leading-[1.55] text-[var(--ink-2)]">
+                  <strong className="font-medium text-[var(--ink)]">{lang === 'pt' ? 'Recomendação:' : lang === 'en' ? 'Recommendation:' : 'Recomendación:'}</strong> {t.rec}
+                </p>
+              </article>
             ))}
           </section>
 
           <section className="space-y-6 reveal">
             <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s4Title}</h2>
-            <div className="space-y-3">
-              {c.priorities.map((p, i) => (
-                <div key={p.n} className="flex gap-4 items-start p-4 bg-white/70 border border-stone-200 rounded-2xl">
-                  <span className={`w-8 h-8 rounded-full text-white flex items-center justify-center text-sm font-bold shrink-0 ${i === 0 || i === 1 ? 'bg-violet-600' : i === 2 ? 'bg-violet-500' : 'bg-violet-400'}`}>{p.n}</span>
-                  <div>
-                    <p className="font-bold text-slate-800 text-sm">{p.title}</p>
-                    <p className="text-xs text-slate-500 mt-0.5">{p.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <StepList items={c.priorities.map((p) => ({ title: p.title, text: p.desc }))} />
           </section>
 
           <section className="space-y-5 reveal">
             <span className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-violet-700"><span className="w-1.5 h-1.5 rounded-full bg-violet-600" />{c.s5Label}</span>
-            <h2 className="text-2xl font-bold text-slate-900 leading-snug">{c.s5Title}</h2>
-            <div className="p-5 bg-violet-50 border border-violet-100 rounded-2xl">
-              <div className="flex gap-3">
-                <Lightbulb weight="fill" className="text-violet-500 text-xl mt-0.5 shrink-0" />
-                <div>
-                  <h4 className="font-bold text-sm text-violet-900 mb-1">{c.s5CalloutTitle}</h4>
-                  <p className="text-sm text-violet-800 leading-relaxed">{c.s5CalloutText}</p>
-                </div>
-              </div>
-            </div>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-slate-900 leading-[1.1] text-balance">{c.s5Title}</h2>
+            <ItemList icons={[Lightbulb]} items={[{ title: c.s5CalloutTitle, text: c.s5CalloutText }]} />
             <p>{c.s5P1}</p>
             <p><strong className="text-slate-900">{c.s5OutcomeTitle}:</strong> {c.s5Outcome}</p>
-            <div className="p-5 bg-amber-50 border border-amber-100 rounded-2xl">
-              <div className="flex gap-3">
-                <Warning weight="fill" className="text-amber-500 text-xl mt-0.5 shrink-0" />
-                <div>
-                  <h4 className="font-bold text-sm text-amber-900 mb-1">{c.s5WhatIWouldDoTitle}</h4>
-                  <p className="text-sm text-amber-800 leading-relaxed">{c.s5WhatIWouldDoText}</p>
-                </div>
-              </div>
-            </div>
+            <ItemList icons={[Warning]} items={[{ title: c.s5WhatIWouldDoTitle, text: c.s5WhatIWouldDoText }]} />
           </section>
 
         </div>

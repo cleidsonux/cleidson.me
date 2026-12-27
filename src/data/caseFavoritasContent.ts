@@ -41,6 +41,7 @@ type Content = {
   s4Label: string;
   s4Title: string;
   s4P1: string;
+  s4Screens: string[];
   s4Callout: string;
   s4CalloutText: string;
   s5Label: string;
@@ -131,6 +132,7 @@ export const caseFavoritasContent: Record<Lang, Content> = {
     s4Label: 'Backoffice',
     s4Title: 'O gerenciador de planos que construímos do zero.',
     s4P1: 'Toda a gestão de planos vive no backoffice da Repassa. Projetei os fluxos de criação, edição, clusterização e vinculação, trabalhando diretamente com engenharia.',
+    s4Screens: ['Gerenciador de planos', 'Criar plano · dados básicos', 'Criar plano · bonificações', 'Criar plano · regras de clusterização'],
     s4Callout: 'A decisão mais importante: 1 plano por vendedor',
     s4CalloutText: 'A unicidade de plano por vendedor foi debatida com engenharia antes de qualquer tela ser desenhada. Múltiplos planos simultâneos criariam conflitos nas regras — um vendedor poderia ganhar % duplo sobre a mesma venda. Priorizar isso na arquitetura evitou uma dívida técnica difícil de desfazer depois.',
     s5Label: 'Frontend · A Vitrine',
@@ -233,6 +235,7 @@ export const caseFavoritasContent: Record<Lang, Content> = {
     s4Label: 'Backoffice',
     s4Title: 'The plan manager we built from scratch.',
     s4P1: 'All plan management lives in the Repassa backoffice. I designed the creation, editing, clustering and linking flows, working directly with engineering.',
+    s4Screens: ['Plan manager', 'Create plan · basic data', 'Create plan · bonuses', 'Create plan · clustering rules'],
     s4Callout: 'The most important decision: 1 plan per seller',
     s4CalloutText: 'Plan uniqueness per seller was debated with engineering before any screen was designed. Simultaneous multiple plans would create rule conflicts — a seller could earn double % on the same sale. Prioritizing this in architecture avoided technical debt that would be impossible to undo later.',
     s5Label: 'Frontend · The Storefront',
@@ -335,6 +338,7 @@ export const caseFavoritasContent: Record<Lang, Content> = {
     s4Label: 'Backoffice',
     s4Title: 'El gestor de planes que construimos desde cero.',
     s4P1: 'Toda la gestión de planes vive en el backoffice de Repassa. Diseñé los flujos de creación, edición, clusterización y vinculación, trabajando directamente con ingeniería.',
+    s4Screens: ['Gestor de planes', 'Crear plan · datos básicos', 'Crear plan · bonificaciones', 'Crear plan · reglas de clusterización'],
     s4Callout: 'La decisión más importante: 1 plan por vendedor',
     s4CalloutText: 'La unicidad de plan por vendedor fue debatida con ingeniería antes de que se diseñara cualquier pantalla. Múltiples planes simultáneos crearían conflictos de reglas — un vendedor podría ganar % doble sobre la misma venta. Priorizar esto en la arquitectura evitó una deuda técnica imposible de deshacer después.',
     s5Label: 'Frontend · El Escaparate',

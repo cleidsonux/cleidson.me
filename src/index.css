@@ -6,7 +6,7 @@
   body {
     font-family: 'Inter', system-ui, sans-serif;
     @apply text-slate-900 antialiased;
-    background-color: #f8f5ee;
+    background-color: #fff;
   }
   ::selection {
     @apply bg-emerald-100 text-emerald-900;
@@ -29,7 +29,7 @@
 
 /* Paper background — warm off-white with fine grain, like a book page */
 .paper-bg {
-  background-color: #f8f5ee;
+  background-color: #fff;
   background-image:
     /* soft vignette toward the edges, like an aged page */
     radial-gradient(ellipse at center, transparent 55%, rgba(120, 100, 70, 0.04) 100%),
