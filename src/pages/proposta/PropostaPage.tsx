@@ -1,7 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig, useInView, type Variants } from 'motion/react';
 import { ArrowRight } from '@phosphor-icons/react';
+import { AboutMore, AboutToggle } from './AboutMore';
 import { Awards } from './Awards';
 import { Companies } from './Companies';
 import { HeroFilm } from './HeroFilm';
@@ -194,6 +195,7 @@ export function Work() {
 /* ------------------------------------------------------------------ about */
 
 function About() {
+  const [open, setOpen] = useState(false);
   return (
     <section aria-labelledby="sobre" className={`pr-wrap ${SECTION_PAD}`}>
       <div className="pr-grid">
@@ -210,10 +212,12 @@ function About() {
                 Hoje moro em Foz do Iguaçu. Gosto do trabalho que acontece antes da tela, de defender decisão com dado e de usar IA no
                 processo de verdade: este site foi feito com agentes que eu mesmo montei.
               </p>
+              <div className="pt-3"><AboutToggle open={open} onToggle={() => setOpen(!open)} /></div>
             </div>
           </div>
         </Rise>
       </div>
+      <AboutMore open={open} onClose={() => setOpen(false)} />
     </section>
   );
 }
