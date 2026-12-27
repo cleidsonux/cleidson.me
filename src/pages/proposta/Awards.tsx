@@ -1,58 +1,53 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
-import { ArrowLeft, ArrowRight, Lightbulb, PresentationChart, Star } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { AWARDS } from '../../site/content';
 
 /*
  * Reconhecimentos: um cartão com medalha para cada um, em carrossel de rolagem nativa (setas, dedo, trackpad e teclado).
- * Prata e bronze só para 2º e 3º lugar; os que não são pódio têm medalha preta. Prata e bronze mostram a cor do metal no destaque.
+ * As medalhas são gravuras: um padrão de linhas tirado do nome do evento, que engrossa para formar o número ou o símbolo.
+ * Prata e bronze só para 2º e 3º lugar, e a cor do metal aparece no destaque.
  */
 
 type Award = (typeof AWARDS)[number];
 
-const METAL = {
-  prata: { light: '#f6f7f9', mid: '#b7bdc8', dark: '#7b828f', ink: '#3b414c' },
-  bronze: { light: '#f5d3b3', mid: '#c98a55', dark: '#87512c', ink: '#55300f' },
-  preta: { light: '#8b8b88', mid: '#3d3d3b', dark: '#131312', ink: '#ffffff' },
-} as const;
-const ICON = { estrela: Star, ideia: Lightbulb, palco: PresentationChart } as const;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const polygon = (r: number, sides: number) =>
+  `M${range(sides).map((i) => { const a = ((i + 0.5) / sides) * Math.PI * 2; return `${(100 + r * Math.sin(a)).toFixed(2)} ${(100 - r * Math.cos(a)).toFixed(2)}`; }).join('L')}Z`;
+const ring = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0`;
+
+/** O traço de cada medalha, num quadro de 200 × 200. */
+const LINES: Record<Award['lines'], string> = {
+  quedas: range(29).map((i) => `M${2 + i * 7} 0V200`).join(''),
+  octogonos: range(15).map((i) => polygon(4 + i * 7, 8)).join(''),
+  mar: range(31).map((i) => `M-20 ${-5 + i * 7}${'q10 -7 20 0t20 0'.repeat(6)}`).join(''),
+  sol: range(60).map((i) => { const a = (i / 60) * Math.PI * 2; return `M${(100 + 14 * Math.sin(a)).toFixed(2)} ${(100 - 14 * Math.cos(a)).toFixed(2)}L${(100 + 110 * Math.sin(a)).toFixed(2)} ${(100 - 110 * Math.cos(a)).toFixed(2)}`; }).join(''),
+  pista: range(41).map((i) => `M${-200 + i * 9.9} 200l200 -200`).join(''),
+  som: range(30).map((i) => ring(100, 200, 5 + i * 7)).join(''),
+};
+const OCTAGON = polygon(100, 8);
+const DISC = ring(100, 100, 96);
 
 function Medal({ award, id }: { award: Award; id: string }) {
-  const m = METAL[award.metal];
-  let mark: ReactNode;
-  if (award.mark in ICON) {
-    const Icon = ICON[award.mark as keyof typeof ICON];
-    mark = <Icon x={74} y={126} width={52} height={52} color={m.ink} weight="light" />;
-  } else {
-    mark = (
-      <text x="100" y="152" textAnchor="middle" dominantBaseline="central" fill={m.ink} className="pr-pixel" fontSize={award.mark.length > 1 ? 36 : 62} letterSpacing="-2">
-        {award.mark}
-      </text>
-    );
-  }
+  const shape = award.lines === 'octogonos' ? OCTAGON : DISC;
+  const d = LINES[award.lines];
   return (
-    <svg viewBox="0 0 200 226" aria-hidden className="aw-medal">
+    <svg viewBox="0 0 200 200" aria-hidden className="aw-medal" data-metal={award.metal}>
       <defs>
-        <linearGradient id={`${id}-face`} x1="0.15" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stopColor={m.light} />
-          <stop offset="0.5" stopColor={m.mid} />
-          <stop offset="1" stopColor={m.dark} />
-        </linearGradient>
-        <linearGradient id={`${id}-rim`} x1="0.85" y1="1" x2="0.15" y2="0">
-          <stop offset="0" stopColor={m.light} />
-          <stop offset="0.5" stopColor={m.mid} />
-          <stop offset="1" stopColor={m.dark} />
-        </linearGradient>
+        <clipPath id={`${id}-shape`}><path d={shape} /></clipPath>
+        <clipPath id={`${id}-mark`}>
+          {award.mark === 'sol' ? (
+            <circle cx="100" cy="100" r="54" />
+          ) : (
+            <text x="100" y="100" dy={award.mark === 'α' ? '0.27em' : '0.36em'} textAnchor="middle" fontWeight="700" letterSpacing="-0.05em" fontSize={[0, 176, 112, 92][award.mark.length]}>{award.mark}</text>
+          )}
+        </clipPath>
       </defs>
-      <path d="M126 -10h36L112 92H76Z" fill="#0a0a0a" />
-      <path d="M38 -10h36l50 102H88Z" fill="#2b2b2a" />
-      <path d="M52 -10h8l50 102h-8Z" fill="#fff" opacity="0.85" />
-      <rect x="84" y="82" width="32" height="14" rx="4" fill={`url(#${id}-rim)`} />
-      <circle cx="100" cy="152" r="66" fill={`url(#${id}-rim)`} />
-      <circle cx="100" cy="152" r="66" fill="none" stroke={m.mid} strokeWidth="5" strokeLinecap="round" strokeDasharray="0 8.639" />
-      <circle cx="100" cy="152" r="56" fill={`url(#${id}-face)`} />
-      <circle cx="100" cy="152" r="48" fill="none" stroke={m.ink} strokeOpacity="0.35" strokeWidth="1" />
-      {mark}
+      <path d={shape} className="aw-plate" />
+      <g clipPath={`url(#${id}-shape)`} fill="none" stroke="#fff">
+        <path d={d} strokeWidth="0.9" opacity="0.75" />
+        <g clipPath={`url(#${id}-mark)`}><path d={d} strokeWidth={award.mark === 'sol' ? 3.4 : 5.4} /></g>
+      </g>
     </svg>
   );
 }
