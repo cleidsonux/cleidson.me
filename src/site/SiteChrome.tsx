@@ -42,8 +42,10 @@ function useActiveSection() {
 }
 
 export function SiteNav() {
-  const home = useLocation().pathname === '/';
-  const [active, setActive] = useActiveSection();
+  const { pathname } = useLocation();
+  const home = pathname === '/';
+  const [section, setActive] = useActiveSection();
+  const active = pathname === '/sobre' ? 'sobre' : section;
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
@@ -182,6 +184,7 @@ export function SiteFooter() {
               <ul className="mt-3 space-y-1 text-[18px] lg:text-[20px]">
                 {[
                   ['/cases', 'Todos os cases'],
+                  ['/sobre', 'Sobre mim'],
                   ['/time-de-ia', 'Meu time de IA'],
                   ['/mentoria', 'Mentoria'],
                   ['/exploracoes', 'Laboratório'],

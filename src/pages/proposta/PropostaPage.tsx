@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig, useInView, type Variants } from 'motion/react';
 import { ArrowRight } from '@phosphor-icons/react';
-import { AboutMore, AboutToggle } from './AboutMore';
 import { Awards } from './Awards';
 import { Companies } from './Companies';
 import { HeroFilm } from './HeroFilm';
 import { HowIWork } from './HowIWork';
+import { Portrait } from './Portrait';
 import { Testimonials } from './Testimonials';
 
 import './proposta.css';
@@ -53,12 +53,6 @@ const SECTION_PAD = 'pt-[clamp(80px,12vh,160px)]';
  * no celular, que não tem mouse, quando a foto passa pelo meio da tela (data-color).
  */
 const MIDDLE = { margin: '-38% 0px -38% 0px' } as const;
-
-function Portrait() {
-  const ref = useRef<HTMLImageElement>(null);
-  const middle = useInView(ref, MIDDLE);
-  return <img ref={ref} data-color={middle} src="/media/profile.jpg" alt="Cleidson Franklin" loading="lazy" className="pr-photo pr-tone aspect-[4/5] w-full object-cover" />;
-}
 
 function MediaFrame({ media, className = '', eager, zoom }: { media: Media; className?: string; eager?: boolean; zoom?: boolean }) {
   const phones = media.shots.every((s) => s.phone);
@@ -195,7 +189,6 @@ export function Work() {
 /* ------------------------------------------------------------------ about */
 
 function About() {
-  const [open, setOpen] = useState(false);
   return (
     <section aria-labelledby="sobre" className={`pr-wrap ${SECTION_PAD}`}>
       <div className="pr-grid">
@@ -212,12 +205,11 @@ function About() {
                 Hoje moro em Foz do Iguaçu. Gosto do trabalho que acontece antes da tela, de defender decisão com dado e de usar IA no
                 processo de verdade: este site foi feito com agentes que eu mesmo montei.
               </p>
-              <div className="pt-3"><AboutToggle open={open} onToggle={() => setOpen(!open)} /></div>
+              <div className="pt-3"><Link to="/sobre" className="ab-btn">Ler a história completa <ArrowRight aria-hidden /></Link></div>
             </div>
           </div>
         </Rise>
       </div>
-      <AboutMore open={open} onClose={() => setOpen(false)} />
     </section>
   );
 }

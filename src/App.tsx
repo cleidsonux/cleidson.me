@@ -15,6 +15,7 @@ import { CasePesquisaContabil } from './pages/cases/CasePesquisaContabil';
 import { NotFound } from './pages/NotFound';
 import { LabCapture } from './explorations/animations/AnimationLab';
 import { PropostaPage, Work } from './pages/proposta/PropostaPage';
+import { SobrePage } from './pages/proposta/SobrePage';
 import { SiteShell } from './site/SiteShell';
 
 /** Páginas internas: o menu e o rodapé da home em volta de cada uma. */
@@ -22,6 +23,7 @@ function Inner() {
   return (
     <Routes>
       <Route path="/cases" element={<SiteShell title="Cases"><Work /></SiteShell>} />
+      <Route path="/sobre" element={<SiteShell title="Sobre mim"><SobrePage /></SiteShell>} />
       <Route path="/exploracoes" element={<SiteShell title="Laboratório"><Explorations /></SiteShell>} />
       <Route path="/exploracoes/:slug" element={<SiteShell title="Laboratório"><Explorations /></SiteShell>} />
       <Route path="/time-de-ia" element={<SiteShell title="Meu time de IA"><SectionPage><Agents /></SectionPage></SiteShell>} />

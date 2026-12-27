@@ -200,14 +200,9 @@ html:has(.pr-root) { scroll-padding-top: 88px; scroll-behavior: smooth; }
 }
 
 
-/* Sobre: a história completa abre na própria seção */
-.ab-btn { display: inline-flex; align-items: center; justify-self: start; gap: 10px; min-height: 44px; padding: 0 18px 0 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 16px; letter-spacing: -0.01em; transition: background-color 0.2s; }
-.ab-plus { font-size: 16px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.ab-btn[aria-expanded='true'] .ab-plus { transform: rotate(45deg); }
-.ab-more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, visibility 0s 0.5s; }
-.ab-more[data-open='true'] { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s; }
-@media (hover: hover) { .ab-btn:hover { background: #333331; } }
-@media (prefers-reduced-motion: reduce) { .ab-more, .ab-plus { transition: none; } }
+/* Botão preto do Sobre */
+.pr-root .ab-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 16px; letter-spacing: -0.01em; transition: background-color 0.2s; }
+@media (hover: hover) { .pr-root .ab-btn:hover { background: #333331; } }
 
 /* Reconhecimentos: carrossel de cartões com medalha */
 .aw-track { display: flex; gap: 12px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
