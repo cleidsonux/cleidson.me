@@ -204,17 +204,22 @@ html:has(.pr-root) { scroll-padding-top: 88px; scroll-behavior: smooth; }
 .aw-track { display: flex; gap: 12px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
 .aw-track::-webkit-scrollbar { display: none; }
 .aw-card { display: flex; flex: 0 0 min(68%, 264px); flex-direction: column; min-height: 336px; padding: 0 20px 18px; overflow: hidden; border-radius: 12px; background: #f3f3f1; scroll-snap-align: start; }
-.aw-medal { width: min(100%, 196px); margin: 28px auto 28px; }
-.aw-plate { fill: #0a0a0a; transition: fill 0.6s ease; }
+.aw-medal { width: min(100%, 212px); margin: 0 auto 26px; overflow: visible; transform-origin: 50% 0; --metal: #0a0a0a; }
+.aw-plate, .aw-metal { fill: var(--metal); stroke: var(--metal); stroke-width: 0; transition: fill 0.6s ease, stroke 0.6s ease; }
+.aw-legend { font-size: 9.6px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 .aw-arrow { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 99px; font-size: 18px; transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
 .aw-arrow[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aw-card:hover .aw-medal { animation: aw-swing 1.5s cubic-bezier(0.33, 0, 0.3, 1); }
+}
+@keyframes aw-swing { 20% { transform: rotate(3deg); } 45% { transform: rotate(-2deg); } 70% { transform: rotate(0.8deg); } }
 @media (hover: none) {
-  .aw-card[data-color='true'] [data-metal='prata'] .aw-plate { fill: #858c98; }
-  .aw-card[data-color='true'] [data-metal='bronze'] .aw-plate { fill: #a5622f; }
+  .aw-card[data-color='true'] [data-metal='prata'] { --metal: #858c98; }
+  .aw-card[data-color='true'] [data-metal='bronze'] { --metal: #a5622f; }
 }
 @media (hover: hover) {
-  .aw-card:hover [data-metal='prata'] .aw-plate { fill: #858c98; }
-  .aw-card:hover [data-metal='bronze'] .aw-plate { fill: #a5622f; }
+  .aw-card:hover [data-metal='prata'] { --metal: #858c98; }
+  .aw-card:hover [data-metal='bronze'] { --metal: #a5622f; }
   .aw-arrow:not([aria-disabled='true']):hover { background: var(--ink); color: #fff; }
 }
 @media (min-width: 1024px) {
