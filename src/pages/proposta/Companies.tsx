@@ -5,7 +5,7 @@ import { after } from '../../site/reveal';
 
 /*
  * Empresas onde trabalhei: faixa infinita na base do quadro preto do topo, com as logos em branco. A faixa tem duas metades iguais e
- * anda exatamente uma metade, então a emenda não aparece. Para com o mouse em cima ou no botão.
+ * anda exatamente uma metade, então a emenda não aparece. Só para no botão.
  */
 
 function Row({ hidden }: { hidden?: boolean }) {

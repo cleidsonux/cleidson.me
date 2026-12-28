@@ -178,7 +178,6 @@ html:has(.pr-root) { scroll-padding-top: 88px; }
 .brands-row li { display: flex; flex: none; align-items: center; gap: 14px; margin-right: var(--gap); }
 .brands-row img { width: auto; max-width: none; filter: invert(1); }
 .brands[data-paused='true'] .brands-track { animation-play-state: paused; }
-@media (hover: hover) { .brands:hover .brands-track { animation-play-state: paused; } }
 @keyframes brands { to { transform: translateX(-50%); } }
 @media (max-width: 767px) { .brands { --k: 0.8; } .brands-track { animation-duration: 45s; } }
 @media (prefers-reduced-motion: reduce) {
