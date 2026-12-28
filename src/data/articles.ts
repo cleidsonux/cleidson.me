@@ -34,7 +34,7 @@ export const articles: Article[] = [
     slug: 'ux-board',
     title: 'UX Board:',
     accent: 'construindo minha própria ferramenta de discovery com IA.',
-    lede: 'Personas no FigJam, glossário em planilha, insights em documentos soltos. Em vez de procurar mais uma ferramenta, construí a minha — conversando com IA, sem escrever o código na mão. Aqui estão o processo, os prompts e o que aprendi.',
+    lede: 'Personas no FigJam, glossário em planilha, insights em documentos soltos. Em vez de procurar mais uma ferramenta, construí a minha, conversando com IA, sem escrever o código na mão. Aqui estão o processo, os prompts e o que aprendi.',
     date: 'Nov 2026',
     readMin: 7,
     tags: ['Discovery', 'IA', 'Ferramentas', 'Figma'],
@@ -68,14 +68,14 @@ export const articles: Article[] = [
           {
             type: 'list',
             items: [
-              'Personas — mapa visual com perfis, dores, necessidades e fluxos conectados.',
-              'Glossário — termos do domínio, sinônimos e jargões, com links automáticos.',
-              'Pesquisas — kanban de discovery, roteiros, hub de insights e relatório executivo.',
-              'Estudos & dados — repositório de dados de mercado e indicadores para consulta rápida.',
-              'Jornadas — etapas, pontos de contato, dores, oportunidades e curva de emoção.',
+              'Personas: mapa visual com perfis, dores, necessidades e fluxos conectados.',
+              'Glossário: termos do domínio, sinônimos e jargões, com links automáticos.',
+              'Pesquisas: kanban de discovery, roteiros, hub de insights e relatório executivo.',
+              'Estudos & dados: repositório de dados de mercado e indicadores para consulta rápida.',
+              'Jornadas: etapas, pontos de contato, dores, oportunidades e curva de emoção.',
             ],
           },
-          { type: 'figure', caption: 'Ilustração do board — personas conectadas, notas, colunas de pesquisa e busca global.' },
+          { type: 'figure', caption: 'Ilustração do board: personas conectadas, notas, colunas de pesquisa e busca global.' },
           {
             type: 'p',
             text: 'Por cima disso: busca global com ⌘K em todos os quadros, uma seção "Referenciado em" que mostra onde cada item é citado, exportação para Figma e FigJam e um Product Discovery Brief gerado a partir de tudo que foi mapeado.',
@@ -93,7 +93,7 @@ export const articles: Article[] = [
           {
             type: 'list',
             items: [
-              'Restrições desde o primeiro dia: Python nativo, SQLite e JavaScript puro — nada de pip ou npm.',
+              'Restrições desde o primeiro dia: Python nativo, SQLite e JavaScript puro, nada de pip ou npm.',
               'Um módulo por tipo de quadro, para cada parte poder evoluir sem quebrar as outras.',
               'Ciclos curtos: uma capacidade por vez, usada no dia a dia antes de seguir para a próxima.',
               'Documentação viva: o README cresceu junto com o produto e virou o contrato entre mim e a IA.',
@@ -114,7 +114,7 @@ export const articles: Article[] = [
             step: '01',
             title: 'Fundação',
             draft: true,
-            text: 'Quero uma ferramenta local para discovery de produto. Backend em Python 3 nativo, sem nenhuma dependência externa, salvando em SQLite. Front-end em HTML, CSS e JavaScript puros. Comece com quatro tipos de quadro: Personas, Glossário, Pesquisas e Estudos & dados — cada um em seu próprio módulo. Ao terminar, me diga como iniciar com um duplo clique no Mac.',
+            text: 'Quero uma ferramenta local para discovery de produto. Backend em Python 3 nativo, sem nenhuma dependência externa, salvando em SQLite. Front-end em HTML, CSS e JavaScript puros. Comece com quatro tipos de quadro: Personas, Glossário, Pesquisas e Estudos & dados, cada um em seu próprio módulo. Ao terminar, me diga como iniciar com um duplo clique no Mac.',
           },
           {
             type: 'prompt',
@@ -160,12 +160,12 @@ export const articles: Article[] = [
           {
             type: 'learning',
             title: 'Comece pelo dado, não pela tela',
-            text: 'As decisões mais difíceis foram de modelagem. Uma persona é um cadastro único ou um balão no mapa? A resposta — cadastro compartilhado, ocorrências independentes — definiu como reutilizar personas entre fluxos. A interface ficou fácil depois.',
+            text: 'As decisões mais difíceis foram de modelagem. Uma persona é um cadastro único ou um balão no mapa? A resposta (cadastro compartilhado, ocorrências independentes) definiu como reutilizar personas entre fluxos. A interface ficou fácil depois.',
           },
           {
             type: 'learning',
             title: 'Em ferramenta pessoal, confiança é a feature',
-            text: 'Se eu não confio que meus dados estão salvos, paro de usar. Rascunho local, controle de revisão, conflitos explícitos e backups automáticos deram mais trabalho que qualquer quadro — e foram o que fez a ferramenta virar hábito.',
+            text: 'Se eu não confio que meus dados estão salvos, paro de usar. Rascunho local, controle de revisão, conflitos explícitos e backups automáticos deram mais trabalho que qualquer quadro, e foram o que fez a ferramenta virar hábito.',
           },
           {
             type: 'learning',
@@ -185,7 +185,7 @@ export const articles: Article[] = [
           {
             type: 'learning',
             title: 'Construir muda como eu desenho produto',
-            text: 'Migração de dados, conflito de versão, compatibilidade com backups antigos — coisas que eu via de longe agora fazem parte de como penso uma feature. Isso deixou minhas conversas com engenharia muito melhores.',
+            text: 'Migração de dados, conflito de versão, compatibilidade com backups antigos: coisas que eu via de longe agora fazem parte de como penso uma feature. Isso deixou minhas conversas com engenharia muito melhores.',
           },
         ],
       },

@@ -211,13 +211,7 @@ export function SiteFooter() {
           </div>
 
           <div className="mt-[clamp(40px,5vw,72px)] flex flex-col gap-3 text-[13px] sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p>© 2026 · Cleidson Franklin · Product Designer</p>
-              <p className="mt-1 text-white/60">
-                Vídeos editados. Praia: <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2">Nature video, HD - 4K<span className="sr-only"> (abre em nova aba)</span></a> (CC BY 3.0). Cataratas: <a href="https://commons.wikimedia.org/wiki/File:Iguazu_Falls,_Garganta_del_Diablo.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2">Arian Zwegers<span className="sr-only"> (abre em nova aba)</span></a> (CC BY 2.0) e{' '}
-                <a href="https://commons.wikimedia.org/wiki/File:Iguazu_Falls_(Cataratas_de_Iguasu)_in_Argentina.webm" target="_blank" rel="noreferrer" className="underline underline-offset-2">redwing115<span className="sr-only"> (abre em nova aba)</span></a> (CC BY 3.0)
-              </p>
-            </div>
+            <p>© 2026 · Cleidson Franklin · Product Designer</p>
             <a href="#top" className="pr-label inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-1 transition-colors hover:text-white/60">
               Voltar ao topo <ArrowUp aria-hidden />
             </a>

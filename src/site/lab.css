@@ -1,0 +1,16 @@
+/* Laboratório: cartões das animações e página de leitura dos artigos */
+.lb-card { position: relative; overflow: hidden; aspect-ratio: 421 / 526; border-radius: 12px; background: #f3f3f1; }
+/* sem o contraste das fotos: ele clareava o fundo dos cartões até sumir no branco */
+.lb-card .pr-tone { filter: grayscale(1); }
+@media (hover: hover) { .lb-card:hover .pr-tone { filter: none; } }
+@media (hover: none) { .lb-card .pr-tone[data-color='true'] { filter: none; } }
+.lb-card:focus-within .pr-tone { filter: none; }
+@media (hover: none) { .lb-mouse { display: none; } }
+.lb-toc a { display: block; padding: 6px 0 6px 16px; border-left: 1px solid var(--line); color: var(--muted); transition: color 0.2s; }
+.lb-toc a:hover { color: var(--ink); }
+.lb-toc a[aria-current] { border-left-color: var(--ink); color: var(--ink); }
+.lb-prompt { border-radius: 12px; background: #f3f3f1; padding: 20px; }
+p + .lb-prompt { margin-top: 28px; }
+@media (min-width: 640px) { .lb-prompt { padding: 24px; } }
+/* o html já desconta o menu fixo ao pular para uma âncora */
+.site-legacy .lb [id] { scroll-margin-top: 24px; }

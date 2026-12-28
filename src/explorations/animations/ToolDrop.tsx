@@ -343,7 +343,7 @@ export function ToolDrop({
       <div className="absolute inset-0 z-0 isolate">
         <DropField />
       </div>
-      <div className="pointer-events-none absolute inset-x-[5.8%] bottom-[5.7%] z-10 flex flex-col gap-1">
+      <div className="pointer-events-none absolute inset-x-[5.8%] top-[5.7%] z-10 flex flex-col gap-1">
         <div className="text-[18px] leading-7">
           <h2 className="font-semibold">{title}</h2>
           <p className="text-[#525252]">{text}</p>

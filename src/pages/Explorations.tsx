@@ -1,16 +1,94 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { Copy, Check, Plus, FilmStrip, Article as ArticleIcon } from '@phosphor-icons/react';
-import { useT } from '../i18n/LangContext';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { articles, type Article, type Block } from '../data/articles';
 import { BoardSketch } from '../components/BoardSketch';
 import { NotFound } from './NotFound';
 import { AnimationLab } from '../explorations/animations/AnimationLab';
 import { LAB_SLUG, labAnimations } from '../explorations/animations';
+import '../site/lab.css';
+
+/*
+ * Laboratório: a entrada (`/exploracoes`) reúne as animações e os artigos no grid da home;
+ * cada artigo (`/exploracoes/:slug`) abre em uma página de leitura com o índice ao lado.
+ */
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const name = (a: Article) => a.title.replace(/:$/, '');
+const H1 = 'pr-display text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]';
+const LEDE = 'text-pretty max-w-[56ch] text-[18px] leading-[1.45] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]';
+const QUICK = 'inline-flex min-h-11 items-center text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]';
 
-/** Which article section is currently being read (for the "on this page" index). */
+function Title({ id, n, children }: { id: string; n: number; children: string }) {
+  return (
+    <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
+      {children}
+      <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] text-[var(--ink-2)] sm:ml-3">[{pad(n)}]</span>
+    </h2>
+  );
+}
+
+function Index() {
+  return (
+    <div className="lb pr-wrap pt-[clamp(40px,8vh,88px)]">
+      <header className="pb-[clamp(56px,9vh,104px)]">
+        <p className="pr-label text-[var(--ink-2)]">Laboratório</p>
+        <h1 className={`${H1} mt-6 max-w-[19ch]`}>Onde testo ideias, ferramentas e jeitos de trabalhar.</h1>
+        <p className={`${LEDE} mt-8`}>Projetos paralelos. Alguns viram parte do meu processo, outros só me ensinam algo.</p>
+        <nav aria-label="Nesta página" className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
+          <a href="#animacoes" className={QUICK}>Animações</a>
+          <a href="#artigos" className={QUICK}>Artigos</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="animacoes">
+        <Title id="animacoes" n={labAnimations.length}>Animações</Title>
+        <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.5] tracking-[-0.01em] text-[var(--muted)]">
+          Movimentos que me chamaram atenção na web, desmontados quadro a quadro e reconstruídos com os meus ícones e textos.
+        </p>
+        <AnimationLab />
+      </section>
+
+      <section aria-labelledby="artigos" className="pr-grid pt-[clamp(80px,12vh,160px)]">
+        <Title id="artigos" n={articles.length}>Artigos</Title>
+        <ul className="mt-4 lg:col-span-2 lg:mt-0">
+          {articles.map((a) => (
+            <li key={a.slug} className="border-t border-[var(--line)]">
+              <Link to={`/exploracoes/${a.slug}`} className="pr-row block py-7">
+                <p className="text-[14px] text-[var(--muted)]">
+                  <span className="pr-pixel text-[var(--ink-2)]">{a.date} · {a.readMin} min</span>
+                </p>
+                <h3 className="pr-row-title mt-2 max-w-[34ch] text-[clamp(1.375rem,1.95vw,1.75rem)] leading-[1.2] tracking-[-0.025em]" style={{ fontWeight: 400 }}>
+                  {a.title} {a.accent}
+                </h3>
+                <span className="mt-4 inline-flex items-center gap-2 text-[15px]">
+                  Ler o artigo <ArrowRight aria-hidden className="pr-arrow" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="mt-[clamp(80px,12vh,160px)] text-[13px] leading-[1.5] text-[var(--muted)]">
+        Vídeos do site, editados. Praia: <Credit file="Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm">Nature video, HD - 4K</Credit> (CC BY 3.0). Cataratas:{' '}
+        <Credit file="Iguazu_Falls,_Garganta_del_Diablo.webm">Arian Zwegers</Credit> (CC BY 2.0) e{' '}
+        <Credit file="Iguazu_Falls_(Cataratas_de_Iguasu)_in_Argentina.webm">redwing115</Credit> (CC BY 3.0).
+      </p>
+    </div>
+  );
+}
+
+/** Crédito exigido pela licença dos vídeos (Creative Commons). */
+function Credit({ file, children }: { file: string; children: string }) {
+  return (
+    <a href={`https://commons.wikimedia.org/wiki/File:${file}`} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+      {children}<span className="sr-only"> (abre em nova aba)</span>
+    </a>
+  );
+}
+
+/** Seção do artigo que está sendo lida. */
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0]);
   useEffect(() => {
@@ -38,8 +116,7 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-function PromptCard({ step, title, text, draft }: { step: string; title: string; text: string; draft?: boolean }) {
-  const { t } = useT();
+function Prompt({ step, title, text }: { step: string; title: string; text: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -47,34 +124,22 @@ function PromptCard({ step, title, text, draft }: { step: string; title: string;
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      /* clipboard unavailable — ignore */
+      /* sem acesso à área de transferência */
     }
   };
   return (
-    <div className="rounded-2xl bg-slate-950 text-stone-200 overflow-hidden my-6">
-      <div className="flex items-center justify-between gap-3 px-5 py-3 border-b border-white/10">
-        <span className="flex items-center gap-3 min-w-0">
-          <span className="font-accent text-lg text-stone-400">{step}</span>
-          <span className="text-sm font-medium text-white truncate">{title}</span>
-          {draft && (
-            <span className="shrink-0 text-[9px] font-mono uppercase tracking-[0.16em] px-1.5 py-0.5 rounded border border-white/20 text-stone-400">
-              {t('article.draft')}
-            </span>
-          )}
-        </span>
-        <button
-          type="button"
-          onClick={copy}
-          className="press shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs text-stone-400 hover:text-white hover:bg-white/10"
-        >
-          <span className="relative w-3.5 h-3.5">
-            <Copy className={`absolute inset-0 icon-swap ${copied ? 'icon-off' : ''}`} />
-            <Check weight="bold" className={`absolute inset-0 icon-swap ${copied ? '' : 'icon-off'}`} />
-          </span>
-          {copied ? t('article.copied') : t('article.copy')}
+    <div className="lb-prompt mt-3">
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="flex items-baseline gap-3 text-[18px] leading-[1.35] tracking-[-0.02em]">
+          <span className="pr-pixel text-[var(--ink-2)]">{step}</span>
+          {title}
+        </h3>
+        <button type="button" onClick={copy} className="-my-2.5 inline-flex min-h-11 shrink-0 items-center text-[14px] text-[var(--ink-2)] underline-offset-4 hover:text-[var(--ink)] hover:underline">
+          {copied ? 'Copiado' : 'Copiar'}<span className="sr-only"> o prompt {title}</span>
         </button>
       </div>
-      <p className="px-5 py-5 font-mono text-[13px] leading-relaxed whitespace-pre-wrap">{text}</p>
+      <p className="mt-3 whitespace-pre-wrap text-[16px] leading-[1.55] tracking-[-0.01em] text-[var(--ink-2)]">{text}</p>
+      <span role="status" className="sr-only">{copied ? 'Prompt copiado' : ''}</span>
     </div>
   );
 }
@@ -82,41 +147,36 @@ function PromptCard({ step, title, text, draft }: { step: string; title: string;
 function BlockView({ block, index }: { block: Block; index: number }) {
   switch (block.type) {
     case 'p':
-      return <p className="my-5">{block.text}</p>;
+      return <p className="mt-5">{block.text}</p>;
     case 'list':
       return (
-        <ul className="my-6 space-y-3">
+        <ul className="mt-6">
           {block.items.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span className="mt-[0.7em] w-1.5 h-1.5 rounded-full bg-slate-900 shrink-0" />
-              <span>{item}</span>
-            </li>
+            <li key={item} className="border-t border-[var(--line)] py-3 last:border-b">{item}</li>
           ))}
         </ul>
       );
     case 'quote':
       return (
-        <blockquote className="my-10 pl-6 border-l-2 border-slate-900 font-accent text-2xl md:text-3xl leading-snug text-slate-900">
-          {block.text}
+        <blockquote className="pr-display my-12 text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.25] tracking-[-0.025em] text-[var(--ink)]">
+          “{block.text}”
         </blockquote>
       );
     case 'figure':
       return (
         <figure className="my-10">
-          <div className="rounded-[1.5rem] bg-stone-100 border border-stone-200 p-5 md:p-8">
-            <BoardSketch />
-          </div>
-          <figcaption className="mt-3 text-xs font-mono text-stone-500">{block.caption}</figcaption>
+          <div className="rounded-[12px] bg-[#f3f3f1] p-5 grayscale md:p-8"><BoardSketch /></div>
+          <figcaption className="mt-3 text-[14px] leading-[1.45] text-[var(--muted)]">{block.caption}</figcaption>
         </figure>
       );
     case 'prompt':
-      return <PromptCard {...block} />;
+      return <Prompt step={block.step} title={block.title} text={block.text} />;
     case 'learning':
       return (
-        <div className="my-8 grid grid-cols-[2.5rem_1fr] gap-x-4">
-          <span className="font-accent text-3xl leading-none text-stone-400">{pad(index + 1)}</span>
+        <div className="mt-6 grid grid-cols-[2.5rem_1fr] border-t border-[var(--line)] pt-5">
+          <span aria-hidden className="pr-pixel text-[var(--ink-2)]">{pad(index + 1)}</span>
           <div>
-            <h3 className="text-lg font-semibold text-slate-900 tracking-tight">{block.title}</h3>
+            <h3 className="text-[18px] leading-[1.35] tracking-[-0.02em] text-[var(--ink)]">{block.title}</h3>
             <p className="mt-2">{block.text}</p>
           </div>
         </div>
@@ -124,132 +184,60 @@ function BlockView({ block, index }: { block: Block; index: number }) {
   }
 }
 
-function ArticleView({ article }: { article: Article }) {
+function ArticlePage({ article }: { article: Article }) {
+  const ids = useMemo(() => article.sections.map((s) => s.id), [article]);
+  const active = useActiveSection(ids);
+  const next = articles[(articles.indexOf(article) + 1) % articles.length];
   return (
-    <article className="min-w-0 max-w-[46rem]">
-      <header>
-        <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.16em] text-stone-500">
-          <span>{article.date}</span>
-          <span className="text-stone-300">·</span>
-          <span>{article.readMin} min</span>
-          {article.tags.map((tag) => (
-            <span key={tag} className="px-2 py-0.5 rounded-full border border-stone-300 text-stone-600">
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.02] text-slate-900 text-balance">
-          {article.title}{' '}
-          <span className="font-accent font-normal text-stone-500">{article.accent}</span>
+    <article className="lb pr-wrap pt-[clamp(24px,4vh,48px)]">
+      <Link to="/exploracoes" className={`${QUICK} gap-2 text-[15px]`}><ArrowLeft aria-hidden /> Laboratório</Link>
+      <header className="mt-8 pb-[clamp(48px,8vh,88px)]">
+        <p className="pr-label text-[var(--ink-2)]">{article.tags.join(' · ')}</p>
+        <h1 className={`${H1} mt-6 max-w-[22ch]`}>
+          {article.title} <span className="pr-em">{article.accent}</span>
         </h1>
-        <p className="mt-8 text-xl text-slate-600 leading-relaxed">{article.lede}</p>
+        <p className={`${LEDE} mt-8`}>{article.lede}</p>
+        <p className="pr-pixel mt-6 text-[15px] text-[var(--ink-2)]">{article.date} · {article.readMin} min de leitura</p>
       </header>
 
-      <div className="mt-12 text-[17px] text-slate-700 leading-relaxed">
-        {article.sections.map((section, sIdx) => {
-          let learningIdx = -1;
-          return (
-            <section key={section.id} id={section.id} className="pt-10 mt-10 border-t border-stone-300/70 scroll-mt-8">
-              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-stone-500">{pad(sIdx + 1)}</span>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{section.title}</h2>
-              {section.blocks.map((block, i) => {
-                if (block.type === 'learning') learningIdx += 1;
-                return <BlockView key={i} block={block} index={learningIdx} />;
-              })}
-            </section>
-          );
-        })}
+      <div className="grid gap-x-4 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
+        <nav aria-label="Neste artigo" className="lb-toc hidden text-[15px] leading-[1.4] lg:sticky lg:top-[104px] lg:block lg:self-start">
+          {article.sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>{s.title}</a>
+          ))}
+        </nav>
+        <div className="max-w-[720px] space-y-[clamp(56px,8vh,88px)] text-[17px] leading-[1.6] tracking-[-0.01em] text-[var(--ink-2)] lg:text-[18px]">
+          {article.sections.map((section) => {
+            let learning = -1;
+            const rebuilt = section.blocks.some((b) => b.type === 'prompt' && b.draft);
+            return (
+              <section key={section.id} aria-labelledby={section.id}>
+                <h2 id={section.id} className="pr-display text-[clamp(1.75rem,2.5vw,2.25rem)] leading-[1.2] tracking-[-0.025em] text-[var(--ink)]">{section.title}</h2>
+                {section.blocks.map((block, i) => {
+                  if (block.type === 'learning') learning += 1;
+                  return <BlockView key={i} block={block} index={learning} />;
+                })}
+                {rebuilt && <p className="mt-4 text-[14px] leading-[1.45] text-[var(--muted)]">Prompts reconstruídos a partir das etapas documentadas do projeto.</p>}
+              </section>
+            );
+          })}
+        </div>
       </div>
+
+      <Link to={`/exploracoes/${next.slug}`} className="pr-row mt-[clamp(80px,12vh,160px)] block border-t border-[var(--line)] pt-6">
+        <span className="pr-label text-[var(--ink-2)]">Próximo artigo</span>
+        <span className="pr-row-title pr-display mt-3 flex items-center gap-4 text-[clamp(1.75rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
+          {name(next)} <ArrowRight aria-hidden className="pr-arrow text-[0.7em]" />
+        </span>
+      </Link>
     </article>
   );
 }
 
-/**
- * Explorations as a set of articles: a sticky side menu lists the articles and,
- * for the open one, its sections (tracking scroll); the article reads on the right.
- * `/exploracoes` opens the first article; `/exploracoes/:slug` a specific one.
- */
 export function Explorations() {
-  const { t } = useT();
   const { slug } = useParams();
-  const isLab = slug === LAB_SLUG;
-  const article = isLab ? undefined : slug ? articles.find((a) => a.slug === slug) : articles[0];
-  const ids = useMemo(() => article?.sections.map((s) => s.id) ?? [], [article]);
-  const active = useActiveSection(ids);
-
-  if (!article && !isLab) return <NotFound />;
-
-  return (
-    <div className="page-enter max-w-6xl mx-auto px-6 lg:px-12 pt-10 lg:pt-16 pb-16 grid grid-cols-1 lg:grid-cols-[13rem_minmax(0,1fr)] gap-10 lg:gap-14">
-      {/* Side menu */}
-      <aside className="lg:sticky lg:top-10 lg:self-start">
-        <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-stone-400">{t('lab.label')}</div>
-        <ol className="mt-3 space-y-1">
-          <li>
-            <Link
-              to={`/exploracoes/${LAB_SLUG}`}
-              className={`press-soft flex gap-3 rounded-xl px-3 py-2.5 ${isLab ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-stone-200/50'}`}
-            >
-              <FilmStrip className="mt-0.5 text-sm shrink-0 text-stone-400" />
-              <span className="flex flex-col">
-                <span className="text-sm font-medium leading-snug">{t('lab.menu')}</span>
-                <span className={`text-xs ${isLab ? 'text-stone-400' : 'text-stone-500'}`}>
-                  {labAnimations.length} · {t('lab.menuMeta')}
-                </span>
-              </span>
-            </Link>
-          </li>
-          {articles.map((a) => {
-            const isOpen = a.slug === article?.slug;
-            return (
-              <li key={a.slug}>
-                <Link
-                  to={`/exploracoes/${a.slug}`}
-                  className={`press-soft flex gap-3 rounded-xl px-3 py-2.5 ${isOpen ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-stone-200/50'}`}
-                >
-                  <ArticleIcon className="mt-0.5 text-sm shrink-0 text-stone-400" />
-                  <span className="flex flex-col">
-                    <span className="text-sm font-medium leading-snug">{a.title.replace(/:$/, '')}</span>
-                    <span className={`text-xs ${isOpen ? 'text-stone-400' : 'text-stone-500'}`}>
-                      {a.date} · {a.readMin} min
-                    </span>
-                  </span>
-                </Link>
-
-                {/* On this page */}
-                {isOpen && (
-                  <ol className="hidden lg:block mt-3 mb-2 ml-3 pl-3 border-l border-stone-300/70 space-y-0.5">
-                    {a.sections.map((s) => (
-                      <li key={s.id}>
-                        <a
-                          href={`#${s.id}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          }}
-                          className={`relative block py-1 pl-3 text-[13px] transition-colors ${
-                            active === s.id ? 'text-slate-900 font-medium' : 'text-stone-500 hover:text-slate-900'
-                          }`}
-                        >
-                          {active === s.id && <span className="absolute -left-[13px] top-1.5 bottom-1.5 w-px bg-slate-900" />}
-                          {s.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </li>
-            );
-          })}
-          <li className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-stone-400 border border-dashed border-stone-300 mt-2">
-            <Plus weight="bold" className="text-xs" />
-            <span className="text-xs">{t('explore.next.title')}</span>
-          </li>
-        </ol>
-
-      </aside>
-
-      {article ? <ArticleView article={article} /> : <AnimationLab />}
-    </div>
-  );
+  if (!slug) return <Index />;
+  if (slug === LAB_SLUG) return <Navigate to="/exploracoes#animacoes" replace />;
+  const article = articles.find((a) => a.slug === slug);
+  return article ? <ArticlePage key={slug} article={article} /> : <NotFound />;
 }

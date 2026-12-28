@@ -5,7 +5,7 @@ import { ToolDrop } from './ToolDrop';
 
 /**
  * Animation lab — motion found on the web, rebuilt in this codebase.
- * Add a new entry here (newest first) and it shows up in /exploracoes/animacoes.
+ * Add a new entry here (newest first) and it shows up in /exploracoes.
  * Its one-line description lives in translations as `lab.note.<slug>`.
  * `slug` also gives a bare capture route at /lab/<slug> (used for frame-by-frame checks).
  */
@@ -17,7 +17,7 @@ export type LabAnimation = {
   date: string;
   /** Interaction that plays it. */
   trigger: 'hover' | 'scroll' | 'click' | 'load' | 'loop';
-  /** Card shape in the gallery (and size of the bare capture route). */
+  /** Size of the bare capture route. */
   shape: 'portrait' | 'square';
   Component: ComponentType;
   /** Optional: the reference's own framing, for /lab/<slug>?frame=ref comparisons. */
