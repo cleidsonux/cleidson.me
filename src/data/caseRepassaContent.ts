@@ -34,9 +34,6 @@ type Content = {
   s3P1: string;
   s3P2: string;
   s3Items: { title: string; text: string }[];
-  s3OpsLabel: string;
-  s3OpsP: string;
-  s3Ops: { title: string; text: string }[];
   s4Label: string;
   s4Title: string;
   s4P1: string;
@@ -68,8 +65,6 @@ type Content = {
   s8KeyApprovalNote: string;
   s8KeyTicket: string;
   s8KeyTicketSub: string;
-  s8KeyTicketDelta: string;
-  s8KeyTicketDeltaSub: string;
   s8KeyTicketLabel: string;
   s8PiecesLabel: string;
   s8PiecesValue: string;
@@ -104,7 +99,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     period: '2024–2026',
     titlePart1: 'Repassa:',
     titlePart2: 'Captação\nInteligente.',
-    hero: 'A Repassa havia pausado a captação de peças por 5 meses e, ao retomar, ainda não sabia o que queria receber nem como comunicar isso. Com o time de dev sem espaço na esteira, entrei com uma solução NoCode, trabalhando com marketing, comercial e diretoria, que levou a aprovação na triagem de 47% para 74% e elevou o ticket médio das peças para R$ 328 (+72,6%).',
+    hero: 'A Repassa havia pausado a captação de peças por 5 meses e, ao retomar, ainda não sabia o que queria receber nem como comunicar isso. Com o time de dev sem espaço na esteira, entrei com uma solução NoCode, trabalhando com marketing, comercial e diretoria, que levou a aprovação na triagem de 47% para 74% e levou o ticket médio das peças de cerca de R$ 75 para cerca de R$ 150.',
     meta: [
       { label: 'Empresa', value: 'Repassa · Grupo Renner' },
       { label: 'Meu papel', value: 'Product Designer · NoCode Lead' },
@@ -128,8 +123,8 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s2RejectValue: '53%',
     s2RejectText: 'Só 47% das sacolas triadas eram aprovadas: a maior parte das peças que chegavam ao centro de distribuição era reprovada. O vendedor não tinha nenhuma informação sobre critérios antes de enviar.',
     s2TicketLabel: 'Ticket médio das peças recebidas',
-    s2TicketValue: "≈ R$ 190",
-    s2TicketText: "Sem filtro na entrada, qualquer peça entrava, e o ticket médio refletia isso. Valor estimado a partir do ganho de 72,6% que levou o ticket a R$ 328.",
+    s2TicketValue: '≈ R$ 75',
+    s2TicketText: "Sem filtro na entrada, qualquer peça entrava, e o ticket médio refletia isso.",
     s2NoFormTitle: 'Nenhum formulário educativo existia',
     s2NoFormText: 'Não havia tela, fluxo ou comunicação alguma explicando ao vendedor quais marcas eram aceitas ou em que estado as peças precisavam estar. A triagem era 100% feita no CD, no fim da cadeia, onde corrigir é mais caro.',
     s3Label: 'Meu Papel',
@@ -141,13 +136,6 @@ export const caseRepassaContent: Record<Lang, Content> = {
       { title: 'Design & construção do formulário educativo', text: 'Fluxo step-by-step que educasse o vendedor sobre marcas aceitas e estado das peças, com feedback antes da submissão final.' },
       { title: 'Automações com Supabase + SendGrid', text: 'Bloqueio de marcas não aceitas na entrada, e-mails automáticos ao vendedor e aviso ao time a cada novo cadastro, sem depender de engenharia para operar.' },
       { title: 'Dashboard de monitoramento em tempo real', text: 'Painel admin que permitiu ao time estudar se o formulário estava realmente trazendo peças qualificáveis, com dados de submissões, aprovações, reprovações e ticket médio.' },
-    ],
-    s3OpsLabel: 'Além do produto: Design Ops & Liderança',
-    s3OpsP: 'Além do trabalho de produto, estruturei a operação de design da Repassa do zero, e em determinado momento operei sozinho três squads simultâneos.',
-    s3Ops: [
-      { title: 'Figma do zero', text: 'Estruturei toda a organização de arquivos, design tokens, bibliotecas de componentes e templates de discovery. Nada existia antes disso.' },
-      { title: 'Contratei a designer do time', text: 'Conduzi processo seletivo completo, 7 entrevistas, avaliação de portfólio e teste técnico, e estruturei o onboarding da designer contratada.' },
-      { title: '3 squads sozinho', text: 'Após a saída da designer, assumi e operei simultaneamente vendedores, compradores e backoffice, priorizando, negociando escopo e entregando em paralelo.' },
     ],
     s4Label: 'Solução',
     s4Title: 'Um ecossistema de captação, não apenas um formulário.',
@@ -215,10 +203,8 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s8KeyApprovalSub: 'aprovação das sacolas triadas no CD (+27 p.p.)',
     s8KeyApprovalNote: 'Educar o vendedor antes do envio reduziu drasticamente as peças fora de critério.',
     s8KeyTicket: 'Ticket médio das peças recebidas',
-    s8KeyTicketSub: 'ticket médio por peça',
-    s8KeyTicketDelta: '+72,6%',
-    s8KeyTicketDeltaSub: 'de aumento no ticket médio',
-    s8KeyTicketLabel: 'R$ 328',
+    s8KeyTicketSub: 'por peça, em torno do dobro dos ≈ R$ 75 de antes.',
+    s8KeyTicketLabel: '≈ R$ 150',
     s8PiecesLabel: 'Peças pré-aprovadas',
     s8PiecesValue: '149.670',
     s8PiecesSub: 'no formulário, antes do envio ao CD',
@@ -235,7 +221,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s9Label: 'Aprendizados',
     s9Title: 'O que funcionou, o que não funcionou, e o que eu faria diferente.',
     s9P1: 'Trabalhar sem dev foi o que forçou clareza. Com NoCode, cada decisão precisava fazer sentido para quem não programa. E os dados do painel orientaram os passos seguintes: depois dessa avaliação, a operação mudou a logística para acelerar a análise, e o negócio ajustou as regras, deixando de receber peças masculinas e marcas de baixo desempenho.',
-    s9P2: 'O resultado que mais me surpreendeu foi o ticket médio chegando a R$ 328 (+72,6%). Ao ensinar o vendedor o que era aceito, filtramos naturalmente para peças de mais valor. O formulário virou uma curadoria sem querer.',
+    s9P2: 'O resultado que mais me surpreendeu foi o ticket médio praticamente dobrar, de cerca de R$ 75 para cerca de R$ 150. Ao ensinar o vendedor o que era aceito, filtramos naturalmente para peças de mais valor. O formulário virou uma curadoria sem querer.',
     s9Lessons: [
       { title: 'O que eu faria diferente: segmentar os 845 vendedores desde o dia 1', text: 'O dashboard revelou que 845 vendedores nunca tinham vendido nenhuma peça. Esse grupo só ficou visível quando o painel entrou em produção, semanas depois do lançamento.' },
       { title: 'O que eu subestimei: o tempo médio de análise de 25,7h', text: 'O formulário trouxe mais submissões qualificadas, mas o gargalo se deslocou para a análise humana no CD. Com 25,7h de tempo médio, o vendedor ficava esperando sem feedback.' },
@@ -246,7 +232,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     sideBusinessLabel: 'Resultados de negócio',
     sideBusiness: [
       { label: 'Aprovação na triagem', value: '47% → 74%' },
-      { label: 'Ticket médio', value: 'R$ 328 (+72,6%)' },
+      { label: 'Ticket médio', value: '≈ R$ 75 → 150' },
     ],
     sideStackLabel: 'Stack técnico',
   },
@@ -256,7 +242,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     period: '2024–2026',
     titlePart1: 'Repassa:',
     titlePart2: 'Smart\nAcquisition.',
-    hero: "Repassa had paused item collection for 5 months and, when reopening, still didn't know what it wanted to receive or how to communicate that. With the dev team unavailable, I stepped in with a NoCode solution — working with marketing, sales and leadership — that took screening approval from 47% to 74% and raised the average item ticket to R$ 328 (+72.6%).",
+    hero: "Repassa had paused item collection for 5 months and, when reopening, still didn't know what it wanted to receive or how to communicate that. With the dev team unavailable, I stepped in with a NoCode solution — working with marketing, sales and leadership — that took screening approval from 47% to 74% and raised the average item ticket from around R$ 75 to around R$ 150.",
     meta: [
       { label: 'Company', value: 'Repassa · Grupo Renner' },
       { label: 'My role', value: 'Product Designer · NoCode Lead' },
@@ -280,8 +266,8 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s2RejectValue: '53%',
     s2RejectText: 'Only 47% of screened bags were approved: most items that arrived at the distribution center were rejected. The seller had no information about criteria before sending.',
     s2TicketLabel: 'Average ticket of received items',
-    s2TicketValue: "≈ R$ 190",
-    s2TicketText: "Without an entry filter, anything came in, and the average ticket reflected that. Estimated from the 72.6% gain that took the ticket to R$ 328.",
+    s2TicketValue: '≈ R$ 75',
+    s2TicketText: "Without an entry filter, anything came in, and the average ticket reflected that.",
     s2NoFormTitle: 'No educational form existed',
     s2NoFormText: "There was no screen, flow or communication explaining to the seller which brands were accepted or what condition items needed to be in. Screening was 100% done at the DC, at the end of the chain, where fixing costs more.",
     s3Label: 'My Role',
@@ -293,13 +279,6 @@ export const caseRepassaContent: Record<Lang, Content> = {
       { title: 'Design & build of the educational form', text: 'Step-by-step flow teaching the seller about accepted brands and item condition, with feedback before final submission.' },
       { title: 'Automations with Supabase + SendGrid', text: 'Not-accepted brands blocked at entry, automatic emails to sellers and a team alert for each new submission, with no engineering dependency to operate.' },
       { title: 'Real-time monitoring dashboard', text: 'Admin panel that let the team study whether the form was actually bringing qualifiable items, with data on submissions, approvals, rejections and average ticket.' },
-    ],
-    s3OpsLabel: 'Beyond product: Design Ops & Leadership',
-    s3OpsP: 'Beyond the product work, I structured Repassa\'s design operation from scratch — and at one point ran three squads alone simultaneously.',
-    s3Ops: [
-      { title: 'Figma from scratch', text: 'I structured the entire file organization, design tokens, component libraries and discovery templates. Nothing existed before.' },
-      { title: 'Hired the team\'s designer', text: 'I conducted the complete selection process — 7 interviews, portfolio review and technical test — and structured the onboarding of the hired designer.' },
-      { title: '3 squads alone', text: "After our designer left, I took over and simultaneously ran sellers, buyers and backoffice — prioritizing, negotiating scope and delivering in parallel." },
     ],
     s4Label: 'Solution',
     s4Title: 'An acquisition ecosystem, not just a form.',
@@ -367,10 +346,8 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s8KeyApprovalSub: 'approval of bags screened at the DC (+27 p.p.)',
     s8KeyApprovalNote: 'Teaching the seller before submission drastically reduced off-criteria items.',
     s8KeyTicket: 'Main impact · Average ticket of received items',
-    s8KeyTicketSub: 'average ticket per item',
-    s8KeyTicketDelta: '+72.6%',
-    s8KeyTicketDeltaSub: 'increase in average ticket',
-    s8KeyTicketLabel: 'R$ 328',
+    s8KeyTicketSub: 'per item, around double the previous ≈ R$ 75.',
+    s8KeyTicketLabel: '≈ R$ 150',
     s8PiecesLabel: 'Items pre-approved',
     s8PiecesValue: '149,670',
     s8PiecesSub: 'in the form, before shipping to the DC',
@@ -387,7 +364,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s9Label: 'Learnings',
     s9Title: "What worked, what didn't, and what I'd do differently.",
     s9P1: 'Working without dev is what forced clarity. With NoCode, every decision had to make sense for someone who doesn\'t code. And the dashboard data shaped what came next: after this evaluation, operations changed logistics to speed up analysis, and the business adjusted the rules, no longer accepting menswear or low-performing brands.',
-    s9P2: 'The result that most surprised me was the average ticket reaching R$ 328 (+72.6%). By teaching the seller what was accepted, we naturally filtered for higher-value items. The form became unintentional curation.',
+    s9P2: 'The result that most surprised me was the average ticket practically doubling, from around R$ 75 to around R$ 150. By teaching the seller what was accepted, we naturally filtered for higher-value items. The form became unintentional curation.',
     s9Lessons: [
       { title: "What I'd do differently: segment the 845 sellers from day 1", text: "The dashboard revealed 845 sellers had never sold any item. That group only became visible when the panel went to production, weeks after launch." },
       { title: 'What I underestimated: the 25.7h average analysis time', text: 'The form brought more qualified submissions, but the bottleneck shifted to human analysis at the DC. With 25.7h average, the seller waited without feedback.' },
@@ -398,7 +375,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     sideBusinessLabel: 'Business results',
     sideBusiness: [
       { label: 'Screening approval', value: '47% → 74%' },
-      { label: 'Average ticket', value: 'R$ 328 (+72.6%)' },
+      { label: 'Average ticket', value: '≈ R$ 75 → 150' },
     ],
     sideStackLabel: 'Technical stack',
   },
@@ -408,7 +385,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     period: '2024–2026',
     titlePart1: 'Repassa:',
     titlePart2: 'Captación\nInteligente.',
-    hero: 'Repassa había pausado la captación de piezas durante 5 meses y, al retomar, aún no sabía qué quería recibir ni cómo comunicarlo. Con el equipo de dev sin disponibilidad, entré con una solución NoCode — trabajando con marketing, comercial y dirección — que llevó la aprobación en selección del 47% al 74% y elevó el ticket promedio de las piezas a R$ 328 (+72,6%).',
+    hero: 'Repassa había pausado la captación de piezas durante 5 meses y, al retomar, aún no sabía qué quería recibir ni cómo comunicarlo. Con el equipo de dev sin disponibilidad, entré con una solución NoCode — trabajando con marketing, comercial y dirección — que llevó la aprobación en selección del 47% al 74% y llevó el ticket promedio de las piezas de cerca de R$ 75 a cerca de R$ 150.',
     meta: [
       { label: 'Empresa', value: 'Repassa · Grupo Renner' },
       { label: 'Mi rol', value: 'Product Designer · NoCode Lead' },
@@ -432,8 +409,8 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s2RejectValue: '53%',
     s2RejectText: 'Solo el 47% de las bolsas seleccionadas se aprobaba: la mayoría de las piezas que llegaban al centro de distribución eran rechazadas. El vendedor no tenía información sobre criterios antes de enviar.',
     s2TicketLabel: 'Ticket promedio de piezas recibidas',
-    s2TicketValue: "≈ R$ 190",
-    s2TicketText: "Sin filtro en la entrada, cualquier pieza entraba, y el ticket promedio lo reflejaba. Valor estimado a partir del aumento de 72,6% que llevó el ticket a R$ 328.",
+    s2TicketValue: '≈ R$ 75',
+    s2TicketText: "Sin filtro en la entrada, cualquier pieza entraba, y el ticket promedio lo reflejaba.",
     s2NoFormTitle: 'No existía ningún formulario educativo',
     s2NoFormText: 'No había pantalla, flujo ni comunicación alguna explicando al vendedor qué marcas eran aceptadas o en qué estado debían estar las piezas. La selección era 100% hecha en el CD, al final de la cadena, donde corregir cuesta más.',
     s3Label: 'Mi Rol',
@@ -445,13 +422,6 @@ export const caseRepassaContent: Record<Lang, Content> = {
       { title: 'Diseño & construcción del formulario educativo', text: 'Flujo step-by-step que educara al vendedor sobre marcas aceptadas y estado de las piezas, con feedback antes del envío final.' },
       { title: 'Automatizaciones con Supabase + SendGrid', text: 'Bloqueo de marcas no aceptadas en la entrada, correos automáticos al vendedor y aviso al equipo por cada registro nuevo, sin depender de ingeniería para operar.' },
       { title: 'Dashboard de monitoreo en tiempo real', text: 'Panel admin que permitió al equipo estudiar si el formulario realmente traía piezas calificables, con datos de envíos, aprobaciones, rechazos y ticket promedio.' },
-    ],
-    s3OpsLabel: 'Más allá del producto: Design Ops & Liderazgo',
-    s3OpsP: 'Más allá del trabajo de producto, estructuré la operación de diseño de Repassa desde cero — y en un momento operé tres squads simultáneos solo.',
-    s3Ops: [
-      { title: 'Figma desde cero', text: 'Estructuré toda la organización de archivos, design tokens, bibliotecas de componentes y templates de discovery. Nada existía antes.' },
-      { title: 'Contraté a la diseñadora del equipo', text: 'Conduje proceso de selección completo — 7 entrevistas, evaluación de portafolio y prueba técnica — y estructuré el onboarding de la diseñadora contratada.' },
-      { title: '3 squads solo', text: 'Tras la salida de la diseñadora, asumí y operé simultáneamente vendedores, compradores y backoffice — priorizando, negociando alcance y entregando en paralelo.' },
     ],
     s4Label: 'Solución',
     s4Title: 'Un ecosistema de captación, no solo un formulario.',
@@ -519,10 +489,8 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s8KeyApprovalSub: 'aprobación de bolsas seleccionadas en el CD (+27 p.p.)',
     s8KeyApprovalNote: 'Educar al vendedor antes del envío redujo drásticamente las piezas fuera de criterio.',
     s8KeyTicket: 'Impacto principal · Ticket promedio de piezas recibidas',
-    s8KeyTicketSub: 'ticket promedio por pieza',
-    s8KeyTicketDelta: '+72,6%',
-    s8KeyTicketDeltaSub: 'de aumento en ticket promedio',
-    s8KeyTicketLabel: 'R$ 328',
+    s8KeyTicketSub: 'por pieza, cerca del doble de los ≈ R$ 75 de antes.',
+    s8KeyTicketLabel: '≈ R$ 150',
     s8PiecesLabel: 'Piezas preaprobadas',
     s8PiecesValue: '149.670',
     s8PiecesSub: 'en el formulario, antes del envío al CD',
@@ -539,7 +507,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s9Label: 'Aprendizajes',
     s9Title: 'Lo que funcionó, lo que no, y lo que haría diferente.',
     s9P1: 'Trabajar sin dev fue lo que forzó claridad. Con NoCode, cada decisión tenía que tener sentido para alguien que no programa. Y los datos del panel orientaron los pasos siguientes: después de esta evaluación, la operación cambió la logística para acelerar el análisis y el negocio ajustó las reglas, dejando de recibir piezas masculinas y marcas de bajo desempeño.',
-    s9P2: 'El resultado que más me sorprendió fue el ticket promedio llegando a R$ 328 (+72,6%). Al enseñar al vendedor lo que era aceptado, filtramos naturalmente piezas de mayor valor. El formulario se convirtió en curación involuntaria.',
+    s9P2: 'El resultado que más me sorprendió fue que el ticket promedio prácticamente se duplicó, de cerca de R$ 75 a cerca de R$ 150. Al enseñar al vendedor lo que era aceptado, filtramos naturalmente piezas de mayor valor. El formulario se convirtió en curación involuntaria.',
     s9Lessons: [
       { title: 'Lo que haría diferente: segmentar a los 845 vendedores desde el día 1', text: 'El dashboard reveló que 845 vendedores nunca habían vendido ninguna pieza. Ese grupo solo se volvió visible cuando el panel entró a producción, semanas después del lanzamiento.' },
       { title: 'Lo que subestimé: el tiempo promedio de análisis de 25,7h', text: 'El formulario trajo más envíos calificados, pero el cuello de botella se desplazó al análisis humano en el CD. Con 25,7h de promedio, el vendedor esperaba sin feedback.' },
@@ -550,7 +518,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     sideBusinessLabel: 'Resultados de negocio',
     sideBusiness: [
       { label: 'Aprobación en selección', value: '47% → 74%' },
-      { label: 'Ticket promedio', value: 'R$ 328 (+72,6%)' },
+      { label: 'Ticket promedio', value: '≈ R$ 75 → 150' },
     ],
     sideStackLabel: 'Stack técnico',
   },

@@ -36,7 +36,7 @@ export const WORK = [
     title: 'Uma captação parada há 5 meses, reaberta sem esperar a esteira de engenharia.',
     note: 'Liderei a reabertura com marketing, comercial e diretoria.',
     figure: '47% → 74%',
-    legend: 'aprovação na triagem · ticket médio +72,6%',
+    legend: 'aprovação na triagem · ticket médio ≈\u00a0R$\u00a075\u00a0→\u00a0150',
     to: '/cases/repassa',
     media: MEDIA.capaRepassa,
   },

@@ -1,4 +1,4 @@
-import { UsersThree, Layout, Robot, ChartBar, FigmaLogo, UserPlus, Stack, DeviceMobile, Lightning as LightningIcon, ChartLine, HandPalm, Eye, Warning, Lightbulb, Prohibit } from '@phosphor-icons/react';
+import { UsersThree, Layout, Robot, ChartBar, DeviceMobile, Lightning as LightningIcon, ChartLine, HandPalm, Eye, Warning, Lightbulb, Prohibit } from '@phosphor-icons/react';
 import { CaseLayout } from './CaseLayout';
 import { StatGrid, Stat, ItemList, StepList, BarList, Closing } from '../../site/CaseCards';
 import { WindowMockup } from '../../site/Mockups';
@@ -98,11 +98,6 @@ export function CaseRepassa() {
             <p>{c.s3P1}</p>
             <p>{c.s3P2}</p>
             <ItemList icons={[UsersThree, Layout, Robot, ChartBar]} items={c.s3Items} />
-            <div className="mt-8 pt-8 border-t border-stone-200/70 space-y-5">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">{c.s3OpsLabel}</span>
-              <p>{c.s3OpsP}</p>
-              <ItemList columns={3} icons={[FigmaLogo, UserPlus, Stack]} items={c.s3Ops} />
-            </div>
           </section>
 
           <section className="space-y-5 reveal">
@@ -162,7 +157,7 @@ export function CaseRepassa() {
             <div className="space-y-12 pt-3">
               <StatGrid>
                 <Stat lead label={c.s8KeyApproval} value="47% → 74%" note={<>{c.s8KeyApprovalSub}. {c.s8KeyApprovalNote}</>} />
-                <Stat lead label={c.s8KeyTicket} value={c.s8KeyTicketLabel} suffix={c.s8KeyTicketDelta} note={c.s8KeyTicketSub} />
+                <Stat lead label={c.s8KeyTicket} value={c.s8KeyTicketLabel} note={c.s8KeyTicketSub} />
               </StatGrid>
               <StatGrid>
                 <Stat label={c.s8PiecesLabel} value={c.s8PiecesValue} note={c.s8PiecesSub} />
