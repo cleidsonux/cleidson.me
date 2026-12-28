@@ -1,4 +1,4 @@
-/* Proposta no esquema do apparicio.com: branco, Inter Display + Geist Pixel, grid de 3 colunas. */
+/* Proposta no esquema do apparicio.com: branco, Inter Display + Newsreader, grid de 3 colunas. */
 /* Inter com eixo opsz (Inter Display em opsz 32), latin, self-hosted (OFL) */
 @font-face {
   font-family: 'Inter PR';
@@ -37,8 +37,21 @@
   font-variation-settings: 'opsz' 32; /* Inter Display */
   font-optical-sizing: none;
 }
+/* Voz de apoio: contadores, números, datas e a frase do rodapé (nasceu com a Geist Pixel, daí o nome da classe) */
 .pr-pixel {
-  font-family: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  font-family: 'Newsreader', Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-size-adjust: 0.5; /* a serifada parece menor que a Inter no mesmo tamanho */
+}
+/* Texto miúdo em maiúsculas (menu, "Ler o case") fica na Inter, que lê melhor */
+.pr-pixel.uppercase, .pr-navlink.pr-pixel {
+  font-family: 'Inter PR', 'Inter', system-ui, sans-serif;
+  font-size-adjust: none;
+}
+.pr-count {
+  font-family: 'Newsreader', Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-size-adjust: 0.5;
 }
 .pr-geist {
   font-family: 'Geist', 'Inter', system-ui, sans-serif;
@@ -84,8 +97,8 @@ a.pr-hl:hover { color: var(--ink); }
   min-width: 32px;
   justify-content: center;
   padding: 0 6px;
-  font-size: 14px;
-  letter-spacing: 0.04em;
+  font-size: 13px;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink-2);

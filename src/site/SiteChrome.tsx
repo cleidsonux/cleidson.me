@@ -147,7 +147,7 @@ export function SiteFooter() {
     <footer className={`pr-wrap pb-[clamp(20px,2.25vw,32px)] ${SECTION_PAD}`}>
       <div className="pr-foot">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,4vw,64px)] pb-10 pt-[clamp(48px,7vw,112px)]">
-          <p id="contato" className="pr-pixel max-w-[22ch] scroll-mt-[160px] text-balance text-[clamp(1.35rem,2.25vw,2rem)] leading-[1.2] tracking-[-0.04em]">
+          <p id="contato" className="pr-pixel max-w-[22ch] scroll-mt-[160px] text-balance text-[clamp(1.35rem,2.25vw,2rem)] leading-[1.2] tracking-[-0.025em]">
             Para vagas, projetos ou mentoria, fale comigo.
           </p>
           <a href={`mailto:${EMAIL}`} className="mt-6 block transition-colors hover:text-white/60" aria-label={`Enviar e-mail para ${EMAIL}`}>

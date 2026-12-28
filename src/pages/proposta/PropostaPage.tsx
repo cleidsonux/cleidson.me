@@ -129,10 +129,10 @@ function Hero() {
 function SectionTitle({ id, title, n, intro }: { id: string; title: string; n?: number; intro?: string }) {
   return (
     <div>
-      <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
+      <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] max-[389px]:text-[2rem] leading-[1.2] tracking-[-0.02em]">
         {title}
         {n != null && (
-          <span aria-hidden className="pr-pixel ml-3 inline-block align-top text-[0.62em] leading-[1.6] text-[var(--ink-2)]">
+          <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] sm:ml-3 text-[var(--ink-2)]">
             [{pad(n)}]
           </span>
         )}
@@ -168,7 +168,7 @@ export function Work() {
                 </span>
               </div>
               <p className="lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start">
-                <span className="pr-pixel block text-[clamp(1.5rem,2.25vw,1.75rem)] leading-[1.15] tracking-[-0.04em]">{w.figure}</span>
+                <span className="pr-pixel block text-[clamp(1.75rem,2.5vw,2.125rem)] leading-[1.15] tracking-[-0.025em]">{w.figure}</span>
                 <span className="mt-1 block max-w-[300px] text-[14px] leading-[1.4] text-[var(--ink-2)]">{w.legend}</span>
               </p>
               <MediaFrame

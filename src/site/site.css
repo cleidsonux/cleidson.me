@@ -1,5 +1,5 @@
 /*
- * Páginas internas no modelo da home: branco, Inter Display nos títulos, Geist Pixel nos rótulos,
+ * Páginas internas no modelo da home: branco, Inter Display nos títulos, Newsreader nos números,
  * preto e cinza no lugar das cores de cada case. Reescreve as utilidades do Tailwind das páginas
  * antigas sem mexer página por página. As peças escuras (painéis e demos do laboratório) ficam como estão.
  */
@@ -23,7 +23,7 @@
 
 /* rótulos em mono viram o pixel da home */
 .site-legacy .font-mono {
-  font-family: 'Geist Pixel', 'Geist Mono', ui-monospace, monospace;
+  font-family: 'Inter PR', 'Inter', system-ui, sans-serif;
   letter-spacing: 0.02em;
 }
 

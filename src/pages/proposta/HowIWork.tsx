@@ -10,9 +10,9 @@ export function HowIWork() {
     <section aria-labelledby="como-trabalho" className="pr-wrap pt-[clamp(80px,12vh,160px)]">
       <div className="pr-grid">
         <div>
-          <h2 id="como-trabalho" className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
+          <h2 id="como-trabalho" className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] max-[389px]:text-[2rem] leading-[1.2] tracking-[-0.02em]">
             Como trabalho
-            <span aria-hidden className="pr-pixel ml-3 inline-block align-top text-[0.62em] leading-[1.6] text-[var(--ink-2)]">
+            <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] sm:ml-3 text-[var(--ink-2)]">
               [{String(PRINCIPLES.length).padStart(2, '0')}]
             </span>
           </h2>
