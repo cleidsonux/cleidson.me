@@ -200,6 +200,15 @@ html:has(.pr-root) { scroll-padding-top: 88px; scroll-behavior: smooth; }
 }
 
 
+/* Fora da tela */
+.ft-day { flex: 0 0 min(78%, 320px); scroll-snap-align: start; }
+@media (min-width: 1024px) { .ft-day { flex-basis: calc((100% - 36px) / 4); } }
+@media (hover: hover) { .ft-item:hover .pr-tone { filter: none; } }
+.ft-item[data-playing='true'] .pr-tone { filter: none; }
+.ft-play { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--line); border-radius: 99px; font-size: 16px; transition: background-color 0.2s, color 0.2s; }
+.ft-item[data-playing='true'] .ft-play { background: var(--ink); color: #fff; }
+@media (hover: hover) { .ft-play:hover { background: var(--ink); color: #fff; } }
+
 /* Botão preto do Sobre */
 .pr-root .ab-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 20px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 16px; letter-spacing: -0.01em; transition: background-color 0.2s; }
 @media (hover: hover) { .pr-root .ab-btn:hover { background: #333331; } }

@@ -1,178 +1,192 @@
-import { useRef, useState } from 'react';
-import type React from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
-import { useT } from '../i18n/LangContext';
-import { SectionHeader } from '../components/SectionHeader';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useInView } from 'motion/react';
+import { ArrowLeft, ArrowRight, Pause, Play } from '@phosphor-icons/react';
 import { dayMoments } from '../data/day';
-import { Shelf, Records, Cartridges } from '../sections/Repertoire';
+import { albums, books, games } from '../data/repertoire';
+import { useTrack } from '../site/useTrack';
+
+/*
+ * "Fora da tela": o dia em carrossel; livros, músicas e jogos em linhas, no mesmo grid da home e do Sobre.
+ * As imagens ficam em preto e branco e ganham cor no destaque (no toque, quando estão no meio da tela).
+ */
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const MUTED = 'text-[16px] leading-[1.5] tracking-[-0.01em] text-[var(--muted)]';
+const QUICK = 'inline-flex min-h-11 items-center text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]';
 
-/**
- * "A day" in the same dark-card pattern as the repertoire: the illustration
- * large on the left (each one wipes up over the previous; going back wipes it
- * down), the time and text on the right, arrows and a thumbnail picker.
- */
-function DayView() {
-  const { t, lang } = useT();
-  const [active, setActive] = useState(0);
-  const m = dayMoments[active];
-  const step = (d: number) => setActive((a) => (a + d + dayMoments.length) % dayMoments.length);
+function Pic({ src, alt = '', className, position, side }: { src?: string; alt?: string; className: string; position?: string; side?: boolean }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const middle = useInView(ref, { margin: side ? '-20% -34% -20% -34%' : '-38% 0px -38% 0px' });
+  return <img ref={ref} data-color={middle} src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" className={`pr-tone object-cover ${className}`} style={{ objectPosition: position }} />;
+}
 
+function Title({ id, n, children }: { id: string; n: number; children: ReactNode }) {
   return (
-    <div className="rounded-[2rem] bg-slate-950 text-stone-200 p-6 md:p-8 lg:h-full lg:flex lg:flex-col">
-      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center lg:flex-1 lg:min-h-0">
-        {/* Illustration */}
-        <div className="relative mx-auto md:mx-0 w-full max-w-xs md:w-[min(20rem,30svh)] aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-stone-800 shadow-[0_28px_40px_-14px_rgba(0,0,0,0.8)]">
-          {dayMoments.map((d, i) => (
-            <img
-              key={d.image}
-              src={d.image}
-              alt={i === active ? d.alt[lang] : ''}
-              aria-hidden={i !== active}
-              loading={i < 2 ? 'eager' : 'lazy'}
-              className={`day-frame absolute inset-0 w-full h-full object-cover ${i <= active ? 'is-shown' : ''}`}
-              style={{ zIndex: i }}
-            />
-          ))}
-        </div>
-
-        {/* Text */}
-        <div className="min-w-0 flex flex-col h-full">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
-              {pad(active + 1)} / {pad(dayMoments.length)}
-            </span>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => step(-1)} aria-label={t('repertoire.prev')} className="press w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10">
-                <ArrowLeft weight="bold" className="text-xs" />
-              </button>
-              <button type="button" onClick={() => step(1)} aria-label={t('repertoire.next')} className="press w-9 h-9 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-stone-200">
-                <ArrowRight weight="bold" className="text-xs" />
-              </button>
-            </div>
-          </div>
-          <div key={active} className="quote-in mt-6 md:mt-auto">
-            <span className="day-time block font-accent text-6xl [@media(max-height:820px)]:text-5xl leading-none text-stone-500">{m.time}</span>
-            <h4 className="mt-4 font-accent text-4xl md:text-5xl [@media(max-height:820px)]:md:text-4xl leading-[1.05] text-white text-balance">
-              {m.title[lang]}
-            </h4>
-            <p className="mt-5 text-lg leading-relaxed text-stone-300 max-w-xl">{m.text[lang]}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Picker */}
-      <div className="mt-6 border-t border-white/10 flex gap-3 overflow-x-auto px-1 pt-5 pb-1 shrink-0">
-        {dayMoments.map((d, i) => {
-          const isActive = i === active;
-          return (
-            <button
-              key={d.image}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-pressed={isActive}
-              aria-label={`${d.time} — ${d.title[lang]}`}
-              className={`press-soft shrink-0 w-12 rounded-[6px] overflow-hidden ring-offset-2 ring-offset-slate-950 transition-[opacity,transform] duration-300 ${
-                isActive ? 'ring-2 ring-white -translate-y-1' : 'opacity-50 hover:opacity-90'
-              }`}
-            >
-              <img src={d.image} alt="" loading="lazy" className={`w-full aspect-[4/5] object-cover ${isActive ? '' : 'grayscale'}`} />
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
+      {children}
+      <span aria-hidden className="pr-pixel ml-3 inline-block align-top text-[0.62em] leading-[1.6] text-[var(--ink-2)]">[{pad(n)}]</span>
+    </h2>
   );
 }
 
-type View = 'dia' | 'livros' | 'musicas' | 'jogos';
-const VIEWS: View[] = ['dia', 'livros', 'musicas', 'jogos'];
+function Section({ id, title, n, children }: { id: string; title: string; n: number; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="pr-grid pt-[clamp(80px,12vh,160px)]">
+      <Title id={id} n={n}>{title}</Title>
+      <div className="mt-4 lg:col-span-2 lg:mt-0">{children}</div>
+    </section>
+  );
+}
 
-/**
- * "Off screen": who I am when Figma is closed. On desktop the page has a fixed
- * height (no page scroll): a compact header with the view tabs beside it, and
- * the current view's card filling the rest. The view lives in the URL (?v=).
- */
-export function OffScreen() {
-  const { t } = useT();
-  const [params, setParams] = useSearchParams();
-  const fromUrl = params.get('v') as View | null;
-  const view: View = fromUrl && VIEWS.includes(fromUrl) ? fromUrl : 'dia';
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+function Day() {
+  const { track, edge, go } = useTrack();
+  return (
+    <section aria-labelledby="um-dia">
+      <div className="flex items-end justify-between gap-6">
+        <Title id="um-dia" n={dayMoments.length}>Um dia</Title>
+        <div className="hidden shrink-0 gap-2 sm:flex">
+          <button type="button" className="aw-arrow" aria-label="Momentos anteriores" aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
+          <button type="button" className="aw-arrow" aria-label="Próximos momentos" aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
+        </div>
+      </div>
+      <ul ref={track} tabIndex={0} aria-label="Momentos do dia, role para o lado" className="aw-track mt-8">
+        {dayMoments.map((m) => (
+          <li key={m.image} className="ft-day ft-item">
+            <Pic side src={m.image} alt={m.alt.pt} className="aspect-[4/5] w-full rounded-[12px]" />
+            <p className="pr-pixel mt-4 text-[13px] text-[var(--ink-2)]">{m.time}</p>
+            <h3 className="mt-1 text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{m.title.pt.replace(/\.$/, '')}</h3>
+            <p className={`mt-2 ${MUTED}`}>{m.text.pt}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
-  const select = (v: View) => setParams(v === 'dia' ? {} : { v }, { replace: true });
-  const labels: Record<View, string> = {
-    dia: t('offscreen.tab.day'),
-    livros: t('offscreen.tab.books'),
-    musicas: t('offscreen.tab.music'),
-    jogos: t('offscreen.tab.games'),
-  };
+const ROW = 'ft-item flex gap-5 border-t border-[var(--line)] py-5 sm:gap-6';
 
-  const onKeyDown = (e: React.KeyboardEvent, i: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault();
-    const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + VIEWS.length) % VIEWS.length;
-    select(VIEWS[next]);
-    refs.current[next]?.focus();
+function Books() {
+  return (
+    <ul>
+      {books.map((b) => (
+        <li key={b.title} className={ROW}>
+          <Pic src={b.cover} className="aspect-[2/3] w-[72px] flex-none self-start rounded-[4px]" />
+          <div>
+            <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{b.title}</h3>
+            <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{b.author}</p>
+            <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{b.note.pt}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const time = (ms = 0) => `${Math.floor(Math.round(ms / 1000) / 60)}:${pad(Math.round(ms / 1000) % 60)}`;
+
+/** Cada música toca uma prévia de 30 segundos; uma por vez. */
+function Songs() {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState<number | null>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const el = audio.current;
+    return () => el?.pause();
+  }, []);
+
+  const toggle = (i: number) => {
+    const el = audio.current;
+    if (!el) return;
+    if (playing === i) {
+      el.pause();
+      setPlaying(null);
+      return;
+    }
+    const src = albums[i].preview ?? '';
+    if (el.src !== src) {
+      el.src = src;
+      setProgress(0);
+    }
+    el.volume = 0.6;
+    setPlaying(i);
+    // Trocar de música interrompe o play anterior: só volta ao estado parado se esta ainda for a atual.
+    el.play().catch(() => setPlaying((now) => (now === i && el.paused ? null : now)));
   };
 
   return (
-    <div className="page-enter max-w-6xl mx-auto px-6 lg:px-12 pt-10 pb-12 lg:py-8 lg:h-[100svh] lg:flex lg:flex-col">
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 shrink-0">
-        <SectionHeader
-          size="compact"
-          label={t('offscreen.label')}
-          title={t('offscreen.title')}
-          accent={t('offscreen.accent')}
-          description={<span className="[@media(max-height:820px)]:lg:hidden">{t('offscreen.description')}</span>}
-        />
+    <>
+      <audio
+        ref={audio}
+        preload="none"
+        onEnded={() => {
+          setPlaying(null);
+          setProgress(0);
+        }}
+        onTimeUpdate={(e) => setProgress(e.currentTarget.duration ? e.currentTarget.currentTime / e.currentTarget.duration : 0)}
+      />
+      <ul>
+        {albums.map((a, i) => {
+          const on = playing === i;
+          return (
+            <li key={a.title} data-playing={on} className={`${ROW} relative items-center`}>
+              <Pic src={a.cover} className="aspect-square w-[72px] flex-none rounded-[4px]" />
+              <div className="min-w-0 flex-1">
+                <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{a.title}</h3>
+                <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{a.artist}</p>
+                <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--muted)]">{[a.album, a.year].filter(Boolean).join(', ')}</p>
+              </div>
+              <span className="pr-pixel hidden text-[13px] text-[var(--ink-2)] sm:block">{time(a.duration)}</span>
+              <button type="button" className="ft-play" aria-label={`${on ? 'Pausar' : 'Ouvir prévia de'} ${a.title}`} onClick={() => toggle(i)}>
+                {on ? <Pause aria-hidden weight="fill" /> : <Play aria-hidden weight="fill" />}
+              </button>
+              {on && <span aria-hidden className="absolute inset-x-0 top-[-1px] h-px origin-left bg-[var(--ink)]" style={{ transform: `scaleX(${progress})` }} />}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="border-t border-[var(--line)] pt-4 text-[14px] text-[var(--muted)]">Prévias de 30 segundos, do iTunes.</p>
+    </>
+  );
+}
 
-        {/* View switcher */}
-        <div className="-mx-6 px-6 overflow-x-auto lg:mx-0 lg:px-0 shrink-0">
-          <div role="tablist" aria-label={t('offscreen.label')} className="relative inline-flex rounded-full bg-stone-200/70 p-1">
-            {VIEWS.map((v, i) => {
-              const active = view === v;
-              return (
-                <button
-                  key={v}
-                  ref={(el) => {
-                    refs.current[i] = el;
-                  }}
-                  role="tab"
-                  id={`tab-${v}`}
-                  aria-selected={active}
-                  aria-controls={`panel-${v}`}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => select(v)}
-                  onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`press-soft relative px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap ${
-                    active ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="offscreen-tab"
-                      className="absolute inset-0 rounded-full bg-slate-900"
-                      transition={{ type: 'spring', duration: 0.35, bounce: 0.1 }}
-                    />
-                  )}
-                  <span className="relative">{labels[v]}</span>
-                </button>
-              );
-            })}
+function Games() {
+  return (
+    <ul>
+      {games.map((g) => (
+        <li key={g.title} className={ROW}>
+          <Pic src={g.cover} position={g.coverPosition} className={`${g.coverAspect === 'square' ? 'aspect-square' : 'aspect-[2/3]'} w-[72px] flex-none self-start rounded-[4px]`} />
+          <div>
+            <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{g.title}</h3>
+            <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{[g.platform, g.year].filter(Boolean).join(', ')}</p>
+            <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{g.note.pt}</p>
           </div>
-        </div>
-      </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-      <div key={view} id={`panel-${view}`} role="tabpanel" aria-labelledby={`tab-${view}`} className="tab-panel mt-6 lg:flex-1 lg:min-h-0">
-        {view === 'dia' && <DayView />}
-        {view === 'livros' && <Shelf />}
-        {view === 'musicas' && <Records />}
-        {view === 'jogos' && <Cartridges />}
-      </div>
+export function OffScreen() {
+  return (
+    <div className="pr-wrap pt-[clamp(40px,8vh,88px)]">
+      <header className="pb-[clamp(56px,9vh,104px)]">
+        <p className="pr-label text-[var(--ink-2)]">Fora da tela</p>
+        <h1 className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">Quem eu sou quando fecho o Figma.</h1>
+        <p className="mt-8 max-w-[56ch] text-[18px] leading-[1.45] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">
+          Um dia comum, os livros que me formaram, as músicas que tocam enquanto desenho e os jogos que me ensinaram sobre interação.
+        </p>
+        <nav aria-label="Nesta página" className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
+          <a href="#um-dia" className={QUICK}>Um dia</a>
+          <a href="#livros" className={QUICK}>Livros</a>
+          <a href="#musicas" className={QUICK}>Músicas</a>
+          <a href="#jogos" className={QUICK}>Jogos</a>
+        </nav>
+      </header>
+      <Day />
+      <Section id="livros" title="Livros" n={books.length}><Books /></Section>
+      <Section id="musicas" title="Músicas" n={albums.length}><Songs /></Section>
+      <Section id="jogos" title="Jogos" n={games.length}><Games /></Section>
     </div>
   );
 }

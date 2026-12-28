@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useInView } from 'motion/react';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { AWARDS } from '../../site/content';
+import { useTrack } from '../../site/useTrack';
 
 /*
  * Reconhecimentos: um cartão com medalha para cada um, em carrossel de rolagem nativa (setas, dedo, trackpad e teclado).
@@ -59,29 +60,7 @@ function Card({ award }: { award: Award }) {
 }
 
 export function Awards() {
-  const track = useRef<HTMLUListElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const read = () => setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
-    const size = new ResizeObserver(read);
-    size.observe(el);
-    el.addEventListener('scroll', read, { passive: true });
-    return () => {
-      size.disconnect();
-      el.removeEventListener('scroll', read);
-    };
-  }, []);
-
-  const go = (dir: 1 | -1) => {
-    const el = track.current;
-    const card = el?.firstElementChild as HTMLElement | null;
-    if (!el || !card) return;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: dir * (card.offsetWidth + 12), behavior: calm ? 'instant' : 'smooth' });
-  };
+  const { track, edge, go } = useTrack();
 
   return (
     <section aria-labelledby="reconhecimentos" className="pr-wrap pt-[clamp(80px,12vh,160px)]">

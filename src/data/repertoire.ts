@@ -43,7 +43,7 @@ export const books: Book[] = [
     author: 'Tom Angleberger',
     cover: 'https://m.media-amazon.com/images/I/61A7zGJOtlL._SL1000_.jpg',
     note: {
-      pt: 'Às vezes o melhor conselho vem do lugar mais improvável — até de um dedo de papel dobrado.',
+      pt: 'Às vezes o melhor conselho vem do lugar mais improvável, até de um dedo de papel dobrado.',
       en: 'Sometimes the best advice comes from the most unlikely place — even a folded paper finger puppet.',
       es: 'A veces el mejor consejo viene del lugar más improbable — incluso de un títere de papel doblado.',
     },
@@ -83,7 +83,7 @@ export const books: Book[] = [
     author: 'Eric Ries',
     cover: 'https://m.media-amazon.com/images/I/71YL9YiqeuL._SL1000_.jpg',
     note: {
-      pt: 'Construir, medir, aprender — e aprender o mais rápido possível.',
+      pt: 'Construir, medir, aprender, e aprender o mais rápido possível.',
       en: 'Build, measure, learn — and learn as fast as possible.',
       es: 'Construir, medir, aprender — y aprender lo más rápido posible.',
     },
@@ -152,7 +152,7 @@ export const games: Game[] = [
     coverAspect: 'square',
     coverPosition: 'left center', // the image shows FireRed and LeafGreen side by side
     note: {
-      pt: 'Uma coleção com objetivo claro e progresso visível segura por horas — a semente do passaporte do Fozguide.',
+      pt: 'Uma coleção com objetivo claro e progresso visível segura por horas, a semente do passaporte do Fozguide.',
       en: 'A collection with a clear goal and visible progress holds you for hours — the seed of Fozguide’s passport.',
       es: 'Una colección con un objetivo claro y progreso visible atrapa por horas — la semilla del pasaporte de Fozguide.',
     },

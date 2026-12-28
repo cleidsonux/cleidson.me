@@ -40,7 +40,7 @@ export const dayMoments: DayMoment[] = [
     alt: { pt: 'Rapaz cortando legumes na cozinha', en: 'Young man chopping vegetables in the kitchen', es: 'Joven cortando verduras en la cocina' },
     title: { pt: 'Cozinhar para desligar.', en: 'Cooking to switch off.', es: 'Cocinar para desconectar.' },
     text: {
-      pt: 'Cortar, temperar, esperar. Cozinhar é o jeito mais rápido de tirar a cabeça da tela — e muitas ideias aparecem aqui.',
+      pt: 'Cortar, temperar, esperar. Cozinhar é o jeito mais rápido de tirar a cabeça da tela, e muitas ideias aparecem aqui.',
       en: 'Chop, season, wait. Cooking is the fastest way to get my head off the screen — and plenty of ideas show up here.',
       es: 'Cortar, sazonar, esperar. Cocinar es la forma más rápida de sacar la cabeza de la pantalla — y muchas ideas aparecen aquí.',
     },
