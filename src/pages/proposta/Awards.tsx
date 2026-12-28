@@ -6,7 +6,7 @@ import { useTrack } from '../../site/useTrack';
 
 /*
  * Reconhecimentos: um cartão com medalha para cada um, em carrossel de rolagem nativa (setas, dedo, trackpad e teclado).
- * Medalha simples: fita, argola, disco e o número ou símbolo.
+ * Medalha simples: fita, argola, borda e o número ou símbolo, sem preenchimento.
  * Prata e bronze só para 2º e 3º lugar, e a cor do metal aparece no destaque.
  */
 
@@ -22,17 +22,16 @@ function Medal({ award }: { award: Award }) {
       <path d="M74 -40H126V26L108 47H92L74 26Z" fill="#0a0a0a" />
       <g className="aw-metal">
         <circle cx="100" cy="57" r="9" fill="none" strokeWidth="3.4" />
-        <circle cx="100" cy="164" r="98" stroke="none" />
+        <circle cx="100" cy="164" r="94" fill="none" strokeWidth="8" />
       </g>
-      <g transform="translate(0 64)" fill="#fff">
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#fff" strokeWidth="1.4" />
+      <g transform="translate(0 64)" className="aw-metal">
         {mark === 'sol' ? (
           <>
             <circle cx="100" cy="100" r="25" />
             {RAYS.map((a) => <rect key={a} x="96" y="50" width="8" height="16" transform={`rotate(${a} 100 100)`} />)}
           </>
         ) : (
-          <text x="100" y="100" dy={mark === 'α' ? '0.27em' : '0.36em'} textAnchor="middle" fontWeight="600" letterSpacing="-0.05em" fontSize={[0, 128, 84, 72][mark.length]}>{mark}</text>
+          <text x="100" y="100" dx="-0.025em" dy={mark === 'α' ? '0.27em' : '0.36em'} textAnchor="middle" fontWeight="600" letterSpacing="-0.05em" fontSize={[0, 128, 84, 72][mark.length]}>{mark}</text>
         )}
       </g>
     </svg>
