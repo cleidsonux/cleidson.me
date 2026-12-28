@@ -66,7 +66,7 @@ export function Testimonials() {
               {t('recomendacoes.count')}
             </span>
             <a
-              href="https://www.linkedin.com/in/cleidson-productdesigner/details/recommendations/"
+              href="https://www.linkedin.com/in/cleidsonfranklin/details/recommendations/"
               target="_blank"
               rel="noreferrer"
               className="press inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 hover:text-stone-500 group w-fit"

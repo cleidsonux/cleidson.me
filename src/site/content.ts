@@ -121,8 +121,8 @@ export const SECTIONS = [
 /** Seções observadas para o destaque da nav (Reconhecimentos entra para não deixar Recomendações acesa). */
 export const OBSERVED = ['cases', 'como-trabalho', 'recomendacoes', 'reconhecimentos', 'sobre', 'contato'];
 
-export const EMAIL = 'cleidson.ux@gmail.com';
-export const LINKEDIN = 'https://www.linkedin.com/in/cleidson-productdesigner/';
+export const EMAIL = 'me.cleidson@gmail.com';
+export const LINKEDIN = 'https://www.linkedin.com/in/cleidsonfranklin/';
 export const GITHUB = 'https://github.com/cleidsonux';
 /** CV no Google Drive do Cleidson (leitura por link). Para atualizar, substitua o arquivo lá: o endereço continua o mesmo. */
 export const CV = 'https://drive.google.com/file/d/1cbGFRpPbus1UzH8e24_haCz_lGfZ12rn/view';

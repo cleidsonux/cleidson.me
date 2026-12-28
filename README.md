@@ -25,4 +25,4 @@ npm run build    # checagem de tipos + build de produção
 
 ## Contato
 
-[LinkedIn](https://www.linkedin.com/in/cleidson-productdesigner/)
+[LinkedIn](https://www.linkedin.com/in/cleidsonfranklin/)

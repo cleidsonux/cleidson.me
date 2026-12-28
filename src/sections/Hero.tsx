@@ -48,7 +48,7 @@ export function Hero() {
               <ArrowDown weight="bold" className="text-xs opacity-60 group-hover:translate-y-0.5 transition-transform" />
             </a>
             <a
-              href="https://www.linkedin.com/in/cleidson-productdesigner/"
+              href="https://www.linkedin.com/in/cleidsonfranklin/"
               target="_blank"
               rel="noreferrer"
               className="press inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-stone-300 bg-white/50 text-sm font-medium text-slate-700 hover:border-slate-400 hover:text-slate-900"

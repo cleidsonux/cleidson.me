@@ -140,14 +140,14 @@ function SidebarContent({
             {t('nav.contact')}
           </a>
           <a
-            href="mailto:cleidson.ux@gmail.com"
+            href="mailto:me.cleidson@gmail.com"
             aria-label="Email"
             className="w-9 h-9 flex items-center justify-center rounded-full bg-stone-200/60 text-slate-600 hover:bg-stone-200 press"
           >
             <EnvelopeSimple weight="bold" />
           </a>
           <a
-            href="https://www.linkedin.com/in/cleidson-productdesigner/"
+            href="https://www.linkedin.com/in/cleidsonfranklin/"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"

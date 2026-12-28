@@ -29,7 +29,7 @@ export function CmdK({ open, onClose }: { open: boolean; onClose: () => void }) 
   };
 
   const copyEmail = async () => {
-    await navigator.clipboard.writeText('cleidson.ux@gmail.com');
+    await navigator.clipboard.writeText('me.cleidson@gmail.com');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
