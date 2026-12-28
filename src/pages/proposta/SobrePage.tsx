@@ -37,7 +37,7 @@ function Historia() {
       </p>
       <p>
         Passei pela Caixa Econômica Federal, em produtos digitais bancários, e hoje desenho produtos para o agronegócio na H2O Innovation, no
-        Brasil e no Paraguai.
+        Paraguai, no Brasil e na Bolívia.
       </p>
       <p>
         Gosto do trabalho que acontece antes da tela: fechar as regras, entender os dados, defender uma decisão. Uso IA no processo de verdade,
@@ -79,8 +79,8 @@ function Story() {
         after three squads on my own.
       </p>
       <p>
-        I worked on digital banking products at Caixa Econômica Federal, and today I design products for agribusiness at H2O Innovation, in Brazil
-        and Paraguay.
+        I worked on digital banking products at Caixa Econômica Federal, and today I design products for agribusiness at H2O Innovation, in
+        Paraguay, Brazil and Bolivia.
       </p>
       <p>
         I like the work that happens before the screen: settling the rules, understanding the data, defending a decision. I really use AI in my

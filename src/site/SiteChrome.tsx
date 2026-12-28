@@ -137,7 +137,7 @@ export function SiteNav({ inside }: { inside?: boolean }) {
       <div className={`flex items-center justify-between gap-6 ${inside ? 'pr-topo-pad h-[72px] lg:h-[88px]' : 'pr-wrap h-[72px]'}`}>
         <Link to="#top" replace className="flex min-h-11 items-center gap-2 whitespace-nowrap">
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
-          <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
+          <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)] max-[359px]:hidden">Product Designer</span>
         </Link>
         <nav aria-label={L('Seções', 'Sections')} className="relative hidden xl:block">
           <ul ref={list} className={`flex items-center ${gap}`}>

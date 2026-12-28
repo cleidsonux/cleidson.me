@@ -95,8 +95,8 @@ function Hero() {
           <h1 id="pr-h1">{L('Decido as regras, os dados e os fluxos antes da tela, e acompanho o resultado em produção.', 'I decide the rules, the data and the flows before the screen, and follow the results in production.')}</h1>{' '}
           <p>
             {L(
-              'Mais de cinco anos em e‑commerce, marketplace, B2B e agro. Na Repassa, montei o design do zero. Hoje desenho produtos para o agronegócio na H2O Innovation.',
-              'More than five years in e‑commerce, marketplaces, B2B and agribusiness. At Repassa, I set up the design practice from scratch. Today I design products for agribusiness at H2O Innovation.',
+              'Mais de cinco anos de atuação. Hoje desenho produtos para o agronegócio no Paraguai, no Brasil e na Bolívia.',
+              'More than five years of experience. Today I design products for agribusiness in Paraguay, Brazil and Bolivia.',
             )}
           </p>
         </div>
