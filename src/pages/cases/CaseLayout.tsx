@@ -29,10 +29,6 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
 
   return (
     <div className="page-enter pr-wrap mx-auto max-w-[1200px] pb-16 pt-[clamp(32px,6vh,72px)]">
-      <Link to="/cases" className="pr-pixel group mb-12 inline-flex min-h-11 items-center gap-2 text-[13px] uppercase text-[var(--ink-2)] hover:text-[var(--ink)]">
-        <ArrowLeft aria-hidden className="transition-transform group-hover:-translate-x-0.5" /> {t('casenav.all')}
-      </Link>
-
       <article className="animate-hero">{children}</article>
 
       {/* de um case para o outro, como as linhas da lista de cases da home */}

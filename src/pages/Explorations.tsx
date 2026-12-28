@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { articles, type Article, type Block } from '../data/articles';
 import { BoardSketch } from '../components/BoardSketch';
 import { NotFound } from './NotFound';
@@ -189,9 +189,8 @@ function ArticlePage({ article }: { article: Article }) {
   const active = useActiveSection(ids);
   const next = articles[(articles.indexOf(article) + 1) % articles.length];
   return (
-    <article className="lb pr-wrap pt-[clamp(24px,4vh,48px)]">
-      <Link to="/exploracoes" className={`${QUICK} gap-2 text-[15px]`}><ArrowLeft aria-hidden /> Laboratório</Link>
-      <header className="mt-8 pb-[clamp(48px,8vh,88px)]">
+    <article className="lb pr-wrap pt-[clamp(40px,8vh,88px)]">
+      <header className="pb-[clamp(48px,8vh,88px)]">
         <p className="pr-label text-[var(--ink-2)]">{article.tags.join(' · ')}</p>
         <h1 className={`${H1} mt-6 max-w-[22ch]`}>
           {article.title} <span className="pr-em">{article.accent}</span>

@@ -1,0 +1,21 @@
+/* Botão Sair das páginas internas: fixo no canto, legível sobre o branco e sobre o rodapé preto */
+.pr-exit {
+  position: fixed;
+  top: 20px;
+  right: clamp(20px, 2.25vw, 32px);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+@media (hover: hover) { .pr-exit:hover { border-color: var(--ink); background: var(--ink); color: #fff; } }
+@media print { .pr-exit { display: none; } }

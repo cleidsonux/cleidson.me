@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowUp, List, X } from '@phosphor-icons/react';
 import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV } from './content';
 import '../pages/proposta/proposta.css';
 
-/* Menu e rodapé do site: os mesmos na home e em todas as páginas. */
+/* Menu da home e rodapé do site (o rodapé aparece em todas as páginas). */
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const SECTION_PAD = 'pt-[clamp(80px,12vh,160px)]';
@@ -42,10 +42,7 @@ function useActiveSection() {
 }
 
 export function SiteNav() {
-  const { pathname } = useLocation();
-  const home = pathname === '/';
-  const [section, setActive] = useActiveSection();
-  const active = pathname === '/sobre' ? 'sobre' : section;
+  const [active, setActive] = useActiveSection();
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
@@ -65,7 +62,7 @@ export function SiteNav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white">
       <div className="pr-wrap flex h-[72px] items-center justify-between gap-6">
-        <Link to={home ? '#top' : '/'} className="flex min-h-11 items-center gap-2 whitespace-nowrap">
+        <Link to="#top" className="flex min-h-11 items-center gap-2 whitespace-nowrap">
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
           <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
         </Link>
@@ -74,7 +71,7 @@ export function SiteNav() {
             {items.map((s) => (
               <li key={s.id}>
                 <Link
-                  to={home ? `#${s.id}` : `/#${s.id}`}
+                  to={`#${s.id}`}
                   onClick={() => setActive(s.id)}
                   className="pr-navlink pr-pixel"
                   aria-current={active === s.id ? 'location' : undefined}
@@ -111,7 +108,7 @@ export function SiteNav() {
           <ul>
             {items.map((s) => (
               <li key={s.id} className="border-b border-[var(--line)]">
-                <Link to={home ? `#${s.id}` : `/#${s.id}`} onClick={() => setOpen(false)} aria-current={active === s.id ? 'location' : undefined} className="pr-menulink pr-pixel flex min-h-12 items-center text-[16px] uppercase">
+                <Link to={`#${s.id}`} onClick={() => setOpen(false)} aria-current={active === s.id ? 'location' : undefined} className="pr-menulink pr-pixel flex min-h-12 items-center text-[16px] uppercase">
                   {s.label}
                   {s.n != null && (
                     <span aria-hidden className="pr-count ml-2">
