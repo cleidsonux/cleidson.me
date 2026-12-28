@@ -27,7 +27,7 @@ export function Awards() {
           {AWARDS.map((a, i) => (
             <li key={a.event} data-in="cartao" style={after([0, 90, 160][i] ?? 160)} className="aw-card">
               <h3 className="pr-display text-[min(18cqi,2.875rem)] leading-[1.06] tracking-[-0.035em] text-balance">{a.place}</h3>
-              {a.did && <p className="mt-4 text-[16px] leading-[1.45] text-pretty">{a.did}</p>}
+              <p className="mt-4 text-[16px] leading-[1.45] text-pretty">{a.did}</p>
               <p className="mt-auto flex items-baseline justify-between gap-3 pt-8 text-[14px] leading-[1.4] text-[var(--ink-2)]">
                 {a.event}
                 {a.year && <span className="pr-pixel shrink-0 text-[13px]">{a.year}</span>}

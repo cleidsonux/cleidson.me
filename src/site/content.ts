@@ -104,8 +104,8 @@ export const PRINCIPLES = [
   },
 ] satisfies { title: string[]; text: string; media: Media }[];
 
-/** Prêmios. Sem `did` enquanto não houver fonte para dizer o que foi feito. */
-export const AWARDS: { place: string; event: string; year?: string; did?: string }[] = [
+/** Prêmios e programas: a colocação, onde e o que foi feito. */
+export const AWARDS: { place: string; event: string; year?: string; did: string }[] = [
   {
     place: L('2º lugar', '2nd place'), event: 'Hackatour Cataratas', year: '2025',
     did: L('Fozzytour, um chatbot de IA que guia turistas na tríplice fronteira.', 'Fozzytour, an AI chatbot that guides tourists around the Triple Frontier.'),
@@ -116,14 +116,16 @@ export const AWARDS: { place: string; event: string; year?: string; did?: string
   },
   {
     place: 'Top 100', event: 'StartupCE', year: '2022',
-    did: L('MIStech, o sistema de monitoria para call centers que cofundei dentro da Alldesk.', 'MIStech, the call center monitoring system I co-founded inside Alldesk.'),
+    did: L('MIStech, o sistema de monitoria para call centers que cofundei.', 'MIStech, the call center monitoring system I co-founded.'),
   },
   {
     place: L('Menção honrosa', 'Honorable mention'), event: 'Hackathon Solar Coca-Cola', year: '2023',
     did: L('Chatbot no WhatsApp para os funcionários acharem os mais de 700 benefícios da empresa.', 'A WhatsApp chatbot that helps employees find the company’s 700+ benefits.'),
   },
-  { place: 'Grand Prix', event: L('Inovação', 'Innovation') },
-  { place: L('Participação', 'Participant'), event: L('Pitch Day da Alphilab', 'Alphilab Pitch Day') },
+  {
+    place: 'Pitch Day', event: 'Alphilab',
+    did: L('Foi onde comecei a MIStech, dentro da Meireles\u00a0e\u00a0Freitas.', 'This is where I started MIStech, inside Meireles\u00a0e\u00a0Freitas.'),
+  },
 ];
 
 export const SECTIONS = [
