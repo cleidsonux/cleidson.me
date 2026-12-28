@@ -177,8 +177,8 @@ function About() {
             <div data-in="texto" style={after(160)} className="space-y-5 text-[18px] leading-[1.45] tracking-[-0.02em] lg:text-[20px]">
               <p>
                 {L(
-                  'Comecei do outro lado do balcão, no SAC. Cofundei uma ferramenta de monitoria para call centers e foi ali que virei designer: ouvindo quem sofre com a tela antes de desenhar a próxima.',
-                  'I started on the other side of the counter, in customer support. I co-founded a monitoring tool for call centers, and that is where I became a designer: listening to the people who struggle with a screen before drawing the next one.',
+                  'Foi nas aulas de empreendedorismo do IFCE que comecei a explorar mais o meu lado de resolver problemas. O reflexo só veio adiante, quando cofundei uma ferramenta de monitoria para call centers e virei designer ouvindo quem sofre com a tela.',
+                  'It was in the entrepreneurship classes at IFCE, a federal institute in Brazil, that I started to explore my problem-solving side further. It only showed later on, when I co-founded a monitoring tool for call centers and became a designer by listening to the people who struggle with a screen.',
                 )}
               </p>
               <p className="text-[var(--muted)]">

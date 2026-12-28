@@ -68,8 +68,8 @@ export const PAGES: Record<string, Page> = {
     kind: 'perfil',
     title: L('Sobre mim', 'About me'),
     description: L(
-      'Do SAC ao Product Design: a história de Cleidson Franklin, passando por Repassa, Contmatic, MerX Carbon, Caixa e H2O Innovation.',
-      'From customer support to product design: the story of Cleidson Franklin, through Repassa, Contmatic, MerX Carbon, Caixa and H2O Innovation.',
+      'Das aulas de empreendedorismo do IFCE ao Product Design: a história de Cleidson Franklin, da MIStech à Repassa, à Contmatic e à H2O Innovation.',
+      'From entrepreneurship classes at IFCE to product design: the story of Cleidson Franklin, from MIStech to Repassa, Contmatic and H2O Innovation.',
     ),
   },
   '/exploracoes': {

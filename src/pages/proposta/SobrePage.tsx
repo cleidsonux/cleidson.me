@@ -17,9 +17,13 @@ function Historia() {
   return (
     <>
       <p>
-        Em 2021, em Fortaleza, eu atendia clientes na Alldesk. Em paralelo, cofundei a MIStech, um sistema de monitoria para call centers que
-        nasceu no programa interno de inovação e foi semifinalista do StartupCE em 2022. Aprendi ali a ouvir quem sofre com a tela antes de
-        desenhar a próxima.
+        Entre 2018 e 2020, estudei Tecnologia da Informação no IFCE, no Ceará. Foi nas aulas de empreendedorismo que comecei a explorar mais
+        o meu lado de resolver problemas. O reflexo só veio adiante.
+      </p>
+      <p>
+        Em 2021, na Alldesk, em Fortaleza, cofundei a MIStech, um sistema de monitoria para call centers que nasceu no programa interno de
+        inovação e foi semifinalista do StartupCE em 2022. Foi meu primeiro trabalho com UX e produto. Aprendi ali a ouvir quem sofre com a tela
+        antes de desenhar a próxima.
       </p>
       <p>
         Depois fui para a MerX Carbon, desenhar ferramentas de geoprocessamento para o agro ao lado da engenharia. Na Contmatic, ouvi escritórios
@@ -56,9 +60,13 @@ function Story() {
   return (
     <>
       <p>
-        In 2021, in Fortaleza, I was answering customers at Alldesk. On the side I co-founded MIStech, a monitoring system for call centers that
-        came out of the company's internal innovation program and was a StartupCE semifinalist in 2022. That is where I learned to listen to the
-        people who struggle with a screen before drawing the next one.
+        From 2018 to 2020, I studied Information Technology at IFCE, a federal institute in Ceará, Brazil. It was in the entrepreneurship
+        classes that I started to explore my problem-solving side further. It only showed later on.
+      </p>
+      <p>
+        In 2021, at Alldesk, in Fortaleza, I co-founded MIStech, a monitoring system for call centers that came out of the company's internal
+        innovation program and was a StartupCE semifinalist in 2022. It was my first work in UX and product. That is where I learned to listen to
+        the people who struggle with a screen before drawing the next one.
       </p>
       <p>
         Then I went to MerX Carbon to design geoprocessing tools for agribusiness, side by side with engineering. At Contmatic, I listened to
@@ -97,7 +105,7 @@ export function SobrePage() {
       <div data-cena>
       <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{L('Sobre mim', 'About me')}</p>
       <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">
-        {L('Comecei do outro lado do balcão, no SAC. Foi ali que virei designer.', 'I started on the other side of the counter, in customer support. That is where I became a designer.')}
+        {L('Antes de desenhar telas, eu já gostava de resolver problemas.', 'Before I designed screens, I already liked solving problems.')}
       </h1>
       </div>
       <div data-cena className="mt-[clamp(40px,8vh,88px)] grid gap-x-4 gap-y-10 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
