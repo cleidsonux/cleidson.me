@@ -114,7 +114,7 @@ export function SiteNav({ inside }: { inside?: boolean }) {
   const menuId = inside ? 'pr-menu-topo' : 'pr-menu';
   return (
     <header ref={bar} className={inside ? 'pr-topo-nav' : 'pr-top fixed inset-x-0 top-0 z-50 bg-white'}>
-      <div className={`flex items-center justify-between gap-6 ${inside ? 'pr-topo-pad h-[88px]' : 'pr-wrap h-[72px]'}`}>
+      <div className={`flex items-center justify-between gap-6 ${inside ? 'pr-topo-pad h-[72px] lg:h-[88px]' : 'pr-wrap h-[72px]'}`}>
         <Link to="#top" replace className="flex min-h-11 items-center gap-2 whitespace-nowrap">
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
           <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>

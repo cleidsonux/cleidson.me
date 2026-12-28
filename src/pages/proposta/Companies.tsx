@@ -4,7 +4,7 @@ import { COMPANIES } from '../../site/content';
 import { after } from '../../site/reveal';
 
 /*
- * Empresas onde trabalhei: faixa infinita com as logos em preto e branco. A faixa tem duas metades iguais e
+ * Empresas onde trabalhei: faixa infinita na base do quadro preto do topo, com as logos em branco. A faixa tem duas metades iguais e
  * anda exatamente uma metade, então a emenda não aparece. Para com o mouse em cima ou no botão.
  */
 
@@ -51,8 +51,8 @@ export function Companies() {
   }, []);
 
   return (
-    <div data-cena className="pt-[clamp(32px,5vh,52px)]">
-      <div className="pr-wrap">
+    <div data-cena className="pb-[clamp(16px,3.2svh,36px)]">
+      <div className="pr-topo-pad">
         <div className="ln flex items-center justify-between pt-5">
           <h2 data-in="apoio" style={after(120)} className="pr-label text-[var(--ink-2)]">Empresas onde trabalhei</h2>
           <button type="button" aria-label={paused ? 'Continuar o carrossel de empresas' : 'Pausar o carrossel de empresas'} onClick={() => setPaused((v) => !v)} className="recs-pause brands-pause">

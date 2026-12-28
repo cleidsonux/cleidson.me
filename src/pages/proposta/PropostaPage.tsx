@@ -78,8 +78,8 @@ function MediaFrame({ media, className = '', eager, zoom, cover }: { media: Medi
 const QUICK = 'inline-flex min-h-8 min-w-11 items-center text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]';
 
 /**
- * Primeira tela: quadro preto, par do rodapé, com o menu e uma frase só (o que faço em branco, de onde venho em cinza).
- * Ele encolhe quando a página desce e cresce de volta quando sobe (.pr-topo em motion.css). As empresas vêm embaixo.
+ * Primeira tela: quadro preto da altura da janela, par do rodapé, com o menu, uma frase só (o que faço em branco, de
+ * onde venho em cinza) e as empresas. Ele encolhe quando a página desce e cresce de volta quando sobe (motion.css).
  */
 function Hero() {
   return (
@@ -90,13 +90,13 @@ function Hero() {
       <div data-cena className="pr-topo-pad pr-hero">
         <div>
         <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Product Designer · E-commerce · Marketplace · B2B · Agro</p>
-        <div data-in="leitura" className="pr-hero-text pr-display mt-6">
+        <div data-in="leitura" className="pr-hero-text pr-display mt-4 lg:mt-6">
           <h1 id="pr-h1">Decido as regras, os dados e os fluxos antes da tela, e acompanho o resultado em produção.</h1>{' '}
           <p>
             Mais de cinco anos em e‑commerce, marketplace, B2B e agro. Na Repassa, montei o design do zero. Hoje desenho produtos para o agronegócio na H2O Innovation.
           </p>
         </div>
-        <nav aria-label="Atalhos" data-in="texto" style={after(420)} className="mt-7 flex items-center gap-6 text-[15px]">
+        <nav aria-label="Atalhos" data-in="texto" style={after(420)} className="mt-5 flex items-center gap-6 text-[15px] lg:mt-7">
           <a href="#cases" className={QUICK}>Cases</a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer" className={QUICK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a>
           <a href={CV} target="_blank" rel="noreferrer" className={QUICK}>CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span></a>
@@ -104,9 +104,9 @@ function Hero() {
         </div>
         <HeroFilm />
       </div>
-      </div>
-      </div>
       <Companies />
+      </div>
+      </div>
     </section>
   );
 }
