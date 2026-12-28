@@ -4,6 +4,7 @@ import { Pause, Play } from '@phosphor-icons/react';
 import { testimonialsData } from '../../data/testimonials';
 import { SectionTitle } from '../../site/SectionTitle';
 import { after } from '../../site/reveal';
+import { L, LANG } from '../../i18n/lang';
 
 /*
  * Recomendações: uma por vez. O trecho ativo do stepper se enche no tempo de leitura do texto e, quando
@@ -31,7 +32,7 @@ export function Testimonials() {
   return (
     <section aria-labelledby="recomendacoes" className="pr-wrap pt-[clamp(80px,12vh,160px)]">
       <div className="pr-grid">
-        <SectionTitle id="recomendacoes" n={N} intro="Nas palavras de quem trabalhou comigo. Texto original do LinkedIn.">Recomendações</SectionTitle>
+        <SectionTitle id="recomendacoes" n={N} intro={L('Nas palavras de quem trabalhou comigo. Texto original do LinkedIn.', 'In the words of people who worked with me. Translated from LinkedIn.')}>{L('Recomendações', 'Recommendations')}</SectionTitle>
 
         <div data-cena className="mt-6 lg:col-span-2 lg:mt-0">
         <div
@@ -47,19 +48,19 @@ export function Testimonials() {
           }}
         >
           <div className="flex items-center gap-4">
-            <div role="group" aria-label="Escolher recomendação" className="recs-steps">
+            <div role="group" aria-label={L('Escolher recomendação', 'Choose a recommendation')} className="recs-steps">
               {LIST.map((t, i) => (
-                <button key={t.name} type="button" aria-label={`Recomendação ${i + 1} de ${N}: ${t.name}`} aria-pressed={i === step} onClick={() => setStep(i)}>
+                <button key={t.name} type="button" aria-label={`${L('Recomendação', 'Recommendation')} ${i + 1} ${L('de', 'of')} ${N}: ${t.name}`} aria-pressed={i === step} onClick={() => setStep(i)}>
                   <span data-done={i < step}>
                     {i === step && (
-                      <i style={{ '--time': `${readingTime(t.text.pt)}ms` } as CSSProperties} onAnimationEnd={() => move(1)} />
+                      <i style={{ '--time': `${readingTime(t.text[LANG])}ms` } as CSSProperties} onAnimationEnd={() => move(1)} />
                     )}
                   </span>
                 </button>
               ))}
             </div>
             {!still && (
-              <button type="button" aria-label={paused ? 'Continuar a passagem' : 'Pausar a passagem'} onClick={() => setPaused((v) => !v)} className="recs-pause">
+              <button type="button" aria-label={paused ? L('Continuar a passagem', 'Resume') : L('Pausar a passagem', 'Pause')} onClick={() => setPaused((v) => !v)} className="recs-pause">
                 {paused ? <Play aria-hidden weight="fill" /> : <Pause aria-hidden weight="fill" />}
               </button>
             )}
@@ -69,11 +70,11 @@ export function Testimonials() {
             {LIST.map((t, i) => (
               <li key={t.name} data-at={i === step ? 'now' : i < step ? 'before' : 'after'}>
                 <figure>
-                  <blockquote className={t.text.pt.length > 140 ? 'recs-long pr-display' : 'recs-short pr-pixel'}>{curly(t.text.pt)}</blockquote>
+                  <blockquote className={t.text[LANG].length > 140 ? 'recs-long pr-display' : 'recs-short pr-pixel'}>{curly(t.text[LANG])}</blockquote>
                   <figcaption className="mt-7">
                     <span className="block text-[16px] lg:text-[18px]">{t.name}</span>
                     <span className="mt-1 block text-[14px] text-[var(--muted)] lg:text-[15px]">
-                      {ROLE_EXTRA[t.name] ? `${t.role.pt} · ${ROLE_EXTRA[t.name]}` : t.role.pt}
+                      {ROLE_EXTRA[t.name] ? `${t.role[LANG]} · ${ROLE_EXTRA[t.name]}` : t.role[LANG]}
                     </span>
                   </figcaption>
                 </figure>

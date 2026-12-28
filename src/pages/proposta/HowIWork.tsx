@@ -2,6 +2,7 @@ import { ChatsCircle, PuzzlePiece, Stack, TreeStructure } from '@phosphor-icons/
 import { PRINCIPLES } from '../../site/content';
 import { SectionTitle } from '../../site/SectionTitle';
 import { after } from '../../site/reveal';
+import { L } from '../../i18n/lang';
 
 /* "Como trabalho": quatro princípios, cada um com um ícone preto, um título e uma frase. Os detalhes ficam nos cases. */
 
@@ -11,7 +12,7 @@ export function HowIWork() {
   return (
     <section aria-labelledby="como-trabalho" className="pr-wrap pt-[clamp(80px,12vh,160px)]">
       <div className="pr-grid">
-        <SectionTitle id="como-trabalho" n={PRINCIPLES.length} intro="Como eu trabalho, e onde cada princípio já foi posto à prova.">Como trabalho</SectionTitle>
+        <SectionTitle id="como-trabalho" n={PRINCIPLES.length} intro={L('Como eu trabalho, e onde cada princípio já foi posto à prova.', 'How I work, and where each principle has been put to the test.')}>{L('Como trabalho', 'How I work')}</SectionTitle>
         <ol data-cena className="mt-4 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:col-span-2 lg:mt-3 lg:gap-y-10">
           {PRINCIPLES.map((p, i) => {
             const Icon = ICONS[i];

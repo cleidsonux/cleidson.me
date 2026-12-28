@@ -4,6 +4,7 @@ import { StatGrid, Stat, ItemList, StepList, BarList, Closing } from '../../site
 import { WindowMockup } from '../../site/Mockups';
 import { PhoneTour } from '../../site/PhoneTour';
 import { useT } from '../../i18n/LangContext';
+import { L } from '../../i18n/lang';
 import { caseRepassaContent } from '../../data/caseRepassaContent';
 import { repassaTour } from '../../data/caseRepassaTour';
 
@@ -48,7 +49,7 @@ export function CaseRepassa() {
       </header>
 
       <div className="aspect-[4/3] md:aspect-[21/9] relative flex items-center justify-center mb-6 md:mb-20">
-        <img data-cover="/cases/repassa" src="/media/repassa_capa-recorte.png" alt="Sacola da Repassa com roupas coloridas" className="w-full h-full object-contain object-center md:object-left md:pl-[6%]" />
+        <img data-cover="/cases/repassa" src="/media/repassa_capa-recorte.png" alt={L('Sacola da Repassa com roupas coloridas', 'Repassa bag full of colorful clothes')} className="w-full h-full object-contain object-center md:object-left md:pl-[6%]" />
         <div className="absolute inset-0 hidden md:flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-emerald-700 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>
@@ -131,13 +132,13 @@ export function CaseRepassa() {
             <p>{c.s6P1}</p>
             <figure className="pt-3">
               <a href="/media/discovery.png" target="_blank" rel="noreferrer" className="mk-link mk-stage block p-4 sm:p-10">
-                <WindowMockup src="/media/discovery.png" alt="Fluxograma da pré-triagem" title="FigJam" ratio="16 / 10" position="76% 50%" />
+                <WindowMockup src="/media/discovery.png" alt={L('Fluxograma da pré-triagem', 'Pre-screening flowchart')} title="FigJam" ratio="16 / 10" position="76% 50%" />
               </a>
               <figcaption className="mt-3 text-[14px] leading-[1.5] text-[var(--ink-2)]">{c.s6Caption}</figcaption>
             </figure>
             <figure className="pt-6">
               <a href="/media/Repassa/painel-admin.jpg" target="_blank" rel="noreferrer" className="mk-link mk-stage block p-4 sm:p-10">
-                <WindowMockup src="/media/Repassa/painel-admin.jpg" alt="Painel admin da captação" title="Painel Admin" ratio="2880 / 1800" />
+                <WindowMockup src="/media/Repassa/painel-admin.jpg" alt={L('Painel admin da captação', 'Intake admin panel')} title={L('Painel admin', 'Admin panel')} ratio="2880 / 1800" />
               </a>
               <figcaption className="mt-3 text-[14px] leading-[1.5] text-[var(--ink-2)]">{c.s6DashCaption}</figcaption>
             </figure>

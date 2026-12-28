@@ -8,6 +8,8 @@ import { AnimationLab } from '../explorations/animations/AnimationLab';
 import { LAB_SLUG, labAnimations } from '../explorations/animations';
 import { SectionTitle } from '../site/SectionTitle';
 import { after } from '../site/reveal';
+import { NEW_TAB } from '../site/content';
+import { L } from '../i18n/lang';
 import '../site/lab.css';
 
 /*
@@ -25,25 +27,28 @@ function Index() {
   return (
     <div className="lb pr-wrap pt-[clamp(40px,8vh,88px)]">
       <header data-cena className="pb-[clamp(56px,9vh,104px)]">
-        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Laboratório</p>
-        <h1 data-in="leitura" className={`${H1} mt-6 max-w-[19ch]`}>Onde testo ideias, ferramentas e jeitos de trabalhar.</h1>
-        <p data-in="texto" style={after(220)} className={`${LEDE} mt-8`}>Projetos paralelos. Alguns viram parte do meu processo, outros só me ensinam algo.</p>
-        <nav aria-label="Nesta página" data-in="texto" style={after(320)} className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
-          <a href="#animacoes" className={QUICK}>Animações</a>
-          <a href="#artigos" className={QUICK}>Artigos</a>
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{L('Laboratório', 'Lab')}</p>
+        <h1 data-in="leitura" className={`${H1} mt-6 max-w-[19ch]`}>{L('Onde testo ideias, ferramentas e jeitos de trabalhar.', 'Where I try out ideas, tools and ways of working.')}</h1>
+        <p data-in="texto" style={after(220)} className={`${LEDE} mt-8`}>{L('Projetos paralelos. Alguns viram parte do meu processo, outros só me ensinam algo.', 'Side projects. Some become part of my process, others just teach me something.')}</p>
+        <nav aria-label={L('Nesta página', 'On this page')} data-in="texto" style={after(320)} className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
+          <a href="#animacoes" className={QUICK}>{L('Animações', 'Animations')}</a>
+          <a href="#artigos" className={QUICK}>{L('Artigos', 'Articles')}</a>
         </nav>
       </header>
 
       <section aria-labelledby="animacoes">
-        <SectionTitle id="animacoes" n={labAnimations.length}>Animações</SectionTitle>
+        <SectionTitle id="animacoes" n={labAnimations.length}>{L('Animações', 'Animations')}</SectionTitle>
         <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.5] tracking-[-0.01em] text-[var(--muted)]">
-          Movimentos que me chamaram atenção na web, desmontados quadro a quadro e reconstruídos com os meus ícones e textos.
+          {L(
+            'Movimentos que me chamaram atenção na web, desmontados quadro a quadro e reconstruídos com os meus ícones e textos.',
+            'Motion that caught my eye on the web, taken apart frame by frame and rebuilt with my own icons and copy.',
+          )}
         </p>
         <AnimationLab />
       </section>
 
       <section aria-labelledby="artigos" className="pr-grid pt-[clamp(80px,12vh,160px)]">
-        <SectionTitle id="artigos" n={articles.length}>Artigos</SectionTitle>
+        <SectionTitle id="artigos" n={articles.length}>{L('Artigos', 'Articles')}</SectionTitle>
         <ul className="mt-4 lg:col-span-2 lg:mt-0">
           {articles.map((a) => (
             <li key={a.slug} data-cena className="ln">
@@ -55,7 +60,7 @@ function Index() {
                   {a.title} {a.accent}
                 </h3>
                 <span className="mt-4 inline-flex items-center gap-2 text-[15px]">
-                  Ler o artigo <ArrowRight aria-hidden className="pr-arrow" />
+                  {L('Ler o artigo', 'Read the article')} <ArrowRight aria-hidden className="pr-arrow" />
                 </span>
               </Link>
             </li>
@@ -64,8 +69,8 @@ function Index() {
       </section>
 
       <p className="mt-[clamp(80px,12vh,160px)] text-[13px] leading-[1.5] text-[var(--muted)]">
-        Vídeos do site, editados. Praia: <Credit file="Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm">Nature video, HD - 4K</Credit> (CC BY 3.0). Cataratas:{' '}
-        <Credit file="Iguazu_Falls,_Garganta_del_Diablo.webm">Arian Zwegers</Credit> (CC BY 2.0) e{' '}
+        {L('Vídeos do site, editados. Praia:', 'Videos on this site, edited. Beach:')} <Credit file="Aerial_view_of_sand_beach._Top_view_sea_waves._Drone_footage.webm">Nature video, HD - 4K</Credit> (CC BY 3.0). {L('Cataratas:', 'Falls:')}{' '}
+        <Credit file="Iguazu_Falls,_Garganta_del_Diablo.webm">Arian Zwegers</Credit> (CC BY 2.0) {L('e', 'and')}{' '}
         <Credit file="Iguazu_Falls_(Cataratas_de_Iguasu)_in_Argentina.webm">redwing115</Credit> (CC BY 3.0).
       </p>
     </div>
@@ -76,7 +81,7 @@ function Index() {
 function Credit({ file, children }: { file: string; children: string }) {
   return (
     <a href={`https://commons.wikimedia.org/wiki/File:${file}`} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-      {children}<span className="sr-only"> (abre em nova aba)</span>
+      {children}<span className="sr-only">{NEW_TAB}</span>
     </a>
   );
 }
@@ -128,11 +133,11 @@ function Prompt({ step, title, text }: { step: string; title: string; text: stri
           {title}
         </h3>
         <button type="button" onClick={copy} className="-my-2.5 inline-flex min-h-11 shrink-0 items-center text-[14px] text-[var(--ink-2)] underline-offset-4 hover:text-[var(--ink)] hover:underline">
-          {copied ? 'Copiado' : 'Copiar'}<span className="sr-only"> o prompt {title}</span>
+          {copied ? L('Copiado', 'Copied') : L('Copiar', 'Copy')}<span className="sr-only"> {L('o prompt', 'the prompt')} {title}</span>
         </button>
       </div>
       <p className="mt-3 whitespace-pre-wrap text-[16px] leading-[1.55] tracking-[-0.01em] text-[var(--ink-2)]">{text}</p>
-      <span role="status" className="sr-only">{copied ? 'Prompt copiado' : ''}</span>
+      <span role="status" className="sr-only">{copied ? L('Prompt copiado', 'Prompt copied') : ''}</span>
     </div>
   );
 }
@@ -189,11 +194,11 @@ function ArticlePage({ article }: { article: Article }) {
           {article.title} <span className="pr-em">{article.accent}</span>
         </h1>
         <p data-in="texto" style={after(220)} className={`${LEDE} mt-8`}>{article.lede}</p>
-        <p data-in="texto" style={after(300)} className="pr-pixel mt-6 text-[15px] text-[var(--ink-2)]">{article.date} · {article.readMin} min de leitura</p>
+        <p data-in="texto" style={after(300)} className="pr-pixel mt-6 text-[15px] text-[var(--ink-2)]">{article.date} · {article.readMin} {L('min de leitura', 'min read')}</p>
       </header>
 
       <div className="grid gap-x-4 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
-        <nav aria-label="Neste artigo" style={{ '--n': ids.length, '--at': ids.indexOf(active) } as CSSProperties} className="lb-toc hidden text-[15px] leading-[1.4] lg:sticky lg:top-[104px] lg:block lg:self-start">
+        <nav aria-label={L('Neste artigo', 'In this article')} style={{ '--n': ids.length, '--at': ids.indexOf(active) } as CSSProperties} className="lb-toc hidden text-[15px] leading-[1.4] lg:sticky lg:top-[104px] lg:block lg:self-start">
           {article.sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>{s.title}</a>
           ))}
@@ -209,7 +214,7 @@ function ArticlePage({ article }: { article: Article }) {
                   if (block.type === 'learning') learning += 1;
                   return <BlockView key={i} block={block} index={learning} />;
                 })}
-                {rebuilt && <p className="mt-4 text-[14px] leading-[1.45] text-[var(--muted)]">Prompts reconstruídos a partir das etapas documentadas do projeto.</p>}
+                {rebuilt && <p className="mt-4 text-[14px] leading-[1.45] text-[var(--muted)]">{L('Prompts reconstruídos a partir das etapas documentadas do projeto.', 'Prompts reconstructed from the documented stages of the project.')}</p>}
               </section>
             );
           })}
@@ -217,7 +222,7 @@ function ArticlePage({ article }: { article: Article }) {
       </div>
 
       <Link to={`/exploracoes/${next.slug}`} data-cena className="ln pr-row mt-[clamp(80px,12vh,160px)] block pt-6">
-        <span className="pr-label text-[var(--ink-2)]">Próximo artigo</span>
+        <span className="pr-label text-[var(--ink-2)]">{L('Próximo artigo', 'Next article')}</span>
         <span className="pr-row-title pr-display mt-3 flex items-center gap-4 text-[clamp(1.75rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
           {name(next)} <ArrowRight aria-hidden className="pr-arrow text-[0.7em]" />
         </span>

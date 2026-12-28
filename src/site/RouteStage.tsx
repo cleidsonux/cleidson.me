@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom';
 import { useLocation, useNavigate, useNavigationType, type Location } from 'react-router-dom';
 import { calm, glide, jump, startScroll, topOf } from './scroll';
 import { settle, settleUntil, watchScenes } from './reveal';
+import { updateHead } from './seo';
+import { atHome, BASE } from '../i18n/lang';
 
 /*
  * Troca de páginas. A página abre a partir do que foi clicado (a foto do case vira a capa, data-cover) e, ao sair,
@@ -43,7 +45,7 @@ let opened = '';
  * e um link com #seção continua levando à seção.
  */
 function cleanHome() {
-  if (window.location.pathname === '/' && window.location.hash) history.replaceState(history.state, '', '/');
+  if (atHome() && window.location.hash) history.replaceState(history.state, '', BASE || '/');
 }
 
 function arrive(to: Location, from: string, back: boolean) {
@@ -69,11 +71,11 @@ export function RouteStage({ children }: { children: (location: Location) => Rea
   useEffect(() => {
     history.scrollRestoration = 'manual';
     // ao recarregar uma página interna, o navegador devolve a leitura ao mesmo ponto; a home recomeça do hero
-    const leave = () => { if (window.location.pathname !== '/') history.scrollRestoration = 'auto'; };
+    const leave = () => { if (!atHome()) history.scrollRestoration = 'auto'; };
     addEventListener('pagehide', leave);
     const stop = startScroll();
     const [load] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
-    const restart = window.location.pathname === '/' && load?.type === 'reload';
+    const restart = atHome() && load?.type === 'reload';
     const target = !restart && window.location.hash && document.getElementById(window.location.hash.slice(1));
     if (target) jump(topOf(target));
     cleanHome();
@@ -84,6 +86,7 @@ export function RouteStage({ children }: { children: (location: Location) => Rea
   }, []);
 
   useLayoutEffect(() => watchScenes(), [shown.pathname]);
+  useEffect(() => updateHead(shown.pathname), [shown.pathname]);
 
   // Âncoras comuns (href="#...") passam pelo mesmo deslize dos links do menu.
   useEffect(() => {
@@ -91,7 +94,7 @@ export function RouteStage({ children }: { children: (location: Location) => Rea
       const a = (e.target as Element).closest?.('a[href^="#"]:not(.pr-skip)');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      navigate({ hash: a.getAttribute('href')! }, { replace: window.location.pathname === '/' });
+      navigate({ hash: a.getAttribute('href')! }, { replace: atHome() });
     };
     document.addEventListener('click', click);
     return () => document.removeEventListener('click', click);

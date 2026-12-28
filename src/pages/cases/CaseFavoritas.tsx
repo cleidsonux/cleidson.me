@@ -3,6 +3,7 @@ import { CaseLayout } from './CaseLayout';
 import { StatGrid, Stat, ItemList, StepList, Closing } from '../../site/CaseCards';
 import { PhoneMockup, WindowMockup } from '../../site/Mockups';
 import { useT } from '../../i18n/LangContext';
+import { L } from '../../i18n/lang';
 import { caseFavoritasContent } from '../../data/caseFavoritasContent';
 
 export function CaseFavoritas() {
@@ -113,7 +114,7 @@ export function CaseFavoritas() {
               {['Desktop.png', 'Desktop2.png', 'Desktop3.png', 'Desktop4.png'].map((name, i) => (
                 <li key={name}>
                   <a href={`/media/Favoritas/${name}`} target="_blank" rel="noreferrer" className="mk-link mk-stage block p-4 sm:px-5 sm:py-8">
-                    <WindowMockup src={`/media/Favoritas/${name}`} alt={c.s4Screens[i]} title="Backoffice" ratio="1519 / 1023" />
+                    <WindowMockup src={`/media/Favoritas/${name}`} alt={c.s4Screens[i]} title={L('Backoffice', 'Back office')} ratio="1519 / 1023" />
                   </a>
                   <p className="mt-3 text-[14px] leading-[1.5] text-[var(--ink-2)]">{c.s4Screens[i]}</p>
                 </li>

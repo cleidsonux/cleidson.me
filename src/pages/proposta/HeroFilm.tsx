@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
+import { L } from '../../i18n/lang';
 
 /*
  * Filme pequeno e mudo da hero: cenas reais do dia a dia (praia, rua, trabalho, Cataratas, terra).
@@ -37,7 +38,10 @@ export function HeroFilm() {
       loop
       playsInline
       preload="metadata"
-      aria-label="Cenas do dia a dia: ondas chegando na praia, gente andando na rua, café servido ao lado do celular, as Cataratas do Iguaçu, mãos fechando uma caixa, escrevendo e plantando na terra."
+      aria-label={L(
+        'Cenas do dia a dia: ondas chegando na praia, gente andando na rua, café servido ao lado do celular, as Cataratas do Iguaçu, mãos fechando uma caixa, escrevendo e plantando na terra.',
+        'Everyday scenes: waves reaching the beach, people walking down the street, coffee served next to a phone, Iguazu Falls, hands closing a box, writing and planting in the soil.',
+      )}
       onClick={() => {
         const touch = matchMedia('(hover: none)').matches;
         if (touch) setColor((v) => !v);

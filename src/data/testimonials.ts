@@ -17,7 +17,7 @@ export const testimonialsData: TestimonialData[] = [
     image: 'https://media.licdn.com/dms/image/v2/D4D03AQGaFRgahLlTCw/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1715619585671?e=1780531200&v=beta&t=5dV7JXivENCO5_SewagkFVe38djU_R_2GrfWg6QG1Xk',
     text: {
       pt: '"Tive a oportunidade de trabalhar com o Clei no Repassa e posso afirmar que contribuiu para diversos produtos e frentes, deixando uma marca importante. Proativo, engajado e colaborativo, sempre em busca de elevar o nível de entrega. Uma das coisas que mais admiro é o seu entusiasmo quando o assunto é design e tecnologia."',
-      en: '"I had the opportunity to work with Clei at Repassa and I can say he contributed to many products and fronts, leaving an important mark. Proactive, engaged, and collaborative, always looking to raise the level of delivery. One of the things I most admire is his enthusiasm when it comes to design and technology."',
+      en: '"I had the opportunity to work with Clei at Repassa and I can say he contributed to several products and fronts, leaving an important mark. Proactive, engaged and collaborative, always looking to raise the bar on what we deliver. One of the things I most admire is his enthusiasm when it comes to design and technology."',
       es: '"Tuve la oportunidad de trabajar con Clei en Repassa y puedo afirmar que contribuyó a diversos productos y frentes, dejando una marca importante. Proactivo, comprometido y colaborativo, siempre buscando elevar el nivel de entrega. Una de las cosas que más admiro es su entusiasmo cuando se trata de diseño y tecnología."',
     },
     role: {
@@ -65,7 +65,7 @@ export const testimonialsData: TestimonialData[] = [
     image: 'https://media.licdn.com/dms/image/v2/D4D03AQEHRu4ZCqMDKQ/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1718796692349?e=1780531200&v=beta&t=jVqhOWWeUi3cgKqe5XRQROooTH-eSvbJqXpSDhbmZS4',
     text: {
       pt: '"Do Cleidson destaco parceria e comportamento. A maturidade para avaliar momento da empresa, viabilidade técnica e a curiosidade para criar caminhos de validação antes do deploy foram diferenciais da sua atuação no Repassa. Sua atuação foi essencial para criarmos um processo de desenvolvimento mais fluido e assertivo."',
-      en: '"From Cleidson I highlight partnership and behavior. The maturity to assess the company moment, technical feasibility, and the curiosity to create validation paths before deploy were differentials of his work at Repassa. His contribution was essential to building a more fluid and assertive development process."',
+      en: '"What I’d highlight about Cleidson is partnership and behavior. The maturity to read the company’s moment and what was technically feasible, and the curiosity to create ways to validate before deploy, set his work at Repassa apart. His work was essential for us to create a smoother, more assertive development process."',
       es: '"De Cleidson destaco la colaboración y el comportamiento. La madurez para evaluar el momento de la empresa, la viabilidad técnica y la curiosidad para crear caminos de validación antes del deploy fueron diferenciales en su actuación en Repassa. Su trabajo fue esencial para construir un proceso de desarrollo más fluido y asertivo."',
     },
     role: {
@@ -113,7 +113,7 @@ export const testimonialsData: TestimonialData[] = [
     image: 'https://media.licdn.com/dms/image/v2/D4D03AQHJc5xqJWiyPg/profile-displayphoto-shrink_100_100/B4DZZuTibWGsAY-/0/1745607338220?e=1780531200&v=beta&t=kFF4oKvo2hsdty5VkeP8G_6VVQZq9EONn4zUL9oVEZ4',
     text: {
       pt: '"O Cleidson é aquele tipo de Product Designer completo: atento aos detalhes e, ao mesmo tempo, profundamente conectado às pessoas. Combina domínio técnico admirável com a habilidade de criar pontes, seja com o time, stakeholders ou clientes."',
-      en: '"Cleidson is the kind of complete Product Designer: attentive to details and, at the same time, deeply connected to people. He combines admirable technical mastery with the ability to build bridges — with the team, stakeholders, or clients."',
+      en: '"Cleidson is the kind of complete Product Designer: attentive to details and, at the same time, deeply connected to people. He combines admirable technical mastery with the ability to build bridges, whether with the team, stakeholders or clients."',
       es: '"Cleidson es ese tipo de Product Designer completo: atento a los detalles y, al mismo tiempo, profundamente conectado con las personas. Combina un dominio técnico admirable con la habilidad de crear puentes — con el equipo, los stakeholders o los clientes."',
     },
     role: {

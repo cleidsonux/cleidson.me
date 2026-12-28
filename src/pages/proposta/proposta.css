@@ -252,3 +252,9 @@ html:has(.pr-root) { scroll-padding-top: 88px; }
   .aw-track { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
   .aw-card { flex-basis: calc((100% - 24px) / 3); }
 }
+
+/* troca de idioma: o atual em destaque, o outro é o link */
+.pr-lang { display: inline-flex; align-items: center; gap: 2px; }
+.pr-lang > * { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 6px; }
+.pr-lang > a { opacity: 0.6; text-underline-offset: 4px; transition: opacity 0.2s ease; }
+.pr-lang > a:hover, .pr-lang > a:focus-visible { opacity: 1; text-decoration: underline; }

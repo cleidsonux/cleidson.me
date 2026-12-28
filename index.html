@@ -3,17 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cleidson Franklin | Product Designer</title>
-    <meta name="description" content="Product Designer em e-commerce, marketplace, B2B e agro. Decido regras, dados e fluxos antes da tela e acompanho o resultado em produção." />
-    <meta name="keywords" content="Product Design, UX Design, Design System, Figma, AI, NoCode, Cleidson Franklin" />
+    <script>
+      /* Idioma de quem chega: sem /en no endereço, quem não usa o navegador em português vai para a versão em inglês.
+         A escolha feita no menu vale mais que o navegador; buscadores e prévias de link veem os dois idiomas. */
+      (function () {
+        var l = location, saved = null;
+        if (!/^\/en(\/|$)/.test(l.pathname) && !/bot|crawl|spider|slurp|preview|externalhit|embed|lighthouse/i.test(navigator.userAgent)) {
+          try { saved = localStorage.getItem('portfolio-lang'); } catch (e) { /* sem armazenamento */ }
+          var inside = document.referrer.indexOf(l.origin + '/') === 0;
+          if (saved ? saved === 'en' : !inside && !/^pt/i.test(navigator.language || 'pt'))
+            l.replace('/en' + (l.pathname === '/' ? '' : l.pathname) + l.search + l.hash);
+        }
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.motion = 'on';
+      })();
+    </script>
+    <!--seo-->
+    <title>Cleidson Franklin · Product Designer</title>
+    <!--/seo-->
     <meta name="author" content="Cleidson Franklin" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Cleidson Franklin" />
-    <meta property="og:title" content="Cleidson Franklin | Product Designer" />
-    <meta property="og:description" content="Product Designer em e-commerce, marketplace, B2B e agro. Decido regras, dados e fluxos antes da tela e acompanho o resultado em produção." />
-    <meta property="og:url" content="https://www.cleidson.me/" />
+    <meta name="theme-color" content="#ffffff" />
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230f172a%22/><text y=%2250%%22 x=%2250%%22 dy=%22.35em%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2250%22>CF</text></svg>" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

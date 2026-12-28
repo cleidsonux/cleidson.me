@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MotionConfig, useInView } from 'motion/react';
 import { ArrowRight } from '@phosphor-icons/react';
@@ -14,7 +14,8 @@ import { SiteNav, SiteFooter } from '../../site/SiteChrome';
 import { Figure } from '../../site/Figure';
 import { SectionTitle } from '../../site/SectionTitle';
 import { after } from '../../site/reveal';
-import { WORK, LINKEDIN, CV, type Media } from '../../site/content';
+import { WORK, LINKEDIN, CV, CV_NAME, IN_DRIVE, NEW_TAB, type Media } from '../../site/content';
+import { L } from '../../i18n/lang';
 
 /**
  * Proposta de home no esquema do apparicio.com (Apparicio Jr.), com o conteúdo do portfólio.
@@ -89,17 +90,20 @@ function Hero() {
       <SiteNav inside />
       <div data-cena className="pr-topo-pad pr-hero">
         <div>
-        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Product Designer · E-commerce · Marketplace · B2B · Agro</p>
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{L('Product Designer · E-commerce · Marketplace · B2B · Agro', 'Product Designer · E-commerce · Marketplace · B2B · Agribusiness')}</p>
         <div data-in="leitura" className="pr-hero-text pr-display mt-4 lg:mt-6">
-          <h1 id="pr-h1">Decido as regras, os dados e os fluxos antes da tela, e acompanho o resultado em produção.</h1>{' '}
+          <h1 id="pr-h1">{L('Decido as regras, os dados e os fluxos antes da tela, e acompanho o resultado em produção.', 'I decide the rules, the data and the flows before the screen, and follow the results in production.')}</h1>{' '}
           <p>
-            Mais de cinco anos em e‑commerce, marketplace, B2B e agro. Na Repassa, montei o design do zero. Hoje desenho produtos para o agronegócio na H2O Innovation.
+            {L(
+              'Mais de cinco anos em e‑commerce, marketplace, B2B e agro. Na Repassa, montei o design do zero. Hoje desenho produtos para o agronegócio na H2O Innovation.',
+              'More than five years in e‑commerce, marketplaces, B2B and agribusiness. At Repassa, I set up the design practice from scratch. Today I design products for agribusiness at H2O Innovation.',
+            )}
           </p>
         </div>
-        <nav aria-label="Atalhos" data-in="texto" style={after(420)} className="mt-5 flex items-center gap-6 text-[15px] lg:mt-7">
-          <a href="#cases" className={QUICK}>Cases</a>
-          <a href={LINKEDIN} target="_blank" rel="noreferrer" className={QUICK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a>
-          <a href={CV} target="_blank" rel="noreferrer" className={QUICK}>CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span></a>
+        <nav aria-label={L('Atalhos', 'Shortcuts')} data-in="texto" style={after(420)} className="mt-5 flex items-center gap-6 text-[15px] lg:mt-7">
+          <a href="#cases" className={QUICK}>{L('Cases', 'Work')}</a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer" className={QUICK}>LinkedIn<span className="sr-only">{NEW_TAB}</span></a>
+          <a href={CV} target="_blank" rel="noreferrer" className={QUICK}>{CV_NAME}<span className="sr-only">{IN_DRIVE}</span></a>
         </nav>
         </div>
         <HeroFilm />
@@ -113,10 +117,10 @@ function Hero() {
 
 /* ------------------------------------------------------------------- work */
 
-export function Work() {
+export function Work({ page }: { page?: boolean }) {
   return (
     <section aria-labelledby="cases" className="pr-wrap pt-[clamp(64px,10vh,120px)]">
-      <SectionTitle id="cases" n={WORK.length}>Cases selecionados</SectionTitle>
+      <SectionTitle id="cases" n={WORK.length} page={page}>{L('Cases selecionados', 'Selected work')}</SectionTitle>
       <ol className="mt-10">
         {WORK.map((w) => (
           <li key={w.to} data-cena className="ln pr-row pb-12 pt-7 lg:pb-14">
@@ -135,7 +139,7 @@ export function Work() {
                 </h3>
                 {'note' in w && w.note && <p className="mt-3 text-[15px] leading-[1.45] text-[var(--ink-2)]">{w.note}</p>}
                 <span aria-hidden className="pr-pixel mt-6 inline-flex items-center gap-2 text-[12px] uppercase">
-                  Ler o case <ArrowRight className="pr-arrow" />
+                  {L('Ler o case', 'Read the case')} <ArrowRight className="pr-arrow" />
                 </span>
               </div>
               <p data-in="texto" style={after(210)} className="lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start">
@@ -166,20 +170,24 @@ function About() {
   return (
     <section aria-labelledby="sobre" className={`pr-wrap ${SECTION_PAD}`}>
       <div className="pr-grid">
-        <SectionTitle id="sobre">Sobre</SectionTitle>
+        <SectionTitle id="sobre">{L('Sobre', 'About')}</SectionTitle>
         <div data-cena className="lg:col-span-2">
           <div className="grid gap-6 md:grid-cols-[minmax(0,323fr)_minmax(0,501fr)] md:gap-4">
             <Portrait />
             <div data-in="texto" style={after(160)} className="space-y-5 text-[18px] leading-[1.45] tracking-[-0.02em] lg:text-[20px]">
               <p>
-                Comecei do outro lado do balcão, no SAC. Cofundei uma ferramenta de monitoria para call centers e foi ali que virei
-                designer: ouvindo quem sofre com a tela antes de desenhar a próxima.
+                {L(
+                  'Comecei do outro lado do balcão, no SAC. Cofundei uma ferramenta de monitoria para call centers e foi ali que virei designer: ouvindo quem sofre com a tela antes de desenhar a próxima.',
+                  'I started on the other side of the counter, in customer support. I co-founded a monitoring tool for call centers, and that is where I became a designer: listening to the people who struggle with a screen before drawing the next one.',
+                )}
               </p>
               <p className="text-[var(--muted)]">
-                Hoje moro em Foz do Iguaçu. Gosto do trabalho que acontece antes da tela, de defender decisão com dado e de usar IA no
-                processo de verdade: este site foi feito com agentes que eu mesmo montei.
+                {L(
+                  'Hoje moro em Foz do Iguaçu. Gosto do trabalho que acontece antes da tela, de defender decisão com dado e de usar IA no processo de verdade: este site foi feito com agentes que eu mesmo montei.',
+                  'I live in Foz do Iguaçu, in the south of Brazil. I like the work that happens before the screen, defending decisions with data and really using AI in my process: this site was made with agents I built myself.',
+                )}
               </p>
-              <div className="pt-3"><Link to="/sobre" className="ab-btn">Ler a história completa <ArrowRight aria-hidden /></Link></div>
+              <div className="pt-3"><Link to="/sobre" className="ab-btn">{L('Ler a história completa', 'Read the full story')} <ArrowRight aria-hidden /></Link></div>
             </div>
           </div>
         </div>
@@ -191,18 +199,10 @@ function About() {
 /* -------------------------------------------------------------------- page */
 
 export function PropostaPage() {
-  useEffect(() => {
-    const prev = document.title;
-    document.title = 'Cleidson Franklin · Product Designer';
-    return () => {
-      document.title = prev;
-    };
-  }, []);
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="pr-root min-h-screen">
-        <a href="#cases" className="pr-skip">Pular para os cases</a>
+        <a href="#cases" className="pr-skip">{L('Pular para os cases', 'Skip to my work')}</a>
         <SiteNav />
         <main>
           <Hero />

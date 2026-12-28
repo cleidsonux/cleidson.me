@@ -5,6 +5,7 @@ import { AWARDS } from '../../site/content';
 import { useTrack } from '../../site/useTrack';
 import { SectionTitle } from '../../site/SectionTitle';
 import { after } from '../../site/reveal';
+import { L } from '../../i18n/lang';
 
 /*
  * Reconhecimentos: um cartão com medalha para cada um, em carrossel de rolagem nativa (setas, dedo, trackpad e teclado).
@@ -67,13 +68,13 @@ export function Awards() {
     <section aria-labelledby="reconhecimentos" className="pr-wrap pt-[clamp(80px,12vh,160px)]">
       <div className="pr-grid">
         <div className="flex items-end justify-between gap-6 lg:flex-col lg:items-start">
-          <SectionTitle id="reconhecimentos" n={AWARDS.length} intro="Hackathons e programas de inovação.">Reconhecimentos</SectionTitle>
+          <SectionTitle id="reconhecimentos" n={AWARDS.length} intro={L('Hackathons e programas de inovação.', 'Hackathons and innovation programs.')}>{L('Reconhecimentos', 'Awards')}</SectionTitle>
           <div className="hidden shrink-0 gap-2 sm:flex">
-            <button type="button" className="aw-arrow" aria-label="Reconhecimentos anteriores" aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
-            <button type="button" className="aw-arrow" aria-label="Próximos reconhecimentos" aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
+            <button type="button" className="aw-arrow" aria-label={L('Reconhecimentos anteriores', 'Previous awards')} aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
+            <button type="button" className="aw-arrow" aria-label={L('Próximos reconhecimentos', 'Next awards')} aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
           </div>
         </div>
-        <ul ref={track} data-cena tabIndex={0} aria-label="Reconhecimentos, role para o lado" className="aw-track mt-4 lg:col-span-2 lg:mt-0">
+        <ul ref={track} data-cena tabIndex={0} aria-label={L('Reconhecimentos, role para o lado', 'Awards, scroll sideways')} className="aw-track mt-4 lg:col-span-2 lg:mt-0">
           {AWARDS.map((a, i) => <Card key={a.event} award={a} i={i} />)}
         </ul>
       </div>

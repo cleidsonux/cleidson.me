@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { FigmaLogo, NotionLogo, SlackLogo, GithubLogo, FramerLogo, type IconProps } from '@phosphor-icons/react';
+import { L } from '../../i18n/lang';
 
 /**
  * "Ferramentas soltas" — app icons drop into the card when it scrolls into view,
@@ -305,13 +306,13 @@ function DropField() {
 
   const px = P.iconSize * (size > 0 ? size / LOGICAL_W : 1);
   return (
-    <div ref={rootRef} role="group" aria-label="Ferramentas. Clique num ícone para arremessar, ou arraste e solte." className="absolute inset-0">
+    <div ref={rootRef} role="group" aria-label={L('Ferramentas. Clique num ícone para arremessar, ou arraste e solte.', 'Tools. Click an icon to toss it, or drag and drop.')} className="absolute inset-0">
       {ICONS.map(({ id, name, Icon, bg, fg }) => (
         <button
           key={id}
           type="button"
           data-icon={id}
-          aria-label={`Arremessar ${name}. Arraste para mover.`}
+          aria-label={`${L('Arremessar', 'Toss')} ${name}. ${L('Arraste para mover.', 'Drag to move.')}`}
           ref={(el) => {
             btnRefs.current[id] = el;
           }}
@@ -332,8 +333,8 @@ function DropField() {
 }
 
 export function ToolDrop({
-  title = 'Meu kit de ferramentas',
-  text = 'Figma, Notion, Framer e o resto da caixa. Clique para arremessar ou arraste.',
+  title = L('Meu kit de ferramentas', 'My toolkit'),
+  text = L('Figma, Notion, Framer e o resto da caixa. Clique para arremessar ou arraste.', 'Figma, Notion, Framer and the rest of the box. Click to toss, or drag.'),
 }: {
   title?: string;
   text?: string;

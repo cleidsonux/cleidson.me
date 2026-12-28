@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * Editorial section header shared by every section:
+ * Título das páginas de seção (Time de IA, Mentoria, Recomendações):
  * mono eyebrow → large sans title with an optional serif-italic accent → lede.
  */
 export function SectionHeader({
@@ -31,7 +31,7 @@ export function SectionHeader({
           {label}
         </span>
       </div>
-      <h2
+      <h1
         className={`${size === 'compact' ? 'text-4xl md:text-5xl' : 'text-4xl md:text-6xl'} font-semibold tracking-tight leading-[1.02] text-balance ${
           dark ? 'text-white' : 'text-slate-900'
         }`}
@@ -45,7 +45,7 @@ export function SectionHeader({
             </span>
           </>
         )}
-      </h2>
+      </h1>
       {description && (
         <p className={`${size === 'compact' ? 'mt-4' : 'mt-6'} text-base md:text-lg leading-relaxed max-w-xl ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
           {description}

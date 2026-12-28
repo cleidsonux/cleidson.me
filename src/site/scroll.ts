@@ -7,7 +7,8 @@ import Lenis from 'lenis';
 
 let lenis: Lenis | null = null;
 
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Movimento reduzido. Na geração do HTML não há navegador, e nada se move. */
+export const calm = () => typeof matchMedia === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function startScroll() {
   if (calm() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};

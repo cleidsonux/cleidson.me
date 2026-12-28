@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { after } from '../../site/reveal';
 import { useT } from '../../i18n/LangContext';
+import { NEW_TAB } from '../../site/content';
 import { labAnimations, type LabAnimation } from './index';
 
 /** Pontilhado da tela de captura. */
@@ -38,7 +39,7 @@ function Piece({ item }: { item: LabAnimation }) {
         {source && (
           <a href={source.url} target="_blank" rel="noreferrer" className={LINK}>
             {t('lab.source')}: {source.label}
-            <span className="sr-only"> (abre em nova aba)</span>
+            <span className="sr-only">{NEW_TAB}</span>
             <ArrowUpRight aria-hidden />
           </a>
         )}

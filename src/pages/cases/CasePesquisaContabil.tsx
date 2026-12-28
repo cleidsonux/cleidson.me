@@ -2,6 +2,7 @@ import { Student, Users, ChatDots, ChartLine, Lightbulb, Warning } from '@phosph
 import { CaseLayout } from './CaseLayout';
 import { ItemList, StepList } from '../../site/CaseCards';
 import { useT } from '../../i18n/LangContext';
+import { L } from '../../i18n/lang';
 import { casePesquisaContent } from '../../data/casePesquisaContent';
 
 export function CasePesquisaContabil() {
@@ -24,7 +25,7 @@ export function CasePesquisaContabil() {
       </header>
 
       <div data-cover="/cases/pesquisa-contabil" className="pr-capa aspect-[4/3] md:aspect-[21/9] bg-gradient-to-br from-violet-950 via-slate-900 to-violet-950 rounded-[2rem] overflow-hidden border border-stone-300/60 relative flex items-center justify-center shadow-xl shadow-stone-900/10 mb-6 md:mb-20">
-        <img src="/media/proposta/contmatic-escritorio.jpg" alt="Equipe de contabilidade trabalhando com notebooks e plantas impressas numa mesa de escritório" className="w-full h-full object-cover object-[50%_30%]" />
+        <img src="/media/proposta/contmatic-escritorio.jpg" alt={L('Equipe de contabilidade trabalhando com notebooks e plantas impressas numa mesa de escritório', 'Accounting team working with laptops and printed plans at an office table')} className="w-full h-full object-cover object-[50%_30%]" />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, transparent 55%, rgba(15,23,42,0.55) 100%)' }} />
         <div className="absolute inset-0 hidden md:flex flex-col items-end justify-end p-10">
           <div className="text-right">
@@ -71,7 +72,7 @@ export function CasePesquisaContabil() {
                 <blockquote className="mt-5 border-l-2 border-[var(--ink)] pl-5 text-[var(--ink)]">{t.quote}</blockquote>
                 <p className="mt-5 text-[14px] leading-[1.55] text-[var(--ink-2)]">{t.tags.join(' · ')}</p>
                 <p className="mt-4 text-[14px] leading-[1.55] text-[var(--ink-2)]">
-                  <strong className="font-medium text-[var(--ink)]">{lang === 'pt' ? 'Recomendação:' : lang === 'en' ? 'Recommendation:' : 'Recomendación:'}</strong> {t.rec}
+                  <strong className="font-medium text-[var(--ink)]">{L('Recomendação:', 'Recommendation:')}</strong> {t.rec}
                 </p>
               </article>
             ))}

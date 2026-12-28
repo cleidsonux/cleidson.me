@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { X } from '@phosphor-icons/react';
 import { MotionConfig } from 'motion/react';
 import { SiteFooter } from './SiteChrome';
+import { L } from '../i18n/lang';
 import './site.css';
 import './exit.css';
 
@@ -38,7 +39,7 @@ function Exit() {
   const to = exitTo(useLocation().pathname);
   return (
     <Link to={to} state={{ back: true }} className="pr-exit" data-reading={reading}>
-      <X aria-hidden className="shrink-0" /> <span className="pr-exit-label">Sair</span><span className="sr-only">, voltar para {to === '/exploracoes' ? 'o Laboratório' : 'a página inicial'}</span>
+      <X aria-hidden className="shrink-0" /> <span className="pr-exit-label">{L('Sair', 'Close')}</span><span className="sr-only">{to === '/exploracoes' ? L(', voltar para o Laboratório', ', back to the Lab') : L(', voltar para a página inicial', ', back to the home page')}</span>
     </Link>
   );
 }
@@ -48,14 +49,11 @@ function Exit() {
  * com fundo branco e a tipografia da home. As páginas antigas entram em .site-legacy, que
  * troca a paleta (verde, âmbar, violeta, papel) pela da home sem reescrever cada página.
  */
-export function SiteShell({ children, title }: { children: ReactNode; title?: string }) {
-  useEffect(() => {
-    document.title = title ? `${title} · Cleidson Franklin` : 'Cleidson Franklin · Product Designer';
-  }, [title]);
+export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="pr-root site-legacy min-h-screen">
-        <a href="#conteudo" className="pr-skip">Pular para o conteúdo</a>
+        <a href="#conteudo" className="pr-skip">{L('Pular para o conteúdo', 'Skip to content')}</a>
         <Exit />
         <main id="conteudo" className="pt-10">
           {children}

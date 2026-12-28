@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from '@phosphor-icons/react';
 import { COMPANIES } from '../../site/content';
 import { after } from '../../site/reveal';
+import { L } from '../../i18n/lang';
 
 /*
  * Empresas onde trabalhei: faixa infinita na base do quadro preto do topo, com as logos em branco. A faixa tem duas metades iguais e
@@ -54,8 +55,8 @@ export function Companies() {
     <div data-cena className="pb-[clamp(16px,3.2svh,36px)]">
       <div className="pr-topo-pad">
         <div className="ln flex items-center justify-between pt-5">
-          <h2 data-in="apoio" style={after(120)} className="pr-label text-[var(--ink-2)]">Empresas onde trabalhei</h2>
-          <button type="button" aria-label={paused ? 'Continuar o carrossel de empresas' : 'Pausar o carrossel de empresas'} onClick={() => setPaused((v) => !v)} className="recs-pause brands-pause">
+          <h2 data-in="apoio" style={after(120)} className="pr-label text-[var(--ink-2)]">{L('Empresas onde trabalhei', 'Where I’ve worked')}</h2>
+          <button type="button" aria-label={paused ? L('Continuar o carrossel de empresas', 'Resume the company carousel') : L('Pausar o carrossel de empresas', 'Pause the company carousel')} onClick={() => setPaused((v) => !v)} className="recs-pause brands-pause">
             {paused ? <Play aria-hidden weight="fill" /> : <Pause aria-hidden weight="fill" />}
           </button>
         </div>

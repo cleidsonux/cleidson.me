@@ -1,3 +1,15 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|media/|fonts/).*)", "destination": "/index.html" }]
+  "buildCommand": "npm run build",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/(proposta|nova|ideia|habilidades|processo)", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/lab/:slug", "destination": "/app.html" },
+    { "source": "/en/lab/:slug", "destination": "/app.html" },
+    { "source": "/contato", "destination": "/app.html" },
+    { "source": "/en/contato", "destination": "/app.html" },
+    { "source": "/exploracoes/animacoes", "destination": "/app.html" },
+    { "source": "/en/exploracoes/animacoes", "destination": "/app.html" }
+  ]
 }

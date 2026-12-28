@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/translations';
+import { L } from '../i18n/lang';
 
 /**
  * Repertoire shown at the end of "Fora da tela".
@@ -39,17 +40,17 @@ export type Game = {
 
 export const books: Book[] = [
   {
-    title: 'O Estranho Caso do Yoda de Origami',
+    title: L('O Estranho Caso do Yoda de Origami', 'The Strange Case of Origami Yoda'),
     author: 'Tom Angleberger',
     cover: 'https://m.media-amazon.com/images/I/61A7zGJOtlL._SL1000_.jpg',
     note: {
       pt: 'Às vezes o melhor conselho vem do lugar mais improvável, até de um dedo de papel dobrado.',
-      en: 'Sometimes the best advice comes from the most unlikely place — even a folded paper finger puppet.',
+      en: 'Sometimes the best advice comes from the most unlikely place, even a folded paper finger puppet.',
       es: 'A veces el mejor consejo viene del lugar más improbable — incluso de un títere de papel doblado.',
     },
   },
   {
-    title: 'A Cabana',
+    title: L('A Cabana', 'The Shack'),
     author: 'William P. Young',
     cover: 'https://m.media-amazon.com/images/I/91SS5VRSl7L._SL1000_.jpg',
     note: {
@@ -59,7 +60,7 @@ export const books: Book[] = [
     },
   },
   {
-    title: 'Articulando Decisões de Design',
+    title: L('Articulando Decisões de Design', 'Articulating Design Decisions'),
     author: 'Tom Greever',
     cover: 'https://m.media-amazon.com/images/I/81JK6eRUJ4L._SL1000_.jpg',
     note: {
@@ -69,7 +70,7 @@ export const books: Book[] = [
     },
   },
   {
-    title: 'Pesquisa Qualitativa do Início ao Fim',
+    title: L('Pesquisa Qualitativa do Início ao Fim', 'Qualitative Research from Start to Finish'),
     author: 'Robert K. Yin',
     cover: 'https://m.media-amazon.com/images/I/918OSRsSPcL._SL1000_.jpg',
     note: {
@@ -79,12 +80,12 @@ export const books: Book[] = [
     },
   },
   {
-    title: 'A Startup Enxuta',
+    title: L('A Startup Enxuta', 'The Lean Startup'),
     author: 'Eric Ries',
     cover: 'https://m.media-amazon.com/images/I/71YL9YiqeuL._SL1000_.jpg',
     note: {
       pt: 'Construir, medir, aprender, e aprender o mais rápido possível.',
-      en: 'Build, measure, learn — and learn as fast as possible.',
+      en: 'Build, measure, learn, and learn as fast as possible.',
       es: 'Construir, medir, aprender — y aprender lo más rápido posible.',
     },
   },
@@ -153,7 +154,7 @@ export const games: Game[] = [
     coverPosition: 'left center', // the image shows FireRed and LeafGreen side by side
     note: {
       pt: 'Uma coleção com objetivo claro e progresso visível segura por horas, a semente do passaporte do Fozguide.',
-      en: 'A collection with a clear goal and visible progress holds you for hours — the seed of Fozguide’s passport.',
+      en: 'A collection with a clear goal and visible progress holds you for hours. It was the seed of Fozguide’s passport.',
       es: 'Una colección con un objetivo claro y progreso visible atrapa por horas — la semilla del pasaporte de Fozguide.',
     },
   },

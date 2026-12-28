@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import { IntegrationsLens } from './IntegrationsLens';
 import { AuroraLiquify, AuroraFooterFrame } from './AuroraLiquify';
 import { ToolDrop } from './ToolDrop';
+import { L } from '../../i18n/lang';
 
 /**
  * Animation lab — motion found on the web, rebuilt in this codebase.
@@ -29,7 +30,7 @@ export const LAB_SLUG = 'animacoes';
 export const labAnimations: LabAnimation[] = [
   {
     slug: 'tool-drop',
-    title: 'Ferramentas soltas',
+    title: L('Ferramentas soltas', 'Loose tools'),
     source: { label: 'flora.so', url: 'https://flora.so/' },
     date: 'nov 2026',
     trigger: 'scroll',
@@ -38,7 +39,7 @@ export const labAnimations: LabAnimation[] = [
   },
   {
     slug: 'aurora-liquify',
-    title: 'Aurora líquida',
+    title: L('Aurora líquida', 'Liquid aurora'),
     source: { label: 'wonder.design', url: 'https://wonder.design/' },
     date: 'nov 2026',
     trigger: 'hover',
@@ -48,7 +49,7 @@ export const labAnimations: LabAnimation[] = [
   },
   {
     slug: 'integrations-lens',
-    title: 'Lente de integrações',
+    title: L('Lente de integrações', 'Integrations lens'),
     source: { label: 'ramp.com', url: 'https://ramp.com/' },
     date: 'nov 2026',
     trigger: 'hover',

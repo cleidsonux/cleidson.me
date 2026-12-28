@@ -6,6 +6,7 @@ import { albums, books, games } from '../data/repertoire';
 import { useTrack } from '../site/useTrack';
 import { SectionTitle } from '../site/SectionTitle';
 import { after } from '../site/reveal';
+import { L, LANG } from '../i18n/lang';
 
 /*
  * "Fora da tela": o dia em carrossel; livros, músicas e jogos em linhas, no mesmo grid da home e do Sobre.
@@ -36,19 +37,19 @@ function Day() {
   return (
     <section aria-labelledby="um-dia">
       <div className="flex items-end justify-between gap-6">
-        <SectionTitle id="um-dia" n={dayMoments.length}>Um dia</SectionTitle>
+        <SectionTitle id="um-dia" n={dayMoments.length}>{L('Um dia', 'A day')}</SectionTitle>
         <div className="hidden shrink-0 gap-2 sm:flex">
-          <button type="button" className="aw-arrow" aria-label="Momentos anteriores" aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
-          <button type="button" className="aw-arrow" aria-label="Próximos momentos" aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
+          <button type="button" className="aw-arrow" aria-label={L('Momentos anteriores', 'Previous moments')} aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
+          <button type="button" className="aw-arrow" aria-label={L('Próximos momentos', 'Next moments')} aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
         </div>
       </div>
-      <ul ref={track} data-cena tabIndex={0} aria-label="Momentos do dia, role para o lado" className="aw-track mt-8">
+      <ul ref={track} data-cena tabIndex={0} aria-label={L('Momentos do dia, role para o lado', 'Moments of the day, scroll sideways')} className="aw-track mt-8">
         {dayMoments.map((m, i) => (
           <li key={m.image} data-in="cartao" style={after([0, 80, 145, 195][i] ?? 195)} className="ft-day ft-item">
-            <div className="overflow-clip rounded-[12px]"><Pic side src={m.image} alt={m.alt.pt} className="aspect-[4/5] w-full" /></div>
+            <div className="overflow-clip rounded-[12px]"><Pic side src={m.image} alt={m.alt[LANG]} className="aspect-[4/5] w-full" /></div>
             <p className="pr-pixel mt-4 text-[13px] text-[var(--ink-2)]">{m.time}</p>
-            <h3 className="mt-1 text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{m.title.pt.replace(/\.$/, '')}</h3>
-            <p className={`mt-2 ${MUTED}`}>{m.text.pt}</p>
+            <h3 className="mt-1 text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{m.title[LANG].replace(/\.$/, '')}</h3>
+            <p className={`mt-2 ${MUTED}`}>{m.text[LANG]}</p>
           </li>
         ))}
       </ul>
@@ -67,7 +68,7 @@ function Books() {
           <div data-in="texto" style={after(70)}>
             <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{b.title}</h3>
             <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{b.author}</p>
-            <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{b.note.pt}</p>
+            <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{b.note[LANG]}</p>
           </div>
         </li>
       ))}
@@ -130,7 +131,7 @@ function Songs() {
                 <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--muted)]">{[a.album, a.year].filter(Boolean).join(', ')}</p>
               </div>
               <span className="pr-pixel hidden text-[13px] text-[var(--ink-2)] sm:block">{time(a.duration)}</span>
-              <button type="button" className="ft-play" aria-label={`${on ? 'Pausar' : 'Ouvir prévia de'} ${a.title}`} onClick={() => toggle(i)}>
+              <button type="button" className="ft-play" aria-label={`${on ? L('Pausar', 'Pause') : L('Ouvir prévia de', 'Play a preview of')} ${a.title}`} onClick={() => toggle(i)}>
                 {on ? <Pause aria-hidden weight="fill" /> : <Play aria-hidden weight="fill" />}
               </button>
               {on && <span aria-hidden className="absolute inset-x-0 top-[-1px] h-px origin-left bg-[var(--ink)]" style={{ transform: `scaleX(${progress})` }} />}
@@ -138,7 +139,7 @@ function Songs() {
           );
         })}
       </ul>
-      <p className="border-t border-[var(--line)] pt-4 text-[14px] text-[var(--muted)]">Prévias de 30 segundos, do iTunes.</p>
+      <p className="border-t border-[var(--line)] pt-4 text-[14px] text-[var(--muted)]">{L('Prévias de 30 segundos, do iTunes.', '30-second previews from iTunes.')}</p>
     </>
   );
 }
@@ -152,7 +153,7 @@ function Games() {
           <div data-in="texto" style={after(70)}>
             <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{g.title}</h3>
             <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{[g.platform, g.year].filter(Boolean).join(', ')}</p>
-            <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{g.note.pt}</p>
+            <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{g.note[LANG]}</p>
           </div>
         </li>
       ))}
@@ -164,22 +165,25 @@ export function OffScreen() {
   return (
     <div className="pr-wrap pt-[clamp(40px,8vh,88px)]">
       <header data-cena className="pb-[clamp(56px,9vh,104px)]">
-        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Fora da tela</p>
-        <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">Quem eu sou quando fecho o Figma.</h1>
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{L('Fora da tela', 'Off screen')}</p>
+        <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">{L('Quem eu sou quando fecho o Figma.', 'Who I am when Figma is closed.')}</h1>
         <p data-in="texto" style={after(220)} className="mt-8 max-w-[56ch] text-[18px] leading-[1.45] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">
-          Um dia comum, os livros que me formaram, as músicas que tocam enquanto desenho e os jogos que me ensinaram sobre interação.
+          {L(
+            'Um dia comum, os livros que me formaram, as músicas que tocam enquanto desenho e os jogos que me ensinaram sobre interação.',
+            'An ordinary day, the books that shaped me, the songs that play while I design and the games that taught me about interaction.',
+          )}
         </p>
-        <nav aria-label="Nesta página" data-in="texto" style={after(320)} className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
-          <a href="#um-dia" className={QUICK}>Um dia</a>
-          <a href="#livros" className={QUICK}>Livros</a>
-          <a href="#musicas" className={QUICK}>Músicas</a>
-          <a href="#jogos" className={QUICK}>Jogos</a>
+        <nav aria-label={L('Nesta página', 'On this page')} data-in="texto" style={after(320)} className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
+          <a href="#um-dia" className={QUICK}>{L('Um dia', 'A day')}</a>
+          <a href="#livros" className={QUICK}>{L('Livros', 'Books')}</a>
+          <a href="#musicas" className={QUICK}>{L('Músicas', 'Songs')}</a>
+          <a href="#jogos" className={QUICK}>{L('Jogos', 'Games')}</a>
         </nav>
       </header>
       <Day />
-      <Section id="livros" title="Livros" n={books.length}><Books /></Section>
-      <Section id="musicas" title="Músicas" n={albums.length}><Songs /></Section>
-      <Section id="jogos" title="Jogos" n={games.length}><Games /></Section>
+      <Section id="livros" title={L('Livros', 'Books')} n={books.length}><Books /></Section>
+      <Section id="musicas" title={L('Músicas', 'Songs')} n={albums.length}><Songs /></Section>
+      <Section id="jogos" title={L('Jogos', 'Games')} n={games.length}><Games /></Section>
     </div>
   );
 }

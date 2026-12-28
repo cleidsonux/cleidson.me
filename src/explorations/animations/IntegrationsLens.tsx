@@ -40,6 +40,7 @@ import {
   Kanban,
   type IconProps,
 } from '@phosphor-icons/react';
+import { L } from '../../i18n/lang';
 
 /**
  * "Integrations lens" — a honeycomb of tool icons seen through a fisheye lens.
@@ -313,8 +314,8 @@ function LensCanvas({ hovered }: { hovered: boolean }) {
 }
 
 export function IntegrationsLens({
-  title = 'Ferramentas',
-  hushed = 'que uso no dia a dia',
+  title = L('Ferramentas', 'Tools'),
+  hushed = L('que uso no dia a dia', 'I use every day'),
   className = '',
 }: {
   title?: string;

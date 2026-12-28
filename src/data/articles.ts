@@ -1,5 +1,5 @@
 /**
- * Exploration articles (long-form, Portuguese).
+ * Exploration articles (long-form, Portuguese). The English version is in articles.en.ts.
  *
  * Content describes ideas and learnings only — never data from real projects
  * the tools were used on.
@@ -7,6 +7,9 @@
  * `draft: true` on a prompt marks it as reconstructed from the project's
  * documented steps, to be replaced with the original prompt.
  */
+
+import { L } from '../i18n/lang';
+import { articlesEn } from './articles.en';
 
 export type Block =
   | { type: 'p'; text: string }
@@ -23,18 +26,21 @@ export type Article = {
   title: string;
   accent: string;
   lede: string;
+  /** Descrição curta para buscadores. */
+  seo: string;
   date: string;
   readMin: number;
   tags: string[];
   sections: ArticleSection[];
 };
 
-export const articles: Article[] = [
+const articlesPt: Article[] = [
   {
     slug: 'ux-board',
     title: 'UX Board:',
     accent: 'construindo minha própria ferramenta de discovery com IA.',
     lede: 'Personas no FigJam, glossário em planilha, insights em documentos soltos. Em vez de procurar mais uma ferramenta, construí a minha, conversando com IA, sem escrever o código na mão. Aqui estão o processo, os prompts e o que aprendi.',
+    seo: 'Como construí, conversando com IA, uma ferramenta local que junta personas, glossário, pesquisas e jornadas. Com os prompts e o que aprendi.',
     date: 'Nov 2026',
     readMin: 7,
     tags: ['Discovery', 'IA', 'Ferramentas', 'Figma'],
@@ -206,6 +212,7 @@ export const articles: Article[] = [
     title: 'Avaliação de portfólio:',
     accent: 'uma skill de IA que lê meu trabalho como quem contrata.',
     lede: 'Pedir feedback de portfólio costuma render "ficou lindo". Eu queria o contrário: saber onde o recrutador desiste e que dúvida o hiring manager fica sem resposta. Então escrevi uma skill para o Claude que avalia portfólios de Product Design com rubrica, evidência e veredito, e testei no meu próprio site.',
+    seo: 'Uma skill para o Claude que avalia portfólios de Product Design com rubrica, evidência e veredito. Como funciona, os testes e o que achou no meu site.',
     date: 'Nov 2026',
     readMin: 6,
     tags: ['IA', 'Carreira', 'Rubrica', 'Claude'],
@@ -313,3 +320,5 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+export const articles = L(articlesPt, articlesEn);

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Portrait } from './Portrait';
 import { after } from '../../site/reveal';
+import { L } from '../../i18n/lang';
 
 /*
  * Página "Sobre mim": a história contada em texto corrido; a home fica só com o resumo.
@@ -12,50 +13,97 @@ const A = ({ to, children }: { to: string; children: ReactNode }) => (
   <Link to={to} className="underline decoration-1 underline-offset-4 hover:decoration-2">{children}</Link>
 );
 
+function Historia() {
+  return (
+    <>
+      <p>
+        Em 2021, em Fortaleza, eu atendia clientes na Alldesk. Em paralelo, cofundei a MIStech, um sistema de monitoria para call centers que
+        nasceu no programa interno de inovação e foi semifinalista do StartupCE em 2022. Aprendi ali a ouvir quem sofre com a tela antes de
+        desenhar a próxima.
+      </p>
+      <p>
+        Depois fui para a MerX Carbon, desenhar ferramentas de geoprocessamento para o agro ao lado da engenharia. Na Contmatic, ouvi escritórios
+        de contabilidade e descobri que a dor mais citada não era a mais cara. <A to="/cases/pesquisa-contabil">Essa pesquisa</A> mudou a
+        prioridade do time.
+      </p>
+      <p>
+        Na Repassa, do Grupo Renner, montei o design do zero. Liderei <A to="/cases/repassa">a reabertura de uma captação</A> parada havia cinco
+        meses, com NoCode e IA, sem esperar a esteira de engenharia. Contratei a designer do time e, depois que ela saiu, cuidei de três squads
+        sozinho.
+      </p>
+      <p>
+        Passei pela Caixa Econômica Federal, em produtos digitais bancários, e hoje desenho produtos para o agronegócio na H2O Innovation, no
+        Brasil e no Paraguai.
+      </p>
+      <p>
+        Gosto do trabalho que acontece antes da tela: fechar as regras, entender os dados, defender uma decisão. Uso IA no processo de verdade,
+        com <A to="/time-de-ia">agentes que eu mesmo montei</A>. Também acompanho designers em transição de carreira, em{' '}
+        <A to="/mentoria">mentorias individuais</A>.
+      </p>
+      <p>
+        Moro em Foz do Iguaçu e criei o <A to="/cases/fozguide">Fozguide</A>, um guia gratuito da tríplice fronteira, em três idiomas, que
+        funciona sem internet.
+      </p>
+      <p>
+        Quando <A to="/fora-da-tela">fecho o Figma</A>, cozinho, cuido das plantas e faço pizza napolitana sem pressa. No fim de semana, tenho as
+        Cataratas aqui do lado.
+      </p>
+    </>
+  );
+}
+
+function Story() {
+  return (
+    <>
+      <p>
+        In 2021, in Fortaleza, I was answering customers at Alldesk. On the side I co-founded MIStech, a monitoring system for call centers that
+        came out of the company's internal innovation program and was a StartupCE semifinalist in 2022. That is where I learned to listen to the
+        people who struggle with a screen before drawing the next one.
+      </p>
+      <p>
+        Then I went to MerX Carbon to design geoprocessing tools for agribusiness, side by side with engineering. At Contmatic, I listened to
+        accounting firms and found out that the most-mentioned pain wasn't the costliest. <A to="/cases/pesquisa-contabil">That research</A>{' '}
+        changed the team's priority.
+      </p>
+      <p>
+        At Repassa, part of Grupo Renner, I set up the design practice from scratch. I led <A to="/cases/repassa">the reopening of an item intake</A> that had
+        been closed for five months, with NoCode and AI, without waiting for engineering. I hired the team's designer and, after she left, looked
+        after three squads on my own.
+      </p>
+      <p>
+        I worked on digital banking products at Caixa Econômica Federal, and today I design products for agribusiness at H2O Innovation, in Brazil
+        and Paraguay.
+      </p>
+      <p>
+        I like the work that happens before the screen: settling the rules, understanding the data, defending a decision. I really use AI in my
+        process, with <A to="/time-de-ia">agents I built myself</A>. I also support designers going through a career change, in{' '}
+        <A to="/mentoria">one-on-one mentoring</A>.
+      </p>
+      <p>
+        I live in Foz do Iguaçu and created <A to="/cases/fozguide">Fozguide</A>, a free guide to the Triple Frontier, in three languages, that
+        works without internet.
+      </p>
+      <p>
+        When I <A to="/fora-da-tela">close Figma</A>, I cook, look after the plants and make Neapolitan pizza without any rush. On weekends, the
+        Iguazu Falls are right next door.
+      </p>
+    </>
+  );
+}
+
 export function SobrePage() {
   return (
     <article className="pr-wrap pt-[clamp(40px,8vh,88px)]">
       <div data-cena>
-      <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Sobre mim</p>
+      <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{L('Sobre mim', 'About me')}</p>
       <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">
-        Comecei do outro lado do balcão, no SAC. Foi ali que virei designer.
+        {L('Comecei do outro lado do balcão, no SAC. Foi ali que virei designer.', 'I started on the other side of the counter, in customer support. That is where I became a designer.')}
       </h1>
       </div>
       <div data-cena className="mt-[clamp(40px,8vh,88px)] grid gap-x-4 gap-y-10 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
         <div className="max-w-[420px] lg:sticky lg:top-[104px] lg:self-start"><Portrait eager /></div>
         <div data-in="texto" style={after(160)} className="max-w-[60ch] space-y-6 text-[18px] leading-[1.55] tracking-[-0.015em] lg:text-[20px]">
-          <p>
-            Em 2021, em Fortaleza, eu atendia clientes na Alldesk. Em paralelo, cofundei a MIStech, um sistema de monitoria para call centers que
-            nasceu no programa interno de inovação e foi semifinalista do StartupCE em 2022. Aprendi ali a ouvir quem sofre com a tela antes de
-            desenhar a próxima.
-          </p>
-          <p>
-            Depois fui para a MerX Carbon, desenhar ferramentas de geoprocessamento para o agro ao lado da engenharia. Na Contmatic, ouvi escritórios
-            de contabilidade e descobri que a dor mais citada não era a mais cara. <A to="/cases/pesquisa-contabil">Essa pesquisa</A> mudou a
-            prioridade do time.
-          </p>
-          <p>
-            Na Repassa, do Grupo Renner, montei o design do zero. Liderei <A to="/cases/repassa">a reabertura de uma captação</A> parada havia cinco
-            meses, com NoCode e IA, sem esperar a esteira de engenharia. Contratei a designer do time e, depois que ela saiu, cuidei de três squads
-            sozinho.
-          </p>
-          <p>
-            Passei pela Caixa Econômica Federal, em produtos digitais bancários, e hoje desenho produtos para o agronegócio na H2O Innovation, no
-            Brasil e no Paraguai.
-          </p>
-          <p>
-            Gosto do trabalho que acontece antes da tela: fechar as regras, entender os dados, defender uma decisão. Uso IA no processo de verdade,
-            com <A to="/time-de-ia">agentes que eu mesmo montei</A>. Também acompanho designers em transição de carreira, em{' '}
-            <A to="/mentoria">mentorias individuais</A>.
-          </p>
-          <p>
-            Moro em Foz do Iguaçu e criei o <A to="/cases/fozguide">Fozguide</A>, um guia gratuito da tríplice fronteira, em três idiomas, que
-            funciona sem internet.
-          </p>
-          <p>
-            Quando <A to="/fora-da-tela">fecho o Figma</A>, cozinho, cuido das plantas e faço pizza napolitana sem pressa. No fim de semana, tenho as
-            Cataratas aqui do lado.
-          </p>
+          {L(<Historia />, <Story />)}
         </div>
       </div>
     </article>

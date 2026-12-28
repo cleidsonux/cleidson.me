@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { useT } from '../../i18n/LangContext';
+import { L } from '../../i18n/lang';
 
 export type CaseSlug = 'fozguide' | 'repassa' | 'fidelidade' | 'favoritas' | 'pesquisa-contabil';
 
@@ -24,7 +25,7 @@ export function CaseLayout({ children, current }: { children: ReactNode; current
       <article className="animate-hero">{children}</article>
 
       {/* de um case para o outro, como as linhas da lista de cases da home */}
-      <nav aria-label="Outros cases" className="mt-24 grid grid-cols-1 border-t border-[var(--line)] sm:grid-cols-2">
+      <nav aria-label={L('Outros cases', 'Other cases')} className="mt-24 grid grid-cols-1 border-t border-[var(--line)] sm:grid-cols-2">
         {prev ? (
           <Link to={prev.path} className="group flex flex-col gap-3 border-b border-[var(--line)] py-8 sm:border-b-0 sm:pr-8">
             <span className="pr-pixel flex items-center gap-2 text-[12px] uppercase text-[var(--muted)]">

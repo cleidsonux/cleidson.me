@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/translations';
+import { L } from '../i18n/lang';
 
 export type DayMoment = {
   time: string;
@@ -19,7 +20,7 @@ export const dayMoments: DayMoment[] = [
     title: { pt: 'Fluxos antes de telas.', en: 'Flows before screens.', es: 'Flujos antes que pantallas.' },
     text: {
       pt: 'O dia começa com café e um fluxo aberto. Antes de qualquer interface, caixas, setas e regras até o problema fazer sentido para todo mundo.',
-      en: 'The day starts with coffee and a flow open. Before any interface, boxes, arrows and rules until the problem makes sense to everyone.',
+      en: 'The day starts with coffee and a flow open. Before any interface come boxes, arrows and rules, until the problem makes sense to everyone.',
       es: 'El día empieza con café y un flujo abierto. Antes de cualquier interfaz, cajas, flechas y reglas hasta que el problema tenga sentido para todos.',
     },
   },
@@ -41,7 +42,7 @@ export const dayMoments: DayMoment[] = [
     title: { pt: 'Cozinhar para desligar.', en: 'Cooking to switch off.', es: 'Cocinar para desconectar.' },
     text: {
       pt: 'Cortar, temperar, esperar. Cozinhar é o jeito mais rápido de tirar a cabeça da tela, e muitas ideias aparecem aqui.',
-      en: 'Chop, season, wait. Cooking is the fastest way to get my head off the screen — and plenty of ideas show up here.',
+      en: 'Chop, season, wait. Cooking is the fastest way to get my head off the screen, and plenty of ideas show up here.',
       es: 'Cortar, sazonar, esperar. Cocinar es la forma más rápida de sacar la cabeza de la pantalla — y muchas ideas aparecen aquí.',
     },
   },
@@ -74,18 +75,18 @@ export const dayMoments: DayMoment[] = [
     title: { pt: 'Pizza napolitana, sem pressa.', en: 'Neapolitan pizza, no rush.', es: 'Pizza napolitana, sin prisa.' },
     text: {
       pt: 'Massa de longa fermentação, poucos ingredientes e bem escolhidos. No fundo, é o mesmo princípio de um bom produto.',
-      en: 'Long-fermented dough, few and well-chosen ingredients. Deep down, the same principle as a good product.',
+      en: 'Long-fermented dough, few ingredients, all well chosen. Deep down, it’s the same principle as a good product.',
       es: 'Masa de larga fermentación, pocos ingredientes y bien elegidos. En el fondo, el mismo principio de un buen producto.',
     },
   },
   {
-    time: 'Sáb',
+    time: L('Sáb', 'Sat'),
     image: img('rapaz-cataratas-iguacu-sueter-preto-gorro-verde'),
     alt: { pt: 'Rapaz de gorro verde diante das Cataratas do Iguaçu', en: 'Young man in a green beanie at Iguazu Falls', es: 'Joven con gorro verde frente a las Cataratas del Iguazú' },
     title: { pt: 'As Cataratas, aqui do lado.', en: 'The Falls, right next door.', es: 'Las Cataratas, aquí al lado.' },
     text: {
       pt: 'Morar no Paraná tem disso: no fim de semana, uma das maravilhas do mundo fica a poucos minutos. Bom lembrete de escala.',
-      en: 'Living in Paraná has this: on weekends, one of the wonders of the world is minutes away. A good reminder of scale.',
+      en: 'One perk of living in Paraná: on weekends, one of the wonders of the world is minutes away. A good reminder of scale.',
       es: 'Vivir en Paraná tiene esto: el fin de semana, una de las maravillas del mundo queda a pocos minutos. Buen recordatorio de escala.',
     },
   },

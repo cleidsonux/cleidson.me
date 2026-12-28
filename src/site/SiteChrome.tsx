@@ -1,13 +1,33 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ArrowUp, List, X } from '@phosphor-icons/react';
-import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV } from './content';
+import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV, CV_NAME, IN_DRIVE, NEW_TAB } from './content';
+import { L, LANG, pathIn, rememberLang } from '../i18n/lang';
 import '../pages/proposta/proposta.css';
 
 /* Menu da home e rodapé do site (o rodapé aparece em todas as páginas). */
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const SECTION_PAD = 'pt-[clamp(80px,12vh,160px)]';
+
+/** Troca de idioma: leva para esta mesma página no outro idioma e guarda a escolha. */
+function LangSwitch({ names, className = '' }: { names: [string, string]; className?: string }) {
+  const { pathname } = useLocation();
+  const other = LANG === 'pt' ? 'en' : 'pt';
+  return (
+    <span className={`pr-lang ${className}`}>
+      {(['pt', 'en'] as const).map((code, i) =>
+        code === LANG ? (
+          <span key={code} aria-hidden>{names[i]}</span>
+        ) : (
+          <a key={code} href={pathIn(other, pathname)} hrefLang={other === 'pt' ? 'pt-BR' : 'en'} lang={other === 'pt' ? 'pt-BR' : 'en'} onClick={() => rememberLang(other)}>
+            {names[i]}<span className="sr-only">{other === 'pt' ? ', ver esta página em português' : ', view this page in English'}</span>
+          </a>
+        ),
+      )}
+    </span>
+  );
+}
 
 /** Seções observadas para o destaque da nav. */
 function useActiveSection() {
@@ -109,7 +129,7 @@ export function SiteNav({ inside }: { inside?: boolean }) {
     if (list.current) size.observe(list.current);
     return () => size.disconnect();
   }, [active]);
-  const items = [...SECTIONS, { id: 'sobre', label: 'Sobre', n: undefined as number | undefined }, { id: 'contato', label: 'Contato', n: undefined as number | undefined }];
+  const items = [...SECTIONS, { id: 'sobre', label: L('Sobre', 'About'), n: undefined as number | undefined }, { id: 'contato', label: L('Contato', 'Contact'), n: undefined as number | undefined }];
   const gap = inside ? 'gap-[clamp(6px,calc(10.6vw-128px),40px)]' : 'gap-[clamp(10px,calc(10.6vw-104px),64px)]';
   const menuId = inside ? 'pr-menu-topo' : 'pr-menu';
   return (
@@ -119,7 +139,7 @@ export function SiteNav({ inside }: { inside?: boolean }) {
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
           <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
         </Link>
-        <nav aria-label="Seções" className="relative hidden xl:block">
+        <nav aria-label={L('Seções', 'Sections')} className="relative hidden xl:block">
           <ul ref={list} className={`flex items-center ${gap}`}>
             {items.map((s) => (
               <li key={s.id}>
@@ -140,7 +160,7 @@ export function SiteNav({ inside }: { inside?: boolean }) {
             ))}
             <li>
               <a href={CV} target="_blank" rel="noreferrer" className="pr-navlink pr-pixel">
-                CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span> <ArrowUpRight aria-hidden className="ml-1" />
+                {CV_NAME}<span className="sr-only">{IN_DRIVE}</span> <ArrowUpRight aria-hidden className="ml-1" />
               </a>
             </li>
           </ul>
@@ -157,6 +177,9 @@ export function SiteNav({ inside }: { inside?: boolean }) {
             </ul>
           </div>
         </nav>
+        <div className="flex items-center gap-5">
+        {/* no celular não cabe ao lado do nome: a troca fica dentro do menu */}
+        <LangSwitch names={['PT', 'EN']} className="pr-pixel text-[14px] uppercase max-sm:!hidden" />
         <button
           ref={btn}
           type="button"
@@ -167,9 +190,10 @@ export function SiteNav({ inside }: { inside?: boolean }) {
         >
           {open ? <X aria-hidden /> : <List aria-hidden />} Menu
         </button>
+        </div>
       </div>
       {open && (
-        <nav ref={menu} id={menuId} aria-label="Seções" className={`pr-gaveta ${inside ? 'pr-topo-pad' : 'pr-wrap'} border-t border-[var(--line)] pb-4 xl:hidden`}>
+        <nav ref={menu} id={menuId} aria-label={L('Seções', 'Sections')} className={`pr-gaveta ${inside ? 'pr-topo-pad' : 'pr-wrap'} border-t border-[var(--line)] pb-4 xl:hidden`}>
           <ul>
             {items.map((s) => (
               <li key={s.id} className="border-b border-[var(--line)]">
@@ -185,8 +209,11 @@ export function SiteNav({ inside }: { inside?: boolean }) {
             ))}
             <li>
               <a href={CV} target="_blank" rel="noreferrer" className="pr-pixel flex min-h-12 items-center text-[16px] uppercase">
-                CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span> <ArrowUpRight aria-hidden className="ml-1" />
+                {CV_NAME}<span className="sr-only">{IN_DRIVE}</span> <ArrowUpRight aria-hidden className="ml-1" />
               </a>
+            </li>
+            <li className="border-t border-[var(--line)] sm:hidden">
+              <LangSwitch names={['Português', 'English']} className="pr-pixel -ml-1.5 min-h-12 text-[16px] uppercase" />
             </li>
           </ul>
         </nav>
@@ -213,9 +240,9 @@ export function SiteFooter() {
       <div className="pr-foot">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,4vw,64px)] pb-10 pt-[clamp(48px,7vw,112px)]">
           <p id="contato" className="pr-pixel max-w-[22ch] scroll-mt-[160px] text-balance text-[clamp(1.35rem,2.25vw,2rem)] leading-[1.2] tracking-[-0.025em]">
-            Para vagas, projetos ou mentoria, fale comigo.
+            {L('Para vagas, projetos ou mentoria, fale comigo.', 'For roles, projects or mentoring, talk to me.')}
           </p>
-          <a href={`mailto:${EMAIL}`} className="mt-6 block transition-colors hover:text-white/60" aria-label={`Enviar e-mail para ${EMAIL}`}>
+          <a href={`mailto:${EMAIL}`} className="mt-6 block transition-colors hover:text-white/60" aria-label={`${L('Enviar e-mail para', 'Send an email to')} ${EMAIL}`}>
             <svg aria-hidden viewBox="0 0 1000 96" className="block w-full">
               <text
                 x="0"
@@ -232,25 +259,25 @@ export function SiteFooter() {
 
           <div className="mt-[clamp(40px,5.5vw,88px)] grid gap-8 border-t border-white/25 pt-4 sm:grid-cols-3">
             <div>
-              <p className="pr-label text-white/60">E-mail</p>
+              <p className="pr-label text-white/60">{L('E-mail', 'Email')}</p>
               <p className="mt-3 select-all break-all text-[18px] lg:text-[20px]">{EMAIL}</p>
               <button type="button" onClick={copy} className="pr-label mt-2 inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
-                {copied ? 'Copiado' : 'Copiar e-mail'}
+                {copied ? L('Copiado', 'Copied') : L('Copiar e-mail', 'Copy email')}
               </button>
               <span role="status" className="sr-only">
-                {copied ? 'E-mail copiado' : ''}
+                {copied ? L('E-mail copiado', 'Email copied') : ''}
               </span>
             </div>
             <div>
-              <p className="pr-label text-white/60">Páginas</p>
+              <p className="pr-label text-white/60">{L('Páginas', 'Pages')}</p>
               <ul className="mt-3 space-y-1 text-[18px] lg:text-[20px]">
                 {[
-                  ['/cases', 'Todos os cases'],
-                  ['/sobre', 'Sobre mim'],
-                  ['/time-de-ia', 'Meu time de IA'],
-                  ['/mentoria', 'Mentoria'],
-                  ['/exploracoes', 'Laboratório'],
-                  ['/fora-da-tela', 'Fora da tela'],
+                  ['/cases', L('Todos os cases', 'All cases')],
+                  ['/sobre', L('Sobre mim', 'About me')],
+                  ['/time-de-ia', L('Meu time de IA', 'My AI team')],
+                  ['/mentoria', L('Mentoria', 'Mentoring')],
+                  ['/exploracoes', L('Laboratório', 'Lab')],
+                  ['/fora-da-tela', L('Fora da tela', 'Off screen')],
                 ].map(([to, label]) => (
                   <li key={label}>
                     <Link to={to} className={FOOT_LINK}>{label}</Link>
@@ -259,13 +286,13 @@ export function SiteFooter() {
               </ul>
             </div>
             <div>
-              <p className="pr-label text-white/60">Me encontre</p>
+              <p className="pr-label text-white/60">{L('Me encontre', 'Find me')}</p>
               <ul className="mt-3 space-y-1 text-[18px] lg:text-[20px]">
-                <li><a href={LINKEDIN} target="_blank" rel="noreferrer" className={FOOT_LINK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a></li>
-                <li><a href={GITHUB} target="_blank" rel="noreferrer" className={FOOT_LINK}>GitHub<span className="sr-only"> (abre em nova aba)</span></a></li>
+                <li><a href={LINKEDIN} target="_blank" rel="noreferrer" className={FOOT_LINK}>LinkedIn<span className="sr-only">{NEW_TAB}</span></a></li>
+                <li><a href={GITHUB} target="_blank" rel="noreferrer" className={FOOT_LINK}>GitHub<span className="sr-only">{NEW_TAB}</span></a></li>
                 <li>
                   <a href={CV} target="_blank" rel="noreferrer" className={`${FOOT_LINK} gap-2`}>
-                    CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span> <ArrowUpRight aria-hidden />
+                    {CV_NAME}<span className="sr-only">{IN_DRIVE}</span> <ArrowUpRight aria-hidden />
                   </a>
                 </li>
               </ul>
@@ -274,9 +301,12 @@ export function SiteFooter() {
 
           <div className="mt-[clamp(40px,5vw,72px)] flex flex-col gap-3 text-[13px] sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 · Cleidson Franklin · Product Designer</p>
-            <a href="#top" className="pr-label inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-1 transition-colors hover:text-white/60">
-              Voltar ao topo <ArrowUp aria-hidden />
-            </a>
+            <div className="flex items-center justify-between gap-8">
+              <LangSwitch names={['Português', 'English']} />
+              <a href="#top" className="pr-label inline-flex min-h-11 shrink-0 whitespace-nowrap items-center gap-1 transition-colors hover:text-white/60">
+                {L('Voltar ao topo', 'Back to top')} <ArrowUp aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
       </div>

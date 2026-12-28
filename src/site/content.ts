@@ -1,5 +1,6 @@
 /* Conteúdo e links compartilhados entre a home e as outras páginas do site. */
 import { testimonialsData } from '../data/testimonials';
+import { L } from '../i18n/lang';
 
 export type Shot = { src: string; phone?: boolean };
 export type Media = { bg: string; shots: Shot[]; cover?: boolean; center?: boolean; contain?: boolean; pos?: string };
@@ -31,41 +32,41 @@ export const MEDIA = {
 export const WORK = [
   {
     company: 'Repassa · Grupo Renner',
-    flag: 'Resultado medido',
-    tag: 'NoCode + IA',
-    title: 'Uma captação parada há 5 meses, reaberta sem esperar a esteira de engenharia.',
-    note: 'Liderei a reabertura com marketing, comercial e diretoria.',
+    flag: L('Resultado medido', 'Measured result'),
+    tag: L('NoCode + IA', 'NoCode + AI'),
+    title: L('Uma captação parada há 5 meses, reaberta sem esperar a esteira de engenharia.', 'Item intake had been closed for 5 months. I reopened it without waiting for engineering.'),
+    note: L('Liderei a reabertura com marketing, comercial e diretoria.', 'I led the reopening with marketing, sales and leadership.'),
     figure: '47% → 74%',
-    legend: 'aprovação na triagem · ticket médio ≈\u00a0R$\u00a075\u00a0→\u00a0150',
+    legend: L('aprovação na triagem · ticket médio ≈\u00a0R$\u00a075\u00a0→\u00a0150', 'screening approval · average item price ≈\u00a0R$\u00a075\u00a0→\u00a0150'),
     to: '/cases/repassa',
     media: MEDIA.capaRepassa,
   },
   {
     company: 'Repassa · Grupo Renner',
     tag: 'Favoritas & Influencers',
-    title: 'Defini com a engenharia a regra de 1 plano por vendedor no programa de influencers, antes de desenhar a primeira tela.',
-    figure: 'Recorde',
-    legend: 'de vendas em nov/25; 2 influencers zeraram o estoque',
+    title: L('Defini com a engenharia a regra de 1 plano por vendedor no programa de influencers, antes de desenhar a primeira tela.', 'Before drawing the first screen, I settled the influencer program’s one-plan-per-seller rule with engineering.'),
+    figure: L('Recorde', 'Record'),
+    legend: L('de vendas em nov/25; 2 influencers zeraram o estoque', 'sales in Nov 2025; 2 influencers sold out'),
     to: '/cases/favoritas',
     media: MEDIA.capaFavoritas,
   },
   {
     company: 'Contmatic Phoenix',
-    tag: 'Pesquisa',
-    title: 'A dor mais citada no NPS não era a mais cara. O time repriorizou o discovery.',
-    note: 'O time passou às telas de lançamentos e de relatórios.',
-    figure: 'Repriorizado',
-    legend: 'o discovery, a partir de 8 entrevistas e 44 relatos de NPS em 6 escritórios',
+    tag: L('Pesquisa', 'Research'),
+    title: L('A dor mais citada no NPS não era a mais cara. O time repriorizou o discovery.', 'The pain most mentioned in NPS wasn’t the costliest one. The team reprioritized its discovery.'),
+    note: L('O time passou às telas de lançamentos e de relatórios.', 'The team moved on to the journal entry and report screens.'),
+    figure: L('Repriorizado', 'Reprioritized'),
+    legend: L('o discovery, a partir de 8 entrevistas em 6 escritórios e 44 relatos de NPS', 'discovery, based on 8 interviews at 6 firms and 44 NPS comments'),
     to: '/cases/pesquisa-contabil',
     media: MEDIA.capaContmatic,
   },
   {
     company: 'Fozguide',
-    flag: 'Em lançamento',
-    tag: 'Produto próprio',
-    title: 'Criei do zero um guia da tríplice fronteira que funciona sem sinal, em três idiomas.',
+    flag: L('Em lançamento', 'Launching'),
+    tag: L('Produto próprio', 'My own product'),
+    title: L('Criei do zero um guia da tríplice fronteira que funciona sem sinal, em três idiomas.', 'I built a guide to the Triple Frontier from scratch. It works without signal, in three languages.'),
     figure: 'PT · ES · EN',
-    legend: 'PWA instalável, offline primeiro',
+    legend: L('PWA instalável, offline primeiro', 'installable PWA, offline first'),
     to: '/cases/fozguide',
     media: MEDIA.capaFozguide,
   },
@@ -82,41 +83,41 @@ export const COMPANIES = [
 
 export const PRINCIPLES = [
   {
-    title: ['Regra antes', 'da tela'],
-    text: 'Fecho regras, dados e fluxo com a engenharia antes de abrir o Figma.',
+    title: L(['Regra antes', 'da tela'], ['Rules before', 'screens']),
+    text: L('Fecho regras, dados e fluxo com a engenharia antes de abrir o Figma.', 'I settle rules, data and flow with engineering before I open Figma.'),
     media: MEDIA.favoritasAdmin,
   },
   {
-    title: ['Sem esteira,', 'entrego em NoCode'],
-    text: 'Sem espaço no time de dev, coloquei a captação da Repassa no ar com NoCode e IA.',
+    title: L(['Sem esteira,', 'entrego em NoCode'], ['No dev capacity?', 'I ship in NoCode']),
+    text: L('Sem espaço no time de dev, coloquei a captação da Repassa no ar com NoCode e IA.', 'With no room in the dev team, I got Repassa’s item intake live with NoCode and AI.'),
     media: MEDIA.captacao,
   },
   {
-    title: ['Pesquisa decide', 'a prioridade'],
-    text: 'Levo a fala do cliente para a reunião de prioridade. Na Contmatic, foram 8 entrevistas em 6 escritórios.',
+    title: L(['Pesquisa decide', 'a prioridade'], ['Research sets', 'the priority']),
+    text: L('Levo a fala do cliente para a reunião de prioridade. Na Contmatic, foram 8 entrevistas em 6 escritórios.', 'I bring what customers say into the priority meeting. At Contmatic, that was 8 interviews at 6 firms.'),
     media: MEDIA.discovery,
   },
   {
-    title: ['Monto o processo', 'onde ele não existe'],
-    text: 'Na Repassa, montei Figma, tokens e Style Guide do zero e operei 3 squads sozinho.',
+    title: L(['Monto o processo', 'onde ele não existe'], ['I set up the process', 'where there is none']),
+    text: L('Na Repassa, montei Figma, tokens e Style Guide do zero e operei 3 squads sozinho.', 'At Repassa, I set up Figma, tokens and the style guide from scratch and ran 3 squads on my own.'),
     media: MEDIA.tokens,
   },
-] satisfies { title: [string, string]; text: string; media: Media }[];
+] satisfies { title: string[]; text: string; media: Media }[];
 
 /** `metal`: prata e bronze só para pódio. `mark`: número gravado na medalha, ou o ícone (estrela, ideia, palco). */
 export const AWARDS: { place: string; event: string; year?: string; metal: 'prata' | 'bronze' | 'preta'; mark: string }[] = [
-  { place: '2º lugar', event: 'Hackatour Cataratas', year: '2025', metal: 'prata', mark: '2' },
-  { place: '3º lugar', event: 'O-Hack-ta-on', year: '2024', metal: 'bronze', mark: '3' },
+  { place: L('2º lugar', '2nd place'), event: 'Hackatour Cataratas', year: '2025', metal: 'prata', mark: '2' },
+  { place: L('3º lugar', '3rd place'), event: 'O-Hack-ta-on', year: '2024', metal: 'bronze', mark: '3' },
   { place: 'Top 100', event: 'StartupCE', year: '2022', metal: 'preta', mark: '100' },
-  { place: 'Menção honrosa', event: 'Hackathon Solar Coca-Cola', metal: 'preta', mark: 'sol' },
-  { place: 'Grand Prix', event: 'Inovação', metal: 'preta', mark: 'GP' },
-  { place: 'Participação', event: 'Pitch Day da Alphilab', metal: 'preta', mark: 'α' },
+  { place: L('Menção honrosa', 'Honorable mention'), event: 'Hackathon Solar Coca-Cola', metal: 'preta', mark: 'sol' },
+  { place: 'Grand Prix', event: L('Inovação', 'Innovation'), metal: 'preta', mark: 'GP' },
+  { place: L('Participação', 'Participant'), event: L('Pitch Day da Alphilab', 'Alphilab Pitch Day'), metal: 'preta', mark: 'α' },
 ];
 
 export const SECTIONS = [
-  { id: 'cases', label: 'Cases', n: WORK.length },
-  { id: 'como-trabalho', label: 'Como trabalho', n: PRINCIPLES.length },
-  { id: 'recomendacoes', label: 'Recomendações', n: testimonialsData.length },
+  { id: 'cases', label: L('Cases', 'Work'), n: WORK.length },
+  { id: 'como-trabalho', label: L('Como trabalho', 'How I work'), n: PRINCIPLES.length },
+  { id: 'recomendacoes', label: L('Recomendações', 'Recommendations'), n: testimonialsData.length },
 ];
 /** Seções observadas para o destaque da nav (Reconhecimentos entra para não deixar Recomendações acesa). */
 export const OBSERVED = ['cases', 'como-trabalho', 'recomendacoes', 'reconhecimentos', 'sobre', 'contato'];
@@ -126,4 +127,9 @@ export const LINKEDIN = 'https://www.linkedin.com/in/cleidsonfranklin/';
 export const GITHUB = 'https://github.com/cleidsonux';
 /** CV no Google Drive do Cleidson (leitura por link). Para atualizar, substitua o arquivo lá: o endereço continua o mesmo. */
 export const CV = 'https://drive.google.com/file/d/1cbGFRpPbus1UzH8e24_haCz_lGfZ12rn/view';
+/** O CV ainda só existe em português: em inglês, o link avisa. */
+export const CV_NAME = L('CV', 'CV (PT)');
+/** Avisos para leitor de tela nos links que saem do site. */
+export const NEW_TAB = L(' (abre em nova aba)', ' (opens in a new tab)');
+export const IN_DRIVE = L(' (abre no Google Drive, em nova aba)', ' (in Portuguese, opens in Google Drive, in a new tab)');
 

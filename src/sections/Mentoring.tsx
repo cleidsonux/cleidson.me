@@ -1,6 +1,7 @@
 import type React from 'react';
 import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react';
 import { useT } from '../i18n/LangContext';
+import { L } from '../i18n/lang';
 import { SectionHeader } from '../components/SectionHeader';
 
 const topicKeys = [
@@ -31,7 +32,7 @@ export function Mentoring() {
           description={t('mentoring.description')}
         />
         <a
-          href="https://wa.me/5545991249512?text=Oi%20Cleidson%2C%20queria%20conversar%20sobre%20mentoria"
+          href={`https://wa.me/5545991249512?text=${encodeURIComponent(L('Oi Cleidson, queria conversar sobre mentoria', 'Hi Cleidson, I would like to talk about mentoring'))}`}
           target="_blank"
           rel="noreferrer"
           className="press mt-10 inline-flex items-center gap-2 pl-4 pr-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 group"
