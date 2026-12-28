@@ -70,10 +70,6 @@ html[data-nav] .animate-hero { animation: none; opacity: 1; transform: none; }
 /* botões cedem ao toque */
 .pr-root :is(.ab-btn, .aw-arrow, .ft-play, .recs-pause, .pr-exit) { transition: transform 0.16s var(--m), background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s; }
 .pr-root :is(.ab-btn, .aw-arrow, .ft-play, .recs-pause, .pr-exit):active { transform: scale(0.96); }
-/* medalhas: balançam ao chegar e pendem com o carrossel (useTrack.ts, propriedade rotate) */
-@media (prefers-reduced-motion: no-preference) {
-  [data-cena][data-seen=''] .aw-medal { animation: aw-swing 1.7s cubic-bezier(0.33, 0, 0.3, 1) calc(var(--d) + 0.15s); }
-}
 /* arrastar com o mouse */
 @media (hover: hover) and (pointer: fine) {
   .aw-track { cursor: grab; }

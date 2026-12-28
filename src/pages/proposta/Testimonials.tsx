@@ -18,7 +18,8 @@ const ROLE_EXTRA: Record<string, string> = { 'Victoria Drapala Lacerda': 'Repass
 const rank = (name: string) => (ORDER.includes(name) ? ORDER.indexOf(name) : 99);
 const LIST = [...testimonialsData].sort((a, b) => rank(a.name) - rank(b.name));
 const N = LIST.length;
-const readingTime = (text: string) => 3500 + text.length * 28;
+/** Tempo de leitura corrida, em ms. Quem quiser mais tempo deixa o mouse em cima ou usa a pausa. */
+const readingTime = (text: string) => 2500 + text.length * 18;
 
 export function Testimonials() {
   const still = !!useReducedMotion();

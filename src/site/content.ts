@@ -104,14 +104,26 @@ export const PRINCIPLES = [
   },
 ] satisfies { title: string[]; text: string; media: Media }[];
 
-/** `metal`: prata e bronze só para pódio. `mark`: número gravado na medalha, ou o ícone (estrela, ideia, palco). */
-export const AWARDS: { place: string; event: string; year?: string; metal: 'prata' | 'bronze' | 'preta'; mark: string }[] = [
-  { place: L('2º lugar', '2nd place'), event: 'Hackatour Cataratas', year: '2025', metal: 'prata', mark: '2' },
-  { place: L('3º lugar', '3rd place'), event: 'O-Hack-ta-on', year: '2024', metal: 'bronze', mark: '3' },
-  { place: 'Top 100', event: 'StartupCE', year: '2022', metal: 'preta', mark: '100' },
-  { place: L('Menção honrosa', 'Honorable mention'), event: 'Hackathon Solar Coca-Cola', metal: 'preta', mark: 'sol' },
-  { place: 'Grand Prix', event: L('Inovação', 'Innovation'), metal: 'preta', mark: 'GP' },
-  { place: L('Participação', 'Participant'), event: L('Pitch Day da Alphilab', 'Alphilab Pitch Day'), metal: 'preta', mark: 'α' },
+/** Prêmios. Sem `did` enquanto não houver fonte para dizer o que foi feito. */
+export const AWARDS: { place: string; event: string; year?: string; did?: string }[] = [
+  {
+    place: L('2º lugar', '2nd place'), event: 'Hackatour Cataratas', year: '2025',
+    did: L('Fozzytour, um chatbot de IA que guia turistas na tríplice fronteira.', 'Fozzytour, an AI chatbot that guides tourists around the Triple Frontier.'),
+  },
+  {
+    place: L('3º lugar', '3rd place'), event: 'O-Hack-ta-on', year: '2024',
+    did: L('Sistema para gerenciar análises de falhas (FMEA). A equipe ganhou bolsa para implantá-lo na M.\u00a0Dias\u00a0Branco.', 'A system to manage failure analyses (FMEA). The team earned a grant to roll it out at M.\u00a0Dias\u00a0Branco.'),
+  },
+  {
+    place: 'Top 100', event: 'StartupCE', year: '2022',
+    did: L('MIStech, o sistema de monitoria para call centers que cofundei dentro da Alldesk.', 'MIStech, the call center monitoring system I co-founded inside Alldesk.'),
+  },
+  {
+    place: L('Menção honrosa', 'Honorable mention'), event: 'Hackathon Solar Coca-Cola', year: '2023',
+    did: L('Chatbot no WhatsApp para os funcionários acharem os mais de 700 benefícios da empresa.', 'A WhatsApp chatbot that helps employees find the company’s 700+ benefits.'),
+  },
+  { place: 'Grand Prix', event: L('Inovação', 'Innovation') },
+  { place: L('Participação', 'Participant'), event: L('Pitch Day da Alphilab', 'Alphilab Pitch Day') },
 ];
 
 export const SECTIONS = [
