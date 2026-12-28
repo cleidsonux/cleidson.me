@@ -35,17 +35,28 @@ const ready = (el?: HTMLElement) => {
 
 /** Onde cada página foi deixada. */
 const places = new Map<string, number>();
+/** A página que foi aberta a partir da lista: sair dela volta ao ponto exato. */
+let opened = '';
+
+/**
+ * O endereço da home fica sem #seção depois de chegar: assim recarregar ou reabrir a página começa sempre no hero,
+ * e um link com #seção continua levando à seção.
+ */
+function cleanHome() {
+  if (window.location.pathname === '/' && window.location.hash) history.replaceState(history.state, '', '/');
+}
 
 function arrive(to: Location, from: string, back: boolean) {
   const place = back ? places.get(to.pathname) : undefined;
   const target = to.hash ? document.getElementById(to.hash.slice(1)) : null;
   jump(place ?? (target ? topOf(target) : 0));
   // saiu de outro case que não o clicado (pelo "próximo"): mostra a linha dele
-  const row = back && document.querySelector(`[data-cover="${from}"]`);
+  const row = back && from !== opened && document.querySelector(`[data-cover="${from}"]`);
   if (row) {
     const r = row.getBoundingClientRect();
     if (r.bottom < 160 || r.top > innerHeight * 0.7) jump(topOf(row));
   }
+  cleanHome();
   settle();
 }
 
@@ -57,12 +68,15 @@ export function RouteStage({ children }: { children: (location: Location) => Rea
 
   useEffect(() => {
     history.scrollRestoration = 'manual';
-    // ao recarregar, quem devolve a posição é o navegador
-    const leave = () => { history.scrollRestoration = 'auto'; };
+    // ao recarregar uma página interna, o navegador devolve a leitura ao mesmo ponto; a home recomeça do hero
+    const leave = () => { if (window.location.pathname !== '/') history.scrollRestoration = 'auto'; };
     addEventListener('pagehide', leave);
     const stop = startScroll();
-    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    const [load] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const restart = window.location.pathname === '/' && load?.type === 'reload';
+    const target = !restart && window.location.hash && document.getElementById(window.location.hash.slice(1));
     if (target) jump(topOf(target));
+    cleanHome();
     return () => {
       removeEventListener('pagehide', leave);
       stop();
@@ -77,7 +91,7 @@ export function RouteStage({ children }: { children: (location: Location) => Rea
       const a = (e.target as Element).closest?.('a[href^="#"]:not(.pr-skip)');
       if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      navigate({ hash: a.getAttribute('href')! });
+      navigate({ hash: a.getAttribute('href')! }, { replace: window.location.pathname === '/' });
     };
     document.addEventListener('click', click);
     return () => document.removeEventListener('click', click);
@@ -98,11 +112,13 @@ export function RouteStage({ children }: { children: (location: Location) => Rea
         if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
         target.focus({ preventScroll: true });
       }
+      cleanHome();
       queueMicrotask(() => setShown(location));
       return;
     }
 
     places.set(from, scrollY);
+    if (depth(to) > depth(from)) opened = to;
     const back = type === 'POP' || !!(location.state as { back?: boolean } | null)?.back;
     const swap = () => {
       flushSync(() => setShown(location));

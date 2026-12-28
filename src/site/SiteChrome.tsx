@@ -88,7 +88,7 @@ export function SiteNav() {
   return (
     <header className="pr-top fixed inset-x-0 top-0 z-50 bg-white">
       <div className="pr-wrap flex h-[72px] items-center justify-between gap-6">
-        <Link to="#top" className="flex min-h-11 items-center gap-2 whitespace-nowrap">
+        <Link to="#top" replace className="flex min-h-11 items-center gap-2 whitespace-nowrap">
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
           <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
         </Link>
@@ -98,6 +98,7 @@ export function SiteNav() {
               <li key={s.id}>
                 <Link
                   to={`#${s.id}`}
+                  replace
                   className="pr-navlink pr-pixel"
                   aria-current={active === s.id ? 'location' : undefined}
                 >
@@ -145,7 +146,7 @@ export function SiteNav() {
           <ul>
             {items.map((s) => (
               <li key={s.id} className="border-b border-[var(--line)]">
-                <Link to={`#${s.id}`} onClick={() => setOpen(false)} aria-current={active === s.id ? 'location' : undefined} className="pr-menulink pr-pixel flex min-h-12 items-center text-[16px] uppercase">
+                <Link to={`#${s.id}`} replace onClick={() => setOpen(false)} aria-current={active === s.id ? 'location' : undefined} className="pr-menulink pr-pixel flex min-h-12 items-center text-[16px] uppercase">
                   {s.label}
                   {s.n != null && (
                     <span aria-hidden className="pr-count ml-2">
