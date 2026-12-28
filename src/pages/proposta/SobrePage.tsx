@@ -26,8 +26,8 @@ function Historia() {
         antes de desenhar a próxima.
       </p>
       <p>
-        Depois fui para a MerX Carbon, desenhar ferramentas de geoprocessamento para o agro ao lado da engenharia. Na Contmatic, ouvi escritórios
-        de contabilidade e descobri que a dor mais citada não era a mais cara. <A to="/cases/pesquisa-contabil">Essa pesquisa</A> mudou a
+        Depois fui para a MerX Carbon, desenhar ferramentas de geoprocessamento para o agro ao lado da engenharia. Na Contmatic, voltei à
+        contabilidade, onde tive meu primeiro emprego, como assistente administrativo na Cerbras. Ouvi escritórios contábeis e descobri que a dor mais citada não era a mais cara. <A to="/cases/pesquisa-contabil">Essa pesquisa</A> mudou a
         prioridade do time.
       </p>
       <p>
@@ -40,7 +40,7 @@ function Historia() {
         Paraguai, no Brasil e na Bolívia.
       </p>
       <p>
-        Gosto do trabalho que acontece antes da tela: fechar as regras, entender os dados, defender uma decisão. Uso IA no processo de verdade,
+        Gosto de fechar as regras, entender os dados e defender uma decisão antes de abrir o Figma. Uso IA no processo de verdade,
         com <A to="/time-de-ia">agentes que eu mesmo montei</A>. Também acompanho designers em transição de carreira, em{' '}
         <A to="/mentoria">mentorias individuais</A>.
       </p>
@@ -69,8 +69,8 @@ function Story() {
         the people who struggle with a screen before drawing the next one.
       </p>
       <p>
-        Then I went to MerX Carbon to design geoprocessing tools for agribusiness, side by side with engineering. At Contmatic, I listened to
-        accounting firms and found out that the most-mentioned pain wasn't the costliest. <A to="/cases/pesquisa-contabil">That research</A>{' '}
+        Then I went to MerX Carbon to design geoprocessing tools for agribusiness, side by side with engineering. At Contmatic, I was back in
+        accounting, where I had my first job, as an administrative assistant at Cerbras. I listened to accounting firms and found out that the most-mentioned pain wasn't the costliest. <A to="/cases/pesquisa-contabil">That research</A>{' '}
         changed the team's priority.
       </p>
       <p>
@@ -83,7 +83,7 @@ function Story() {
         Paraguay, Brazil and Bolivia.
       </p>
       <p>
-        I like the work that happens before the screen: settling the rules, understanding the data, defending a decision. I really use AI in my
+        I like settling the rules, understanding the data and defending a decision before I open Figma. I really use AI in my
         process, with <A to="/time-de-ia">agents I built myself</A>. I also support designers going through a career change, in{' '}
         <A to="/mentoria">one-on-one mentoring</A>.
       </p>
@@ -105,7 +105,7 @@ export function SobrePage() {
       <div data-cena>
       <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{L('Sobre mim', 'About me')}</p>
       <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">
-        {L('Antes de desenhar telas, eu já gostava de resolver problemas.', 'Before I designed screens, I already liked solving problems.')}
+        {L('Gosto do trabalho que acontece antes da tela.', 'I like the work that happens before the screen.')}
       </h1>
       </div>
       <div data-cena className="mt-[clamp(40px,8vh,88px)] grid gap-x-4 gap-y-10 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">

@@ -133,7 +133,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s3P2: 'Trabalhei direto com marketing, comercial e diretoria para decidir quais critérios contar ao vendedor, o que era inegociável e até onde o MVP podia ser imperfeito. Tinha que ser NoCode. E tinha que gerar dado de verdade, para o time aprender com ele.',
     s3Items: [
       { title: 'Combinar os critérios', text: 'Sessões com marketing, comercial e diretoria para definir as peças aceitas, o tom da comunicação e o que o formulário precisava ensinar antes do envio.' },
-      { title: 'Desenhar e construir o formulário', text: 'Um passo a passo que explica as marcas aceitas e o estado das peças, com retorno antes do envio final.' },
+      { title: 'Desenhar e construir o formulário', text: 'Um passo a passo que explica as marcas aceitas e o estado das peças, com retorno antes do envio final. Usei IA para construir: no Figma Make, eu descrevia a tela e a regra, e ele gerava o código.' },
       { title: 'Automatizar com Supabase e SendGrid', text: 'Marca não aceita é bloqueada na entrada, o vendedor recebe e-mail automático e o time é avisado a cada cadastro. A operação roda sem a engenharia.' },
       { title: 'Montar o painel de acompanhamento', text: 'Submissões, aprovações, reprovações e ticket médio em tempo real, para o time ver se o formulário estava mesmo trazendo peças dentro do critério.' },
     ],
@@ -175,7 +175,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s5CalloutText: 'Enquanto pesquisa uma marca, o vendedor vê a lista de "Marcas não aceitas" (Shein, C&A, Forever 21, Riachuelo, Marisa e outras 25) e não consegue selecioná-las. Foi a mudança que mais atacou a principal causa de reprovação, porque ele descobre a regra antes de enviar a sacola.',
     s5bLabel: "Como evoluiu",
     s5bTitle: "De setembro a fevereiro, o fluxo foi ficando mais curto.",
-    s5bP1: "Construí e mantive o formulário no Figma Make, com Supabase e SendGrid por trás. Estas são as mudanças que mais mexeram no produto entre setembro de 2025 e fevereiro de 2026.",
+    s5bP1: "Construí e mantive o formulário no Figma Make, que gera o código com IA. Supabase e SendGrid ficam por trás. Estas são as mudanças que mais mexeram no produto entre setembro de 2025 e fevereiro de 2026.",
     s5bItems: [
       { title: "Set 2025 · Cortei o cadastro peça por peça", text: "A primeira versão pedia marca, categoria e estado de cada peça. Tentei um limite, individual para poucas peças e geral para muitas, e fiquei só com o geral: tipos, marcas e total." },
       { title: "Nov 2025 · O aviso virou bloqueio", text: "Por um período, o vendedor ainda podia escolher marcas não aceitas. Elas passaram a aparecer riscadas e sem seleção." },
@@ -276,7 +276,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s3P2: 'I worked directly with marketing, sales and leadership to decide which criteria to share with sellers, what was non-negotiable and how rough the MVP could be. It had to be NoCode. And it had to produce real data the team could learn from.',
     s3Items: [
       { title: 'Agreeing on the criteria', text: 'Sessions with marketing, sales and leadership to define which items to accept, the tone of voice and what the form had to teach before anything was shipped.' },
-      { title: 'Designing and building the form', text: 'A step-by-step flow that explains accepted brands and item condition, with feedback before the final submission.' },
+      { title: 'Designing and building the form', text: 'A step-by-step flow that explains accepted brands and item condition, with feedback before the final submission. I used AI to build it: in Figma Make, I described the screen and the rule, and it generated the code.' },
       { title: 'Automating with Supabase and SendGrid', text: 'Brands we don’t accept are blocked at entry, sellers get automatic emails and the team is alerted on every new submission. Operations run without engineering.' },
       { title: 'Setting up the dashboard', text: 'Submissions, approvals, rejections and average price in real time, so the team could see whether the form was really bringing in items that met the criteria.' },
     ],
@@ -318,7 +318,7 @@ export const caseRepassaContent: Record<Lang, Content> = {
     s5CalloutText: 'While searching for a brand, sellers see the list of "Brands we don\'t accept" (Shein, C&A, Forever 21, Riachuelo, Marisa and 25 others) and can\'t select them. No other change went after the main cause of rejection as directly, because sellers now learn the rule before shipping the bag.',
     s5bLabel: "How it evolved",
     s5bTitle: "From September to February, the flow kept getting shorter.",
-    s5bP1: "I built and maintained the form in Figma Make, with Supabase and SendGrid behind it. These are the changes that shaped the product the most between September 2025 and February 2026.",
+    s5bP1: "I built and maintained the form in Figma Make, which generates the code with AI. Supabase and SendGrid run behind it. These are the changes that shaped the product the most between September 2025 and February 2026.",
     s5bItems: [
       { title: "Sep 2025 · I cut the item-by-item form", text: "The first version asked for the brand, category and condition of every item. I tried a threshold, individual for a few items and general for many, then kept only the general one: types, brands and total." },
       { title: "Nov 2025 · The warning became a block", text: "For a while, sellers could still pick brands we don't accept. Now they show up struck through and can't be selected." },
