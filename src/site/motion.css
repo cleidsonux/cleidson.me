@@ -47,8 +47,8 @@ html[data-nav] .animate-hero { animation: none; opacity: 1; transform: none; }
     .pr-frame .pr-anda, .pr-capa > img { animation: foto-anda linear both; animation-timeline: --foto; }
     /* os quadros crescem até o tamanho certo enquanto chegam */
     .pr-foot, .mk-stage, .tour-stage, .film-stage { animation: quadro-chega linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; transform-origin: 50% 0; }
-    /* fio embaixo do menu, só depois que a página anda */
-    .pr-top::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); animation: fio linear both; animation-timeline: scroll(root); animation-range: 0 96px; }
+    /* e o do topo, par do rodapé, faz o caminho contrário: encolhe ao sair e cresce ao voltar */
+    .pr-topo { animation: quadro-sai linear both; animation-timeline: view(block 0px); animation-range: exit 0% exit 75%; transform-origin: 50% 100%; }
     /* fotos do dia: andam dentro do cartão conforme o carrossel passa */
     .ft-day { view-timeline: --dia inline; }
     .ft-day img { animation: dia-anda linear both; animation-timeline: --dia; }
@@ -56,10 +56,14 @@ html[data-nav] .animate-hero { animation: none; opacity: 1; transform: none; }
 }
 @keyframes foto-anda { from { translate: 0 -4%; scale: 1.09; } to { translate: 0 4%; scale: 1.09; } }
 @keyframes quadro-chega { from { transform: scale(0.94); } }
-@keyframes fio { from { opacity: 0; } }
+@keyframes quadro-sai { to { transform: scale(0.94); } }
 @keyframes dia-anda { from { translate: 5% 0; scale: 1.11; } to { translate: -5% 0; scale: 1.11; } }
 
 /* ------------------------------------------------------- peças que se mexem */
+/* barra branca: desce quando o quadro do topo passou, sobe quando ele volta */
+.pr-top { border-bottom: 1px solid var(--line); transition: transform 0.45s var(--m), visibility 0s; }
+.pr-top[inert] { transform: translateY(-101%); visibility: hidden; transition: transform 0.25s ease, visibility 0s 0.25s; }
+@media (prefers-reduced-motion: reduce) { .pr-top, .pr-top[inert] { transition: none; } }
 /* menu da home: a marca preta é uma cópia invertida do menu, recortada no item da seção; ela desliza de um para o outro */
 .pr-marca { position: absolute; inset: 0; pointer-events: none; background: var(--ink); opacity: 0; clip-path: inset(0 100% 0 0 round 6px); transition: clip-path 0.5s var(--m), opacity 0.2s ease; }
 .pr-marca .pr-navlink, .pr-marca .pr-count { color: #fff; }
@@ -80,10 +84,11 @@ html[data-nav] .animate-hero { animation: none; opacity: 1; transform: none; }
 .lb-toc { position: relative; }
 .lb-toc::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: calc(100% / var(--n)); background: var(--ink); transform: translateY(calc(var(--at) * 100%)); transition: transform 0.5s var(--m); }
 /* menu do celular: um painel branco que desce de trás da barra */
-#pr-menu { position: absolute; inset: 100% 0 auto; background: #fff; border-bottom: 1px solid var(--line); }
+.pr-gaveta { position: absolute; inset: 100% 0 auto; background: #fff; border-bottom: 1px solid var(--line); }
+.pr-topo .pr-gaveta { background: #0a0a0a; }
 @media (prefers-reduced-motion: no-preference) {
-  #pr-menu { transition: clip-path 0.35s var(--m); clip-path: inset(0); }
-  @starting-style { #pr-menu { clip-path: inset(0 0 100% 0); } }
+  .pr-gaveta { transition: clip-path 0.35s var(--m); clip-path: inset(0); }
+  @starting-style { .pr-gaveta { clip-path: inset(0 0 100% 0); } }
 }
 
 /* -------------------------------------------------- 3. troca de página */

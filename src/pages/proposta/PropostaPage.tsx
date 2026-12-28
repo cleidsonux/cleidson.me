@@ -77,11 +77,17 @@ function MediaFrame({ media, className = '', eager, zoom, cover }: { media: Medi
 
 const QUICK = 'inline-flex min-h-8 min-w-11 items-center text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]';
 
-/** Primeira tela: uma frase só (o que faço em preto, de onde venho em cinza) e as empresas embaixo. */
+/**
+ * Primeira tela: quadro preto, par do rodapé, com o menu e uma frase só (o que faço em branco, de onde venho em cinza).
+ * Ele encolhe quando a página desce e cresce de volta quando sobe (.pr-topo em motion.css). As empresas vêm embaixo.
+ */
 function Hero() {
   return (
-    <section id="top" aria-labelledby="pr-h1" className="pt-[clamp(108px,17vh,176px)]">
-      <div data-cena className="pr-wrap pr-hero">
+    <section id="top" aria-labelledby="pr-h1">
+      <div className="pr-wrap pt-[clamp(20px,2.25vw,32px)]">
+      <div className="pr-topo">
+      <SiteNav inside />
+      <div data-cena className="pr-topo-pad pr-hero">
         <div>
         <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Product Designer · E-commerce · Marketplace · B2B · Agro</p>
         <div data-in="leitura" className="pr-hero-text pr-display mt-6">
@@ -97,6 +103,8 @@ function Hero() {
         </nav>
         </div>
         <HeroFilm />
+      </div>
+      </div>
       </div>
       <Companies />
     </section>

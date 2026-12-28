@@ -146,7 +146,12 @@ a.pr-hl:hover { color: var(--ink); }
 
 /* Rodapé preto, no mesmo preto do texto do site */
 .pr-foot { background: var(--ink); color: #fff; }
-.pr-root .pr-foot :focus-visible { outline-color: #fff; }
+.pr-root :is(.pr-foot, .pr-topo) :focus-visible { outline-color: #fff; }
+/* quadro preto do topo: as mesmas cores da página, viradas para o fundo escuro */
+.pr-topo { --ink: #fff; --ink-2: #c8c8c4; --ink-3: #b9b9b4; --muted: #9c9c97; --line: rgb(255 255 255 / 0.22); display: flex; flex-direction: column; border-radius: 12px; background: #0a0a0a; color: #fff; }
+.pr-topo-pad { width: 100%; padding-inline: clamp(20px, 4vw, 64px); }
+.pr-topo-nav { position: relative; z-index: 2; }
+.pr-topo .pr-hero { margin-block: auto 0; padding-block: clamp(32px, 6vh, 64px) clamp(24px, 4vw, 64px); }
 html:has(.pr-root) { scroll-padding-top: 88px; }
 
 /* Hero: título e resumo correm como uma frase só */
@@ -156,12 +161,13 @@ html:has(.pr-root) { scroll-padding-top: 88px; }
 .pr-hero-text > p { color: var(--muted); }
 
 .pr-hero { display: grid; gap: 28px; }
-.pr-film { display: block; width: 200px; height: auto; aspect-ratio: 1; object-fit: cover; background: #e4e4e2; filter: grayscale(1) contrast(1.06); transition: filter 0.6s ease; }
+.pr-film { display: block; width: 100%; height: clamp(200px, 42vw, 360px); object-fit: cover; background: #e4e4e2; filter: grayscale(1) contrast(1.06); transition: filter 0.6s ease; }
 .pr-film[data-color='true'] { filter: none; }
 @media (hover: hover) { .pr-film:hover { filter: none; } }
 @media (min-width: 1024px) {
-  .pr-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; }
-  .pr-film { width: clamp(220px, 21vw, 340px); }
+  .pr-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; }
+  .pr-topo { min-height: clamp(480px, calc(100svh - 244px), 720px); }
+  .pr-film { width: clamp(220px, 21vw, 340px); height: auto; aspect-ratio: 1; }
 }
 
 /* Empresas: faixa infinita de logos (Companies.tsx) */

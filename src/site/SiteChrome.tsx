@@ -41,13 +41,38 @@ function useActiveSection() {
   return active;
 }
 
-export function SiteNav() {
-  const active = useActiveSection();
+/**
+ * O menu existe em dois lugares: dentro do quadro preto do topo (inside), que vai embora com ele, e na barra branca
+ * fixa, que só desce depois que o quadro passou. O que não está em uso fica inerte.
+ */
+export function SiteNav({ inside }: { inside?: boolean }) {
+  const current = useActiveSection();
+  const active = inside ? null : current;
+  const bar = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const mark = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const card = document.querySelector('.pr-topo');
+    const read = () => {
+      const el = bar.current;
+      if (!el || !card) return;
+      const passed = card.getBoundingClientRect().bottom < 88;
+      const off = inside ? passed : !passed;
+      if (el.inert === off) return;
+      el.inert = off;
+      if (off) setOpen(false);
+    };
+    read();
+    addEventListener('scroll', read, { passive: true });
+    addEventListener('resize', read);
+    return () => {
+      removeEventListener('scroll', read);
+      removeEventListener('resize', read);
+    };
+  }, [inside]);
   useEffect(() => {
     if (!open) return;
     menu.current?.querySelector('a')?.focus();
@@ -85,15 +110,17 @@ export function SiteNav() {
     return () => size.disconnect();
   }, [active]);
   const items = [...SECTIONS, { id: 'sobre', label: 'Sobre', n: undefined as number | undefined }, { id: 'contato', label: 'Contato', n: undefined as number | undefined }];
+  const gap = inside ? 'gap-[clamp(6px,calc(10.6vw-128px),40px)]' : 'gap-[clamp(10px,calc(10.6vw-104px),64px)]';
+  const menuId = inside ? 'pr-menu-topo' : 'pr-menu';
   return (
-    <header className="pr-top fixed inset-x-0 top-0 z-50 bg-white">
-      <div className="pr-wrap flex h-[72px] items-center justify-between gap-6">
+    <header ref={bar} className={inside ? 'pr-topo-nav' : 'pr-top fixed inset-x-0 top-0 z-50 bg-white'}>
+      <div className={`flex items-center justify-between gap-6 ${inside ? 'pr-topo-pad h-[88px]' : 'pr-wrap h-[72px]'}`}>
         <Link to="#top" replace className="flex min-h-11 items-center gap-2 whitespace-nowrap">
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
           <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
         </Link>
         <nav aria-label="Seções" className="relative hidden xl:block">
-          <ul ref={list} className="flex items-center gap-[clamp(10px,calc(10.6vw-104px),64px)]">
+          <ul ref={list} className={`flex items-center ${gap}`}>
             {items.map((s) => (
               <li key={s.id}>
                 <Link
@@ -118,7 +145,7 @@ export function SiteNav() {
             </li>
           </ul>
           <div ref={mark} aria-hidden className="pr-marca">
-            <ul className="flex items-center gap-[clamp(10px,calc(10.6vw-104px),64px)]">
+            <ul className={`flex items-center ${gap}`}>
               {items.map((s) => (
                 <li key={s.id}>
                   <span className="pr-navlink pr-pixel">
@@ -135,14 +162,14 @@ export function SiteNav() {
           type="button"
           className="pr-pixel inline-flex min-h-11 items-center gap-2 text-[14px] uppercase xl:hidden"
           aria-expanded={open}
-          aria-controls="pr-menu"
+          aria-controls={menuId}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X aria-hidden /> : <List aria-hidden />} Menu
         </button>
       </div>
       {open && (
-        <nav ref={menu} id="pr-menu" aria-label="Seções" className="pr-wrap border-t border-[var(--line)] pb-4 xl:hidden">
+        <nav ref={menu} id={menuId} aria-label="Seções" className={`pr-gaveta ${inside ? 'pr-topo-pad' : 'pr-wrap'} border-t border-[var(--line)] pb-4 xl:hidden`}>
           <ul>
             {items.map((s) => (
               <li key={s.id} className="border-b border-[var(--line)]">
