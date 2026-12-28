@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from '@phosphor-icons/react';
 import { useInView } from 'motion/react';
 import { createPortal } from 'react-dom';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { after } from '../../site/reveal';
 import { useT } from '../../i18n/LangContext';
 import { labAnimations, type LabAnimation } from './index';
 
@@ -20,12 +21,13 @@ function Piece({ item }: { item: LabAnimation }) {
   const card = useRef<HTMLDivElement>(null);
   const middle = useInView(card, { margin: '-38% 0px -38% 0px' });
   return (
-    <li id={slug} className="min-w-0">
-      <div ref={card} className="lb-card">
+    <li id={slug} data-cena className="min-w-0">
+      <div ref={card} data-in="foto" className="lb-card">
         <div data-color={middle} className="pr-tone absolute inset-0">
           <Component />
         </div>
       </div>
+      <div data-in="texto" style={after(120)}>
       <h3 className="mt-4 text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{title}</h3>
       <p className="mt-2 max-w-[48ch] text-[16px] leading-[1.5] tracking-[-0.01em] text-[var(--muted)]">{t(`lab.note.${slug}`)}</p>
       <p className="mt-1 flex flex-wrap items-center gap-x-5 text-[14px] text-[var(--muted)]">
@@ -41,6 +43,7 @@ function Piece({ item }: { item: LabAnimation }) {
           </a>
         )}
       </p>
+      </div>
     </li>
   );
 }

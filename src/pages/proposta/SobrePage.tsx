@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Portrait } from './Portrait';
+import { after } from '../../site/reveal';
 
 /*
  * Página "Sobre mim": a história contada em texto corrido; a home fica só com o resumo.
@@ -14,13 +15,15 @@ const A = ({ to, children }: { to: string; children: ReactNode }) => (
 export function SobrePage() {
   return (
     <article className="pr-wrap pt-[clamp(40px,8vh,88px)]">
-      <p className="pr-label text-[var(--ink-2)]">Sobre mim</p>
-      <h1 className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">
+      <div data-cena>
+      <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Sobre mim</p>
+      <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">
         Comecei do outro lado do balcão, no SAC. Foi ali que virei designer.
       </h1>
-      <div className="mt-[clamp(40px,8vh,88px)] grid gap-x-4 gap-y-10 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
+      </div>
+      <div data-cena className="mt-[clamp(40px,8vh,88px)] grid gap-x-4 gap-y-10 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
         <div className="max-w-[420px] lg:sticky lg:top-[104px] lg:self-start"><Portrait eager /></div>
-        <div className="max-w-[60ch] space-y-6 text-[18px] leading-[1.55] tracking-[-0.015em] lg:text-[20px]">
+        <div data-in="texto" style={after(160)} className="max-w-[60ch] space-y-6 text-[18px] leading-[1.55] tracking-[-0.015em] lg:text-[20px]">
           <p>
             Em 2021, em Fortaleza, eu atendia clientes na Alldesk. Em paralelo, cofundei a MIStech, um sistema de monitoria para call centers que
             nasceu no programa interno de inovação e foi semifinalista do StartupCE em 2022. Aprendi ali a ouvir quem sofre com a tela antes de

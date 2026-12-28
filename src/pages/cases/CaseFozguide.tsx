@@ -50,7 +50,7 @@ export function CaseFozguide() {
       </header>
 
       {/* Filme: mapa, ilustrações, telas e carimbos reais do app */}
-      <div className="mb-20">
+      <div data-cover="/cases/fozguide" className="mb-20">
         <FozFilm text={c.film} />
       </div>
 

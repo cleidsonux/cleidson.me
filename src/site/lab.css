@@ -8,7 +8,7 @@
 @media (hover: none) { .lb-mouse { display: none; } }
 .lb-toc a { display: block; padding: 6px 0 6px 16px; border-left: 1px solid var(--line); color: var(--muted); transition: color 0.2s; }
 .lb-toc a:hover { color: var(--ink); }
-.lb-toc a[aria-current] { border-left-color: var(--ink); color: var(--ink); }
+.lb-toc a[aria-current] { color: var(--ink); }
 .lb-prompt { border-radius: 12px; background: #f3f3f1; padding: 20px; }
 p + .lb-prompt { margin-top: 28px; }
 @media (min-width: 640px) { .lb-prompt { padding: 24px; } }

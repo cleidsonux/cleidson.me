@@ -1,0 +1,119 @@
+/*
+ * Movimento do site. Três ideias:
+ *   1. a linha desenha e o conteúdo assenta (entrada das cenas, reveal.ts)
+ *   2. quadros respondem à rolagem (foto anda dentro da moldura, palcos e rodapé crescem ao chegar)
+ *   3. continuidade entre páginas (RouteStage.tsx)
+ * Uma curva só. Só transform, opacity e clip-path. Com movimento reduzido, nada disso liga.
+ */
+:root { --m: cubic-bezier(0.16, 1, 0.3, 1); --d: 0ms; }
+@property --ler { syntax: '<percentage>'; inherits: false; initial-value: 150%; }
+
+/* ---------------------------------------------------------------- 1. cenas */
+[data-motion='on'] [data-in] { transition: opacity 0.7s var(--m) var(--d), transform 0.9s var(--m) var(--d); }
+[data-motion='on'] [data-in='titulo'] { transition: transform 0.9s var(--m) var(--d), clip-path 0.9s var(--m) var(--d); clip-path: inset(-0.2em -1em -0.3em -1em); }
+[data-motion='on'] [data-in='foto'] { transition: clip-path 1.1s var(--m) var(--d), filter 0.6s ease; clip-path: inset(0 round 12px); }
+[data-motion='on'] [data-in='foto'] .pr-zoom { transition: transform 0.6s var(--m), scale 1.4s var(--m) var(--d); }
+[data-motion='on'] [data-in='leitura'] { transition: --ler 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) var(--d), transform 1.1s var(--m) var(--d); mask-image: linear-gradient(to bottom, #000 calc(var(--ler) - 50%), transparent var(--ler)); }
+
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in] { opacity: 0; }
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in='texto'] { transform: translateY(18px); }
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in='cartao'] { transform: translateX(64px); }
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in='titulo'] { opacity: 1; transform: translateY(100%); clip-path: inset(-0.2em -1em 100% -1em); }
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in='foto'] { opacity: 1; clip-path: inset(100% 0 0 0 round 12px); }
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in='foto'] .pr-zoom { scale: 1.14; }
+[data-motion='on'] [data-cena]:not([data-seen]) [data-in='leitura'] { opacity: 1; --ler: 0%; transform: translateY(20px); }
+
+/* linha que separa os blocos: desenha da esquerda; com o mouse em cima, passa tinta por ela */
+.ln { position: relative; }
+.ln::before, .ln::after { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line); transform-origin: 0 50%; pointer-events: none; }
+.ln::after { background: var(--ink); transform: scaleX(0); transform-origin: 100% 50%; transition: transform 0.5s var(--m); }
+[data-motion='on'] .ln::before { transition: transform 1.2s var(--m); }
+[data-motion='on'] .ln[data-cena]:not([data-seen])::before, [data-motion='on'] [data-cena]:not([data-seen]) .ln::before { transform: scaleX(0); }
+@media (hover: hover) { .ln.pr-row:hover::after, .ln:has(> .pr-row:hover)::after { transform: none; transform-origin: 0 50%; transition-duration: 0.8s; } }
+
+/* movimento reduzido: as seções das páginas antigas também nascem no lugar */
+html:not([data-motion]) :is(.reveal, .reveal-group .reveal-item) { opacity: 1; transform: none; transition: none; }
+.pr-root [tabindex='-1']:focus-visible { outline: none; }
+
+/* quem chegou por troca de página já está no lugar */
+[data-seen='now'], [data-seen='now'] [data-in], [data-seen='now']::before, [data-seen='now'] .pr-zoom, .reveal-group[data-seen='now'] .reveal-item { transition: none !important; }
+html[data-nav] .page-enter { animation: none; }
+html[data-nav] .animate-hero { animation: none; opacity: 1; transform: none; }
+
+/* --------------------------------------------------- 2. respostas à rolagem */
+.pr-frame, .pr-capa { overflow: clip !important; view-timeline: --foto block; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pr-frame .pr-anda, .pr-capa > img { animation: foto-anda linear both; animation-timeline: --foto; }
+    /* os quadros crescem até o tamanho certo enquanto chegam */
+    .pr-foot, .mk-stage, .tour-stage, .film-stage { animation: quadro-chega linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; transform-origin: 50% 0; }
+    /* fio embaixo do menu, só depois que a página anda */
+    .pr-top::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); animation: fio linear both; animation-timeline: scroll(root); animation-range: 0 96px; }
+    /* fotos do dia: andam dentro do cartão conforme o carrossel passa */
+    .ft-day { view-timeline: --dia inline; }
+    .ft-day img { animation: dia-anda linear both; animation-timeline: --dia; }
+  }
+}
+@keyframes foto-anda { from { translate: 0 -4%; scale: 1.09; } to { translate: 0 4%; scale: 1.09; } }
+@keyframes quadro-chega { from { transform: scale(0.94); } }
+@keyframes fio { from { opacity: 0; } }
+@keyframes dia-anda { from { translate: 5% 0; scale: 1.11; } to { translate: -5% 0; scale: 1.11; } }
+
+/* ------------------------------------------------------- peças que se mexem */
+/* menu da home: a marca preta é uma cópia invertida do menu, recortada no item da seção; ela desliza de um para o outro */
+.pr-marca { position: absolute; inset: 0; pointer-events: none; background: var(--ink); opacity: 0; clip-path: inset(0 100% 0 0 round 6px); transition: clip-path 0.5s var(--m), opacity 0.2s ease; }
+.pr-marca .pr-navlink, .pr-marca .pr-count { color: #fff; }
+/* botões cedem ao toque */
+.pr-root :is(.ab-btn, .aw-arrow, .ft-play, .recs-pause, .pr-exit) { transition: transform 0.16s var(--m), background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s; }
+.pr-root :is(.ab-btn, .aw-arrow, .ft-play, .recs-pause, .pr-exit):active { transform: scale(0.96); }
+/* medalhas: balançam ao chegar e pendem com o carrossel (useTrack.ts, propriedade rotate) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-cena][data-seen=''] .aw-medal { animation: aw-swing 1.7s cubic-bezier(0.33, 0, 0.3, 1) calc(var(--d) + 0.15s); }
+}
+/* arrastar com o mouse */
+@media (hover: hover) and (pointer: fine) {
+  .aw-track { cursor: grab; }
+  .aw-track img { -webkit-user-drag: none; }
+  .aw-track[data-drag] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+}
+/* índice do artigo: um marcador só, que anda */
+.lb-toc { position: relative; }
+.lb-toc::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: calc(100% / var(--n)); background: var(--ink); transform: translateY(calc(var(--at) * 100%)); transition: transform 0.5s var(--m); }
+/* menu do celular: um painel branco que desce de trás da barra */
+#pr-menu { position: absolute; inset: 100% 0 auto; background: #fff; border-bottom: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  #pr-menu { transition: clip-path 0.35s var(--m); clip-path: inset(0); }
+  @starting-style { #pr-menu { clip-path: inset(0 0 100% 0); } }
+}
+
+/* -------------------------------------------------- 3. troca de página */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: pg-sai 0.12s ease both; }
+::view-transition-new(root) { animation: pg-sobe 0.5s var(--m) 0.08s both; }
+html[data-nav='out']::view-transition-old(root) { animation: pg-desce 0.16s ease both; }
+html[data-nav='out']::view-transition-new(root) { animation: pg-chega 0.35s ease 0.1s both; }
+html[data-nav='next']::view-transition-old(root) { animation: pg-esq 0.14s ease both; }
+html[data-nav='next']::view-transition-new(root) { animation: pg-dir 0.5s var(--m) 0.08s both; }
+html[data-nav='prev']::view-transition-old(root) { animation: pg-para-dir 0.14s ease both; }
+html[data-nav='prev']::view-transition-new(root) { animation: pg-da-esq 0.5s var(--m) 0.08s both; }
+@keyframes pg-sai { to { opacity: 0; } }
+@keyframes pg-chega { from { opacity: 0; } }
+@keyframes pg-sobe { from { opacity: 0; transform: translateY(32px); } }
+@keyframes pg-desce { to { opacity: 0; transform: translateY(32px); } }
+@keyframes pg-dir { from { opacity: 0; transform: translateX(48px); } }
+@keyframes pg-esq { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes pg-da-esq { from { opacity: 0; transform: translateX(-48px); } }
+@keyframes pg-para-dir { to { opacity: 0; transform: translateX(32px); } }
+/* a foto do case viaja da lista para a capa */
+::view-transition-group(capa) { animation-duration: 0.6s; animation-timing-function: var(--m); z-index: 1; }
+::view-transition-image-pair(capa) { overflow: clip; border-radius: 12px; }
+::view-transition-old(capa), ::view-transition-new(capa) { width: 100%; height: 100%; object-fit: cover; animation-duration: 0.35s; }
+/* no celular a capa fica abaixo da dobra: a foto antiga só sai de cena */
+::view-transition-old(capa):only-child { animation: pg-sai 0.12s ease both; }
+.pr-exit { view-transition-name: sair; }
+::view-transition-group(sair) { z-index: 2; }
+::view-transition-new(sair):only-child { animation: sair-entra 0.35s var(--m) 0.12s both; }
+::view-transition-old(sair):only-child { animation: pg-sai 0.15s ease both; }
+@keyframes sair-entra { from { opacity: 0; transform: scale(0.8); } }
+
+@media print { [data-in], .reveal, .reveal-group > * { opacity: 1 !important; transform: none !important; clip-path: none !important; mask: none !important; } }

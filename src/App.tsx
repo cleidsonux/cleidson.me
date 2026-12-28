@@ -1,7 +1,8 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, type Location } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { LangProvider } from './i18n/LangContext';
-import { ScrollToTop } from './components/ScrollToTop';
+import { RouteStage } from './site/RouteStage';
+import './site/motion.css';
 import { SectionPage } from './pages/SectionPage';
 import { Agents } from './sections/Agents';
 import { Mentoring } from './sections/Mentoring';
@@ -19,9 +20,9 @@ import { SobrePage } from './pages/proposta/SobrePage';
 import { SiteShell } from './site/SiteShell';
 
 /** Páginas internas: o menu e o rodapé da home em volta de cada uma. */
-function Inner() {
+function Inner({ location }: { location: Location }) {
   return (
-    <Routes>
+    <Routes location={location}>
       <Route path="/cases" element={<SiteShell title="Cases"><Work /></SiteShell>} />
       <Route path="/sobre" element={<SiteShell title="Sobre mim"><SobrePage /></SiteShell>} />
       <Route path="/exploracoes" element={<SiteShell title="Laboratório"><Explorations /></SiteShell>} />
@@ -44,8 +45,8 @@ function App() {
     <MotionConfig reducedMotion="user">
       <LangProvider>
         <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
+          <RouteStage>{(location) => (
+          <Routes location={location}>
             <Route path="/" element={<PropostaPage />} />
             {/* endereços antigos e propostas que viraram a home */}
             {['/proposta', '/nova', '/ideia', '/habilidades', '/processo'].map((p) => (
@@ -54,8 +55,9 @@ function App() {
             <Route path="/contato" element={<Navigate to="/#contato" replace />} />
             {/* captura das animações do laboratório: tela cheia, sem menu */}
             <Route path="/lab/:slug" element={<LabCapture />} />
-            <Route path="*" element={<Inner />} />
+            <Route path="*" element={<Inner location={location} />} />
           </Routes>
+          )}</RouteStage>
         </BrowserRouter>
       </LangProvider>
     </MotionConfig>

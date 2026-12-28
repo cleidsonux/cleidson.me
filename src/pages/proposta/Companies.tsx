@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from '@phosphor-icons/react';
 import { COMPANIES } from '../../site/content';
+import { after } from '../../site/reveal';
 
 /*
  * Empresas onde trabalhei: faixa infinita com as logos em preto e branco. A faixa tem duas metades iguais e
@@ -22,18 +23,45 @@ function Row({ hidden }: { hidden?: boolean }) {
 
 export function Companies() {
   const [paused, setPaused] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
+
+  // A faixa pega embalo com a rolagem da página e volta sozinha ao passo dela.
+  useEffect(() => {
+    let raf = 0;
+    let y = scrollY;
+    let rate = 1;
+    const tick = () => {
+      const run = track.current?.getAnimations()[0];
+      const speed = Math.abs(scrollY - y);
+      y = scrollY;
+      rate += (1 + Math.min(5, speed * 0.12) - rate) * 0.12;
+      const rest = speed < 0.5 && Math.abs(rate - 1) < 0.02;
+      if (rest) rate = 1;
+      if (run) run.playbackRate = rate;
+      raf = rest || !run ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', wake, { passive: true });
+    return () => {
+      removeEventListener('scroll', wake);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <div className="pt-[clamp(32px,5vh,52px)]">
+    <div data-cena className="pt-[clamp(32px,5vh,52px)]">
       <div className="pr-wrap">
-        <div className="flex items-center justify-between border-t border-[var(--line)] pt-5">
-          <h2 className="pr-label text-[var(--ink-2)]">Empresas onde trabalhei</h2>
+        <div className="ln flex items-center justify-between pt-5">
+          <h2 data-in="apoio" style={after(120)} className="pr-label text-[var(--ink-2)]">Empresas onde trabalhei</h2>
           <button type="button" aria-label={paused ? 'Continuar o carrossel de empresas' : 'Pausar o carrossel de empresas'} onClick={() => setPaused((v) => !v)} className="recs-pause brands-pause">
             {paused ? <Play aria-hidden weight="fill" /> : <Pause aria-hidden weight="fill" />}
           </button>
         </div>
       </div>
-      <div className="brands" data-paused={paused}>
-        <div className="brands-track">
+      <div className="brands" data-in="apoio" style={after(200)} data-paused={paused}>
+        <div ref={track} className="brands-track">
           {[0, 1, 2, 3].map((i) => <Row key={i} hidden={i > 0} />)}
         </div>
       </div>

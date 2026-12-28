@@ -1,6 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, MotionConfig, useInView, type Variants } from 'motion/react';
+import { MotionConfig, useInView } from 'motion/react';
 import { ArrowRight } from '@phosphor-icons/react';
 import { Awards } from './Awards';
 import { Companies } from './Companies';
@@ -11,6 +11,9 @@ import { Testimonials } from './Testimonials';
 
 import './proposta.css';
 import { SiteNav, SiteFooter } from '../../site/SiteChrome';
+import { Figure } from '../../site/Figure';
+import { SectionTitle } from '../../site/SectionTitle';
+import { after } from '../../site/reveal';
 import { WORK, LINKEDIN, CV, type Media } from '../../site/content';
 
 /**
@@ -20,30 +23,6 @@ import { WORK, LINKEDIN, CV, type Media } from '../../site/content';
  * com a seção ativa invertida. Ajustes da banca (Lia, Beto, Duda) em .reanimate/proposta/banca.md.
  */
 
-const ease = [0.16, 1, 0.3, 1] as const;
-/** Entrada das linhas: parte de 0.6 (não de 0.3, que dá 1,9:1 de contraste) e sobe pouco. */
-const rise: Variants = { hidden: { opacity: 0.6, y: 40 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } } };
-
-function Rise({
-  children,
-  className,
-  as = 'div',
-}: {
-  children: ReactNode;
-  className?: string;
-  as?: 'div' | 'li' | 'article';
-}) {
-  const M = motion[as];
-  return (
-    <M className={className} variants={rise} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-      {children}
-    </M>
-  );
-}
-
-/* ------------------------------------------------------------------- data */
-
-const pad = (n: number) => String(n).padStart(2, '0');
 const SECTION_PAD = 'pt-[clamp(80px,12vh,160px)]';
 
 /* ------------------------------------------------------------------ media */
@@ -54,16 +33,16 @@ const SECTION_PAD = 'pt-[clamp(80px,12vh,160px)]';
  */
 const MIDDLE = { margin: '-38% 0px -38% 0px' } as const;
 
-function MediaFrame({ media, className = '', eager, zoom }: { media: Media; className?: string; eager?: boolean; zoom?: boolean }) {
+function MediaFrame({ media, className = '', eager, zoom, cover }: { media: Media; className?: string; eager?: boolean; zoom?: boolean; cover?: string }) {
   const phones = media.shots.every((s) => s.phone);
   const ref = useRef<HTMLDivElement>(null);
   const middle = useInView(ref, MIDDLE);
   const loading = eager ? 'eager' : 'lazy';
   return (
-    <div ref={ref} data-color={middle} className={`pr-frame pr-tone ${className.includes('absolute') ? '' : 'relative '}overflow-hidden ${className}`} style={{ background: media.bg }}>
+    <div ref={ref} data-color={middle} data-cover={cover} data-in="foto" style={{ background: media.bg, ...after(90) }} className={`pr-frame pr-tone ${className.includes('absolute') ? '' : 'relative '}${className}`}>
       <div className={`absolute inset-0 ${zoom ? 'pr-zoom' : ''}`}>
         {media.cover ? (
-          <img src={media.shots[0].src} alt="" loading={loading} style={media.pos ? { objectPosition: media.pos } : undefined} className={`absolute inset-0 h-full w-full object-center ${media.contain ? 'object-contain p-[2%]' : 'object-cover'}`} />
+          <img src={media.shots[0].src} alt="" loading={loading} style={media.pos ? { objectPosition: media.pos } : undefined} className={`absolute inset-0 h-full w-full object-center ${media.contain ? 'object-contain p-[2%]' : 'pr-anda object-cover'}`} />
         ) : phones ? (
           <div className="absolute inset-0 flex items-center justify-center gap-[3%]">
             {media.shots.map((s) => (
@@ -102,23 +81,23 @@ const QUICK = 'inline-flex min-h-8 min-w-11 items-center text-[var(--ink-3)] tra
 function Hero() {
   return (
     <section id="top" aria-labelledby="pr-h1" className="pt-[clamp(108px,17vh,176px)]">
-      <motion.div className="pr-wrap pr-hero" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease }}>
+      <div data-cena className="pr-wrap pr-hero">
         <div>
-        <p className="pr-label text-[var(--ink-2)]">Product Designer · E-commerce · Marketplace · B2B · Agro</p>
-        <div className="pr-hero-text pr-display mt-6">
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Product Designer · E-commerce · Marketplace · B2B · Agro</p>
+        <div data-in="leitura" className="pr-hero-text pr-display mt-6">
           <h1 id="pr-h1">Decido as regras, os dados e os fluxos antes da tela, e acompanho o resultado em produção.</h1>{' '}
           <p>
             Mais de cinco anos em e‑commerce, marketplace, B2B e agro. Na Repassa, montei o design do zero. Hoje desenho produtos para o agronegócio na H2O Innovation.
           </p>
         </div>
-        <nav aria-label="Atalhos" className="mt-7 flex items-center gap-6 text-[15px]">
+        <nav aria-label="Atalhos" data-in="texto" style={after(420)} className="mt-7 flex items-center gap-6 text-[15px]">
           <a href="#cases" className={QUICK}>Cases</a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer" className={QUICK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a>
           <a href={CV} target="_blank" rel="noreferrer" className={QUICK}>CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span></a>
         </nav>
         </div>
         <HeroFilm />
-      </motion.div>
+      </div>
       <Companies />
     </section>
   );
@@ -126,35 +105,19 @@ function Hero() {
 
 /* ------------------------------------------------------------------- work */
 
-function SectionTitle({ id, title, n, intro }: { id: string; title: string; n?: number; intro?: string }) {
-  return (
-    <div>
-      <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] max-[389px]:text-[2rem] leading-[1.2] tracking-[-0.02em]">
-        {title}
-        {n != null && (
-          <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] sm:ml-3 text-[var(--ink-2)]">
-            [{pad(n)}]
-          </span>
-        )}
-      </h2>
-      {intro && <p className="mt-6 max-w-[332px] text-[18px] leading-[1.4] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">{intro}</p>}
-    </div>
-  );
-}
-
 export function Work() {
   return (
     <section aria-labelledby="cases" className="pr-wrap pt-[clamp(64px,10vh,120px)]">
-      <SectionTitle id="cases" title="Cases selecionados" n={WORK.length} />
+      <SectionTitle id="cases" n={WORK.length}>Cases selecionados</SectionTitle>
       <ol className="mt-10">
         {WORK.map((w) => (
-          <Rise as="li" key={w.to} className="pr-row relative border-t border-[var(--line)] pb-12 pt-7 lg:pb-14">
+          <li key={w.to} data-cena className="ln pr-row pb-12 pt-7 lg:pb-14">
             <div className="pr-grid lg:grid-rows-[auto_1fr]">
-              <div className="lg:col-start-1 lg:row-start-1">
+              <div data-in="apoio" style={after(120)} className="lg:col-start-1 lg:row-start-1">
                 <p className="pr-label text-[var(--ink-2)]">{w.company}</p>
                 {w.flag && <p className="pr-pixel mt-3 text-[12px] uppercase text-[var(--muted)]">↳ {w.flag}</p>}
               </div>
-              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+              <div data-in="texto" style={after(140)} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
                 <p className="pr-label text-[var(--muted)]">{w.tag}</p>
                 <h3 className="pr-display pr-row-title mt-4 text-[clamp(1.5rem,2vw,1.75rem)] leading-[1.2] tracking-[-0.01em]">
                   <Link to={w.to} className="after:absolute after:inset-0 after:content-['']">
@@ -167,17 +130,20 @@ export function Work() {
                   Ler o case <ArrowRight className="pr-arrow" />
                 </span>
               </div>
-              <p className="lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start">
-                <span className="pr-pixel block text-[clamp(1.75rem,2.5vw,2.125rem)] leading-[1.15] tracking-[-0.025em]">{w.figure}</span>
+              <p data-in="texto" style={after(210)} className="lg:col-start-1 lg:row-start-2 lg:mt-10 lg:self-start">
+                <span className="pr-pixel block text-[clamp(1.75rem,2.5vw,2.125rem)] leading-[1.15] tracking-[-0.025em]"><Figure value={w.figure} /></span>
                 <span className="mt-1 block max-w-[300px] text-[14px] leading-[1.4] text-[var(--ink-2)]">{w.legend}</span>
               </p>
+              <div data-cena className="lg:col-start-3 lg:row-span-2 lg:row-start-1">
               <MediaFrame
                 media={w.media}
                 zoom
-                className="aspect-[4/3] w-full md:max-h-[420px] lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:aspect-[506/404] lg:max-h-none"
+                cover={w.to}
+                className="aspect-[4/3] w-full md:max-h-[420px] lg:aspect-[506/404] lg:max-h-none"
               />
+              </div>
             </div>
-          </Rise>
+          </li>
         ))}
       </ol>
     </section>
@@ -192,11 +158,11 @@ function About() {
   return (
     <section aria-labelledby="sobre" className={`pr-wrap ${SECTION_PAD}`}>
       <div className="pr-grid">
-        <SectionTitle id="sobre" title="Sobre" />
-        <Rise className="lg:col-span-2">
+        <SectionTitle id="sobre">Sobre</SectionTitle>
+        <div data-cena className="lg:col-span-2">
           <div className="grid gap-6 md:grid-cols-[minmax(0,323fr)_minmax(0,501fr)] md:gap-4">
             <Portrait />
-            <div className="space-y-5 text-[18px] leading-[1.45] tracking-[-0.02em] lg:text-[20px]">
+            <div data-in="texto" style={after(160)} className="space-y-5 text-[18px] leading-[1.45] tracking-[-0.02em] lg:text-[20px]">
               <p>
                 Comecei do outro lado do balcão, no SAC. Cofundei uma ferramenta de monitoria para call centers e foi ali que virei
                 designer: ouvindo quem sofre com a tela antes de desenhar a próxima.
@@ -208,7 +174,7 @@ function About() {
               <div className="pt-3"><Link to="/sobre" className="ab-btn">Ler a história completa <ArrowRight aria-hidden /></Link></div>
             </div>
           </div>
-        </Rise>
+        </div>
       </div>
     </section>
   );

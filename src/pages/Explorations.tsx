@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight } from '@phosphor-icons/react';
 import { articles, type Article, type Block } from '../data/articles';
@@ -6,6 +6,8 @@ import { BoardSketch } from '../components/BoardSketch';
 import { NotFound } from './NotFound';
 import { AnimationLab } from '../explorations/animations/AnimationLab';
 import { LAB_SLUG, labAnimations } from '../explorations/animations';
+import { SectionTitle } from '../site/SectionTitle';
+import { after } from '../site/reveal';
 import '../site/lab.css';
 
 /*
@@ -19,30 +21,21 @@ const H1 = 'pr-display text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] track
 const LEDE = 'text-pretty max-w-[56ch] text-[18px] leading-[1.45] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]';
 const QUICK = 'inline-flex min-h-11 items-center text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]';
 
-function Title({ id, n, children }: { id: string; n: number; children: string }) {
-  return (
-    <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
-      {children}
-      <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] text-[var(--ink-2)] sm:ml-3">[{pad(n)}]</span>
-    </h2>
-  );
-}
-
 function Index() {
   return (
     <div className="lb pr-wrap pt-[clamp(40px,8vh,88px)]">
-      <header className="pb-[clamp(56px,9vh,104px)]">
-        <p className="pr-label text-[var(--ink-2)]">Laboratório</p>
-        <h1 className={`${H1} mt-6 max-w-[19ch]`}>Onde testo ideias, ferramentas e jeitos de trabalhar.</h1>
-        <p className={`${LEDE} mt-8`}>Projetos paralelos. Alguns viram parte do meu processo, outros só me ensinam algo.</p>
-        <nav aria-label="Nesta página" className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
+      <header data-cena className="pb-[clamp(56px,9vh,104px)]">
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Laboratório</p>
+        <h1 data-in="leitura" className={`${H1} mt-6 max-w-[19ch]`}>Onde testo ideias, ferramentas e jeitos de trabalhar.</h1>
+        <p data-in="texto" style={after(220)} className={`${LEDE} mt-8`}>Projetos paralelos. Alguns viram parte do meu processo, outros só me ensinam algo.</p>
+        <nav aria-label="Nesta página" data-in="texto" style={after(320)} className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
           <a href="#animacoes" className={QUICK}>Animações</a>
           <a href="#artigos" className={QUICK}>Artigos</a>
         </nav>
       </header>
 
       <section aria-labelledby="animacoes">
-        <Title id="animacoes" n={labAnimations.length}>Animações</Title>
+        <SectionTitle id="animacoes" n={labAnimations.length}>Animações</SectionTitle>
         <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.5] tracking-[-0.01em] text-[var(--muted)]">
           Movimentos que me chamaram atenção na web, desmontados quadro a quadro e reconstruídos com os meus ícones e textos.
         </p>
@@ -50,11 +43,11 @@ function Index() {
       </section>
 
       <section aria-labelledby="artigos" className="pr-grid pt-[clamp(80px,12vh,160px)]">
-        <Title id="artigos" n={articles.length}>Artigos</Title>
+        <SectionTitle id="artigos" n={articles.length}>Artigos</SectionTitle>
         <ul className="mt-4 lg:col-span-2 lg:mt-0">
           {articles.map((a) => (
-            <li key={a.slug} className="border-t border-[var(--line)]">
-              <Link to={`/exploracoes/${a.slug}`} className="pr-row block py-7">
+            <li key={a.slug} data-cena className="ln">
+              <Link to={`/exploracoes/${a.slug}`} data-in="texto" className="pr-row block py-7">
                 <p className="text-[14px] text-[var(--muted)]">
                   <span className="pr-pixel text-[var(--ink-2)]">{a.date} · {a.readMin} min</span>
                 </p>
@@ -164,8 +157,8 @@ function BlockView({ block, index }: { block: Block; index: number }) {
       );
     case 'figure':
       return (
-        <figure className="my-10">
-          <div className="rounded-[12px] bg-[#f3f3f1] p-5 grayscale md:p-8"><BoardSketch /></div>
+        <figure data-cena className="my-10">
+          <div data-in="foto" className="rounded-[12px] bg-[#f3f3f1] p-5 grayscale md:p-8"><BoardSketch /></div>
           <figcaption className="mt-3 text-[14px] leading-[1.45] text-[var(--muted)]">{block.caption}</figcaption>
         </figure>
       );
@@ -173,7 +166,7 @@ function BlockView({ block, index }: { block: Block; index: number }) {
       return <Prompt step={block.step} title={block.title} text={block.text} />;
     case 'learning':
       return (
-        <div className="mt-6 grid grid-cols-[2.5rem_1fr] border-t border-[var(--line)] pt-5">
+        <div data-cena className="ln mt-6 grid grid-cols-[2.5rem_1fr] pt-5">
           <span aria-hidden className="pr-pixel text-[var(--ink-2)]">{pad(index + 1)}</span>
           <div>
             <h3 className="text-[18px] leading-[1.35] tracking-[-0.02em] text-[var(--ink)]">{block.title}</h3>
@@ -190,17 +183,17 @@ function ArticlePage({ article }: { article: Article }) {
   const next = articles[(articles.indexOf(article) + 1) % articles.length];
   return (
     <article className="lb pr-wrap pt-[clamp(40px,8vh,88px)]">
-      <header className="pb-[clamp(48px,8vh,88px)]">
-        <p className="pr-label text-[var(--ink-2)]">{article.tags.join(' · ')}</p>
-        <h1 className={`${H1} mt-6 max-w-[22ch]`}>
+      <header data-cena className="pb-[clamp(48px,8vh,88px)]">
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">{article.tags.join(' · ')}</p>
+        <h1 data-in="leitura" className={`${H1} mt-6 max-w-[22ch]`}>
           {article.title} <span className="pr-em">{article.accent}</span>
         </h1>
-        <p className={`${LEDE} mt-8`}>{article.lede}</p>
-        <p className="pr-pixel mt-6 text-[15px] text-[var(--ink-2)]">{article.date} · {article.readMin} min de leitura</p>
+        <p data-in="texto" style={after(220)} className={`${LEDE} mt-8`}>{article.lede}</p>
+        <p data-in="texto" style={after(300)} className="pr-pixel mt-6 text-[15px] text-[var(--ink-2)]">{article.date} · {article.readMin} min de leitura</p>
       </header>
 
       <div className="grid gap-x-4 lg:grid-cols-[minmax(0,506fr)_minmax(0,840fr)]">
-        <nav aria-label="Neste artigo" className="lb-toc hidden text-[15px] leading-[1.4] lg:sticky lg:top-[104px] lg:block lg:self-start">
+        <nav aria-label="Neste artigo" style={{ '--n': ids.length, '--at': ids.indexOf(active) } as CSSProperties} className="lb-toc hidden text-[15px] leading-[1.4] lg:sticky lg:top-[104px] lg:block lg:self-start">
           {article.sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined}>{s.title}</a>
           ))}
@@ -223,7 +216,7 @@ function ArticlePage({ article }: { article: Article }) {
         </div>
       </div>
 
-      <Link to={`/exploracoes/${next.slug}`} className="pr-row mt-[clamp(80px,12vh,160px)] block border-t border-[var(--line)] pt-6">
+      <Link to={`/exploracoes/${next.slug}`} data-cena className="ln pr-row mt-[clamp(80px,12vh,160px)] block pt-6">
         <span className="pr-label text-[var(--ink-2)]">Próximo artigo</span>
         <span className="pr-row-title pr-display mt-3 flex items-center gap-4 text-[clamp(1.75rem,3.35vw,3rem)] leading-[1.2] tracking-[-0.02em]">
           {name(next)} <ArrowRight aria-hidden className="pr-arrow text-[0.7em]" />

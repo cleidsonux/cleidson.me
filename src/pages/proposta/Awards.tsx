@@ -3,6 +3,8 @@ import { useInView } from 'motion/react';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
 import { AWARDS } from '../../site/content';
 import { useTrack } from '../../site/useTrack';
+import { SectionTitle } from '../../site/SectionTitle';
+import { after } from '../../site/reveal';
 
 /*
  * Reconhecimentos: um cartão com medalha para cada um, em carrossel de rolagem nativa (setas, dedo, trackpad e teclado).
@@ -41,11 +43,11 @@ function Medal({ award }: { award: Award }) {
 /** No celular, a cor aparece no cartão que está no meio da tela. */
 const MIDDLE = { margin: '-30% -34% -30% -34%' } as const;
 
-function Card({ award }: { award: Award }) {
+function Card({ award, i }: { award: Award; i: number }) {
   const ref = useRef<HTMLLIElement>(null);
   const middle = useInView(ref, MIDDLE);
   return (
-    <li ref={ref} data-color={middle} className="aw-card">
+    <li ref={ref} data-color={middle} data-in="cartao" style={after([0, 90, 160][i] ?? 160)} className="aw-card">
       <Medal award={award} />
       <div className="mt-auto">
         <h3 className="pr-display text-[22px] leading-[1.25] tracking-[-0.02em]">{award.place}</h3>
@@ -59,28 +61,20 @@ function Card({ award }: { award: Award }) {
 }
 
 export function Awards() {
-  const { track, edge, go } = useTrack();
+  const { track, edge, go } = useTrack('.aw-medal');
 
   return (
     <section aria-labelledby="reconhecimentos" className="pr-wrap pt-[clamp(80px,12vh,160px)]">
       <div className="pr-grid">
         <div className="flex items-end justify-between gap-6 lg:flex-col lg:items-start">
-          <div>
-            <h2 id="reconhecimentos" className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] max-[389px]:text-[2rem] leading-[1.2] tracking-[-0.02em]">
-              Reconhecimentos
-              <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] sm:ml-3 text-[var(--ink-2)]">
-                [{String(AWARDS.length).padStart(2, '0')}]
-              </span>
-            </h2>
-            <p className="mt-6 max-w-[332px] text-[18px] leading-[1.4] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">Hackathons e programas de inovação.</p>
-          </div>
+          <SectionTitle id="reconhecimentos" n={AWARDS.length} intro="Hackathons e programas de inovação.">Reconhecimentos</SectionTitle>
           <div className="hidden shrink-0 gap-2 sm:flex">
             <button type="button" className="aw-arrow" aria-label="Reconhecimentos anteriores" aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
             <button type="button" className="aw-arrow" aria-label="Próximos reconhecimentos" aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
           </div>
         </div>
-        <ul ref={track} tabIndex={0} aria-label="Reconhecimentos, role para o lado" className="aw-track mt-4 lg:col-span-2 lg:mt-0">
-          {AWARDS.map((a) => <Card key={a.event} award={a} />)}
+        <ul ref={track} data-cena tabIndex={0} aria-label="Reconhecimentos, role para o lado" className="aw-track mt-4 lg:col-span-2 lg:mt-0">
+          {AWARDS.map((a, i) => <Card key={a.event} award={a} i={i} />)}
         </ul>
       </div>
     </section>

@@ -48,7 +48,7 @@ export function CaseRepassa() {
       </header>
 
       <div className="aspect-[4/3] md:aspect-[21/9] relative flex items-center justify-center mb-6 md:mb-20">
-        <img src="/media/repassa_capa-recorte.png" alt="Sacola da Repassa com roupas coloridas" className="w-full h-full object-contain object-center md:object-left md:pl-[6%]" />
+        <img data-cover="/cases/repassa" src="/media/repassa_capa-recorte.png" alt="Sacola da Repassa com roupas coloridas" className="w-full h-full object-contain object-center md:object-left md:pl-[6%]" />
         <div className="absolute inset-0 hidden md:flex flex-col items-end justify-end p-10">
           <div className="text-right">
             <span className="text-emerald-700 text-[10px] font-mono uppercase tracking-widest block mb-1">{c.coverLabel}</span>

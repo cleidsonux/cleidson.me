@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { X } from '@phosphor-icons/react';
 import { MotionConfig } from 'motion/react';
@@ -15,11 +15,30 @@ function exitTo(pathname: string) {
   return '/';
 }
 
+/** Descendo a página, o Sair recolhe para um círculo e libera o texto; subindo, ou no fim, volta inteiro. */
+function useReading() {
+  const [reading, setReading] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const read = () => {
+      const by = scrollY - last;
+      if (Math.abs(by) < 8) return;
+      last = scrollY;
+      const end = scrollY + innerHeight > document.documentElement.scrollHeight - 160;
+      setReading(by > 0 && scrollY > 160 && !end);
+    };
+    addEventListener('scroll', read, { passive: true });
+    return () => removeEventListener('scroll', read);
+  }, []);
+  return reading;
+}
+
 function Exit() {
+  const reading = useReading();
   const to = exitTo(useLocation().pathname);
   return (
-    <Link to={to} className="pr-exit">
-      <X aria-hidden /> Sair<span className="sr-only">, voltar para {to === '/exploracoes' ? 'o Laboratório' : 'a página inicial'}</span>
+    <Link to={to} state={{ back: true }} className="pr-exit" data-reading={reading}>
+      <X aria-hidden className="shrink-0" /> <span className="pr-exit-label">Sair</span><span className="sr-only">, voltar para {to === '/exploracoes' ? 'o Laboratório' : 'a página inicial'}</span>
     </Link>
   );
 }

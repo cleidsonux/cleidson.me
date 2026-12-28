@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useT } from '../../i18n/LangContext';
 
 export type CaseSlug = 'fozguide' | 'repassa' | 'fidelidade' | 'favoritas' | 'pesquisa-contabil';
@@ -14,14 +14,6 @@ const sequence: { slug: CaseSlug; path: string; nameKey: string }[] = [
 
 export function CaseLayout({ children, current }: { children: ReactNode; current: CaseSlug }) {
   const { t } = useT();
-
-  useEffect(() => {
-    // Case studies are long-form articles — every section must always be
-    // visible. A scroll-triggered reveal can silently leave content hidden
-    // if the observer misses a fast scroll, so we activate everything on mount.
-    const els = document.querySelectorAll('.reveal');
-    els.forEach((el) => el.classList.add('active'));
-  }, []);
 
   const idx = sequence.findIndex((c) => c.slug === current);
   const prev = idx > 0 ? sequence[idx - 1] : null;

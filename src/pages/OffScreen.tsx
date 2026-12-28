@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, Pause, Play } from '@phosphor-icons/react';
 import { dayMoments } from '../data/day';
 import { albums, books, games } from '../data/repertoire';
 import { useTrack } from '../site/useTrack';
+import { SectionTitle } from '../site/SectionTitle';
+import { after } from '../site/reveal';
 
 /*
  * "Fora da tela": o dia em carrossel; livros, músicas e jogos em linhas, no mesmo grid da home e do Sobre.
@@ -14,25 +16,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const MUTED = 'text-[16px] leading-[1.5] tracking-[-0.01em] text-[var(--muted)]';
 const QUICK = 'inline-flex min-h-11 items-center text-[var(--ink-3)] transition-colors hover:text-[var(--ink)]';
 
-function Pic({ src, alt = '', className, position, side }: { src?: string; alt?: string; className: string; position?: string; side?: boolean }) {
+function Pic({ src, alt = '', className, position, side, part }: { src?: string; alt?: string; className: string; position?: string; side?: boolean; part?: boolean }) {
   const ref = useRef<HTMLImageElement>(null);
   const middle = useInView(ref, { margin: side ? '-20% -34% -20% -34%' : '-38% 0px -38% 0px' });
-  return <img ref={ref} data-color={middle} src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" className={`pr-tone object-cover ${className}`} style={{ objectPosition: position }} />;
-}
-
-function Title({ id, n, children }: { id: string; n: number; children: ReactNode }) {
-  return (
-    <h2 id={id} className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] max-[389px]:text-[2rem] leading-[1.2] tracking-[-0.02em]">
-      {children}
-      <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] sm:ml-3 text-[var(--ink-2)]">[{pad(n)}]</span>
-    </h2>
-  );
+  return <img ref={ref} data-in={part && 'texto'} data-color={middle} src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" className={`pr-tone object-cover ${className}`} style={{ objectPosition: position }} />;
 }
 
 function Section({ id, title, n, children }: { id: string; title: string; n: number; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="pr-grid pt-[clamp(80px,12vh,160px)]">
-      <Title id={id} n={n}>{title}</Title>
+      <SectionTitle id={id} n={n}>{title}</SectionTitle>
       <div className="mt-4 lg:col-span-2 lg:mt-0">{children}</div>
     </section>
   );
@@ -43,16 +36,16 @@ function Day() {
   return (
     <section aria-labelledby="um-dia">
       <div className="flex items-end justify-between gap-6">
-        <Title id="um-dia" n={dayMoments.length}>Um dia</Title>
+        <SectionTitle id="um-dia" n={dayMoments.length}>Um dia</SectionTitle>
         <div className="hidden shrink-0 gap-2 sm:flex">
           <button type="button" className="aw-arrow" aria-label="Momentos anteriores" aria-disabled={edge.start} onClick={() => go(-1)}><ArrowLeft aria-hidden /></button>
           <button type="button" className="aw-arrow" aria-label="Próximos momentos" aria-disabled={edge.end} onClick={() => go(1)}><ArrowRight aria-hidden /></button>
         </div>
       </div>
-      <ul ref={track} tabIndex={0} aria-label="Momentos do dia, role para o lado" className="aw-track mt-8">
-        {dayMoments.map((m) => (
-          <li key={m.image} className="ft-day ft-item">
-            <Pic side src={m.image} alt={m.alt.pt} className="aspect-[4/5] w-full rounded-[12px]" />
+      <ul ref={track} data-cena tabIndex={0} aria-label="Momentos do dia, role para o lado" className="aw-track mt-8">
+        {dayMoments.map((m, i) => (
+          <li key={m.image} data-in="cartao" style={after([0, 80, 145, 195][i] ?? 195)} className="ft-day ft-item">
+            <div className="overflow-clip rounded-[12px]"><Pic side src={m.image} alt={m.alt.pt} className="aspect-[4/5] w-full" /></div>
             <p className="pr-pixel mt-4 text-[13px] text-[var(--ink-2)]">{m.time}</p>
             <h3 className="mt-1 text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{m.title.pt.replace(/\.$/, '')}</h3>
             <p className={`mt-2 ${MUTED}`}>{m.text.pt}</p>
@@ -63,15 +56,15 @@ function Day() {
   );
 }
 
-const ROW = 'ft-item flex gap-5 border-t border-[var(--line)] py-5 sm:gap-6';
+const ROW = 'ln ft-item flex gap-5 py-5 sm:gap-6';
 
 function Books() {
   return (
     <ul>
       {books.map((b) => (
-        <li key={b.title} className={ROW}>
-          <Pic src={b.cover} className="aspect-[2/3] w-[72px] flex-none self-start rounded-[4px]" />
-          <div>
+        <li key={b.title} data-cena className={ROW}>
+          <Pic part src={b.cover} className="aspect-[2/3] w-[72px] flex-none self-start rounded-[4px]" />
+          <div data-in="texto" style={after(70)}>
             <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{b.title}</h3>
             <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{b.author}</p>
             <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{b.note.pt}</p>
@@ -129,9 +122,9 @@ function Songs() {
         {albums.map((a, i) => {
           const on = playing === i;
           return (
-            <li key={a.title} data-playing={on} className={`${ROW} relative items-center`}>
-              <Pic src={a.cover} className="aspect-square w-[72px] flex-none rounded-[4px]" />
-              <div className="min-w-0 flex-1">
+            <li key={a.title} data-cena data-playing={on} className={`${ROW} items-center`}>
+              <Pic part src={a.cover} className="aspect-square w-[72px] flex-none rounded-[4px]" />
+              <div data-in="texto" style={after(70)} className="min-w-0 flex-1">
                 <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{a.title}</h3>
                 <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{a.artist}</p>
                 <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--muted)]">{[a.album, a.year].filter(Boolean).join(', ')}</p>
@@ -154,9 +147,9 @@ function Games() {
   return (
     <ul>
       {games.map((g) => (
-        <li key={g.title} className={ROW}>
-          <Pic src={g.cover} position={g.coverPosition} className={`${g.coverAspect === 'square' ? 'aspect-square' : 'aspect-[2/3]'} w-[72px] flex-none self-start rounded-[4px]`} />
-          <div>
+        <li key={g.title} data-cena className={ROW}>
+          <Pic part src={g.cover} position={g.coverPosition} className={`${g.coverAspect === 'square' ? 'aspect-square' : 'aspect-[2/3]'} w-[72px] flex-none self-start rounded-[4px]`} />
+          <div data-in="texto" style={after(70)}>
             <h3 className="text-[18px] font-medium leading-[1.35] tracking-[-0.02em]">{g.title}</h3>
             <p className="mt-0.5 text-[15px] leading-[1.45] text-[var(--ink-2)]">{[g.platform, g.year].filter(Boolean).join(', ')}</p>
             <p className={`mt-2 max-w-[52ch] ${MUTED}`}>{g.note.pt}</p>
@@ -170,13 +163,13 @@ function Games() {
 export function OffScreen() {
   return (
     <div className="pr-wrap pt-[clamp(40px,8vh,88px)]">
-      <header className="pb-[clamp(56px,9vh,104px)]">
-        <p className="pr-label text-[var(--ink-2)]">Fora da tela</p>
-        <h1 className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">Quem eu sou quando fecho o Figma.</h1>
-        <p className="mt-8 max-w-[56ch] text-[18px] leading-[1.45] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">
+      <header data-cena className="pb-[clamp(56px,9vh,104px)]">
+        <p data-in="apoio" className="pr-label text-[var(--ink-2)]">Fora da tela</p>
+        <h1 data-in="leitura" className="pr-display mt-6 max-w-[17ch] text-[clamp(2.25rem,4.6vw,4.125rem)] leading-[1.08] tracking-[-0.03em]">Quem eu sou quando fecho o Figma.</h1>
+        <p data-in="texto" style={after(220)} className="mt-8 max-w-[56ch] text-[18px] leading-[1.45] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">
           Um dia comum, os livros que me formaram, as músicas que tocam enquanto desenho e os jogos que me ensinaram sobre interação.
         </p>
-        <nav aria-label="Nesta página" className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
+        <nav aria-label="Nesta página" data-in="texto" style={after(320)} className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px]">
           <a href="#um-dia" className={QUICK}>Um dia</a>
           <a href="#livros" className={QUICK}>Livros</a>
           <a href="#musicas" className={QUICK}>Músicas</a>

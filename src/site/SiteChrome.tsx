@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowUp, List, X } from '@phosphor-icons/react';
 import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV } from './content';
@@ -38,11 +38,13 @@ function useActiveSection() {
       removeEventListener('resize', read);
     };
   }, []);
-  return [active, setActive] as const;
+  return active;
 }
 
 export function SiteNav() {
-  const [active, setActive] = useActiveSection();
+  const active = useActiveSection();
+  const list = useRef<HTMLUListElement>(null);
+  const mark = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLElement>(null);
@@ -58,21 +60,44 @@ export function SiteNav() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
+  // A marca preta desliza de um item do menu para o outro; quando não há item, some e reaparece já no lugar.
+  useLayoutEffect(() => {
+    const place = (still: boolean) => {
+      const box = mark.current;
+      const link = list.current?.querySelector<HTMLElement>('[aria-current]');
+      if (!box || !list.current) return;
+      if (!link) {
+        box.style.opacity = '0';
+        return;
+      }
+      const all = list.current.getBoundingClientRect();
+      const r = link.getBoundingClientRect();
+      if (still || box.style.opacity !== '1') {
+        box.style.transition = 'opacity 0.2s ease';
+        requestAnimationFrame(() => requestAnimationFrame(() => { box.style.transition = ''; }));
+      }
+      box.style.clipPath = `inset(${r.top - all.top}px ${all.right - r.right}px ${all.bottom - r.bottom}px ${r.left - all.left}px round 6px)`;
+      box.style.opacity = '1';
+    };
+    place(false);
+    const size = new ResizeObserver(() => place(true));
+    if (list.current) size.observe(list.current);
+    return () => size.disconnect();
+  }, [active]);
   const items = [...SECTIONS, { id: 'sobre', label: 'Sobre', n: undefined as number | undefined }, { id: 'contato', label: 'Contato', n: undefined as number | undefined }];
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-white">
+    <header className="pr-top fixed inset-x-0 top-0 z-50 bg-white">
       <div className="pr-wrap flex h-[72px] items-center justify-between gap-6">
         <Link to="#top" className="flex min-h-11 items-center gap-2 whitespace-nowrap">
           <span className="pr-display text-[14px] font-semibold uppercase tracking-[-0.02em]">Cleidson</span>
           <span className="pr-pixel text-[12px] uppercase text-[var(--ink-2)]">Product Designer</span>
         </Link>
-        <nav aria-label="Seções" className="hidden xl:block">
-          <ul className="flex items-center gap-[clamp(10px,calc(10.6vw-104px),64px)]">
+        <nav aria-label="Seções" className="relative hidden xl:block">
+          <ul ref={list} className="flex items-center gap-[clamp(10px,calc(10.6vw-104px),64px)]">
             {items.map((s) => (
               <li key={s.id}>
                 <Link
                   to={`#${s.id}`}
-                  onClick={() => setActive(s.id)}
                   className="pr-navlink pr-pixel"
                   aria-current={active === s.id ? 'location' : undefined}
                 >
@@ -91,6 +116,18 @@ export function SiteNav() {
               </a>
             </li>
           </ul>
+          <div ref={mark} aria-hidden className="pr-marca">
+            <ul className="flex items-center gap-[clamp(10px,calc(10.6vw-104px),64px)]">
+              {items.map((s) => (
+                <li key={s.id}>
+                  <span className="pr-navlink pr-pixel">
+                    {s.label}
+                    {s.n != null && <span className="pr-count ml-1">[{pad(s.n)}]</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
         <button
           ref={btn}

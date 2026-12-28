@@ -3,7 +3,7 @@ import { useInView, useReducedMotion } from 'motion/react';
 
 /*
  * Filme pequeno e mudo da hero: cenas reais do dia a dia (praia, rua, trabalho, Cataratas, terra).
- * Fontes e licenças em .reanimate/proposta/filme-hero/FONTES.md; o crédito da praia e das Cataratas fica no rodapé.
+ * Fontes e licenças em .reanimate/proposta/filme-hero/FONTES.md; o crédito da praia e das Cataratas fica no fim do Laboratório.
  * Em preto e branco; a cor aparece com o mouse em cima. Sem controles na tela: clicar pausa ou continua, e no
  * celular, que não tem mouse, o toque liga e desliga a cor. Com movimento reduzido, começa parado e o toque dá play.
  */
@@ -27,6 +27,7 @@ export function HeroFilm() {
     <video
       ref={video}
       className="pr-film"
+      data-in="foto"
       data-color={color}
       src="/media/proposta/cenas-2.mp4"
       poster="/media/proposta/cenas-2.jpg"

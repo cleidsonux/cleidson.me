@@ -2,6 +2,8 @@ import { useRef, useState, type CSSProperties } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 import { Pause, Play } from '@phosphor-icons/react';
 import { testimonialsData } from '../../data/testimonials';
+import { SectionTitle } from '../../site/SectionTitle';
+import { after } from '../../site/reveal';
 
 /*
  * Recomendações: uma por vez. O trecho ativo do stepper se enche no tempo de leitura do texto e, quando
@@ -15,7 +17,6 @@ const ROLE_EXTRA: Record<string, string> = { 'Victoria Drapala Lacerda': 'Repass
 const rank = (name: string) => (ORDER.includes(name) ? ORDER.indexOf(name) : 99);
 const LIST = [...testimonialsData].sort((a, b) => rank(a.name) - rank(b.name));
 const N = LIST.length;
-const pad = (n: number) => String(n).padStart(2, '0');
 const readingTime = (text: string) => 3500 + text.length * 28;
 
 export function Testimonials() {
@@ -30,19 +31,14 @@ export function Testimonials() {
   return (
     <section aria-labelledby="recomendacoes" className="pr-wrap pt-[clamp(80px,12vh,160px)]">
       <div className="pr-grid">
-        <div>
-          <h2 id="recomendacoes" className="pr-display text-[clamp(2.25rem,3.35vw,3rem)] max-[389px]:text-[2rem] leading-[1.2] tracking-[-0.02em]">
-            Recomendações
-            <span aria-hidden className="pr-pixel ml-2 inline-block align-top text-[0.5em] leading-[1.7] sm:ml-3 text-[var(--ink-2)]">[{pad(N)}]</span>
-          </h2>
-          <p className="mt-6 max-w-[332px] text-[18px] leading-[1.4] tracking-[-0.02em] text-[var(--muted)] lg:text-[20px]">
-            Nas palavras de quem trabalhou comigo. Texto original do LinkedIn.
-          </p>
-        </div>
+        <SectionTitle id="recomendacoes" n={N} intro="Nas palavras de quem trabalhou comigo. Texto original do LinkedIn.">Recomendações</SectionTitle>
 
+        <div data-cena className="mt-6 lg:col-span-2 lg:mt-0">
         <div
           ref={box}
-          className="recs mt-6 lg:col-span-2 lg:mt-0"
+          data-in="texto"
+          style={after(120)}
+          className="recs"
           data-run={seen && !paused}
           onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
           onTouchEnd={(e) => {
@@ -84,6 +80,7 @@ export function Testimonials() {
               </li>
             ))}
           </ul>
+        </div>
         </div>
       </div>
     </section>
