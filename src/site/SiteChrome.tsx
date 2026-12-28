@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, ArrowUp, List, X } from '@phosphor-icons/react';
-import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV, CV_NAME } from './content';
+import { SECTIONS, OBSERVED, EMAIL, LINKEDIN, GITHUB, CV } from './content';
 import '../pages/proposta/proposta.css';
 
 /* Menu e rodapé do site: os mesmos na home e em todas as páginas. */
@@ -89,8 +89,8 @@ export function SiteNav() {
               </li>
             ))}
             <li>
-              <a href={CV} download={CV_NAME} className="pr-navlink pr-pixel">
-                CV <ArrowUpRight aria-hidden className="ml-1" />
+              <a href={CV} target="_blank" rel="noreferrer" className="pr-navlink pr-pixel">
+                CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span> <ArrowUpRight aria-hidden className="ml-1" />
               </a>
             </li>
           </ul>
@@ -122,8 +122,8 @@ export function SiteNav() {
               </li>
             ))}
             <li>
-              <a href={CV} download={CV_NAME} className="pr-pixel flex min-h-12 items-center text-[16px] uppercase">
-                CV <ArrowUpRight aria-hidden className="ml-1" />
+              <a href={CV} target="_blank" rel="noreferrer" className="pr-pixel flex min-h-12 items-center text-[16px] uppercase">
+                CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span> <ArrowUpRight aria-hidden className="ml-1" />
               </a>
             </li>
           </ul>
@@ -202,8 +202,8 @@ export function SiteFooter() {
                 <li><a href={LINKEDIN} target="_blank" rel="noreferrer" className={FOOT_LINK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a></li>
                 <li><a href={GITHUB} target="_blank" rel="noreferrer" className={FOOT_LINK}>GitHub<span className="sr-only"> (abre em nova aba)</span></a></li>
                 <li>
-                  <a href={CV} download={CV_NAME} className={`${FOOT_LINK} gap-2`}>
-                    CV <ArrowUpRight aria-hidden />
+                  <a href={CV} target="_blank" rel="noreferrer" className={`${FOOT_LINK} gap-2`}>
+                    CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span> <ArrowUpRight aria-hidden />
                   </a>
                 </li>
               </ul>

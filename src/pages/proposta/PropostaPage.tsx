@@ -11,7 +11,7 @@ import { Testimonials } from './Testimonials';
 
 import './proposta.css';
 import { SiteNav, SiteFooter } from '../../site/SiteChrome';
-import { WORK, LINKEDIN, CV, CV_NAME, type Media } from '../../site/content';
+import { WORK, LINKEDIN, CV, type Media } from '../../site/content';
 
 /**
  * Proposta de home no esquema do apparicio.com (Apparicio Jr.), com o conteúdo do portfólio.
@@ -114,7 +114,7 @@ function Hero() {
         <nav aria-label="Atalhos" className="mt-7 flex items-center gap-6 text-[15px]">
           <a href="#cases" className={QUICK}>Cases</a>
           <a href={LINKEDIN} target="_blank" rel="noreferrer" className={QUICK}>LinkedIn<span className="sr-only"> (abre em nova aba)</span></a>
-          <a href={CV} download={CV_NAME} className={QUICK}>CV</a>
+          <a href={CV} target="_blank" rel="noreferrer" className={QUICK}>CV<span className="sr-only"> (abre no Google Drive, em nova aba)</span></a>
         </nav>
         </div>
         <HeroFilm />

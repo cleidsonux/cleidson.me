@@ -124,6 +124,6 @@ export const OBSERVED = ['cases', 'como-trabalho', 'recomendacoes', 'reconhecime
 export const EMAIL = 'cleidson.ux@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/cleidson-productdesigner/';
 export const GITHUB = 'https://github.com/cleidsonux';
-export const CV = '/media/CV_CLEIDSON_PD.pdf';
-export const CV_NAME = 'Cleidson_Franklin_Product_Designer_CV.pdf';
+/** CV no Google Drive do Cleidson (leitura por link). Para atualizar, substitua o arquivo lá: o endereço continua o mesmo. */
+export const CV = 'https://drive.google.com/file/d/1cbGFRpPbus1UzH8e24_haCz_lGfZ12rn/view';
 
