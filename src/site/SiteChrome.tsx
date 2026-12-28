@@ -260,7 +260,7 @@ export function SiteFooter() {
           <div className="mt-[clamp(40px,5.5vw,88px)] grid gap-8 border-t border-white/25 pt-4 sm:grid-cols-3">
             <div>
               <p className="pr-label text-white/60">{L('E-mail', 'Email')}</p>
-              <p className="mt-3 select-all break-all text-[18px] lg:text-[20px]">{EMAIL}</p>
+              <p className="mt-3 select-all break-all text-[18px] sm:max-lg:text-[min(2.1vw,18px)] lg:text-[20px]">{EMAIL}</p>
               <button type="button" onClick={copy} className="pr-label mt-2 inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">
                 {copied ? L('Copiado', 'Copied') : L('Copiar e-mail', 'Copy email')}
               </button>

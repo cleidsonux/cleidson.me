@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Maya">
+  <style>
+    .body > path{transform-box:view-box;transform-origin:256px 282px;animation:spin 6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s ease-in-out infinite}
+    @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+    @media (prefers-reduced-motion:reduce){.body > path,.eyes,.eye{animation:none!important}}
+  </style>
+  <g class="agent">
+    <g class="body" fill="#000"><path d="M289.5 165.4 Q319.2 142 320.9 179.8 L321.7 195.5 Q323.4 233.3 358.1 248.3 L370.3 253.5 Q405 268.5 373.5 289.4 L362.1 297 Q330.6 317.9 335.2 355.4 L337.1 371 Q341.8 408.5 308.4 390.8 L296.5 384.4 Q263.2 366.6 233.5 390 L222.5 398.6 Q192.8 422 191.1 384.2 L190.3 368.5 Q188.6 330.7 153.9 315.7 L141.7 310.5 Q107 295.5 138.5 274.6 L149.9 267 Q181.4 246.1 176.8 208.6 L174.9 193 Q170.2 155.5 203.6 173.2 L215.5 179.6 Q248.8 197.4 278.5 174 Z"/></g>
+    <g class="eyes" fill="#fff"><g class="eye"><ellipse cx="229.5" cy="283" rx="20" ry="27.6"/></g><g class="eye"><ellipse cx="288.5" cy="283" rx="20" ry="27.6"/></g></g>
+  </g>
+</svg>

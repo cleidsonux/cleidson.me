@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * Título das páginas de seção (Time de IA, Mentoria, Recomendações):
+ * Título das páginas de seção (Mentoria, Recomendações):
  * mono eyebrow → large sans title with an optional serif-italic accent → lede.
  */
 export function SectionHeader({

@@ -85,8 +85,8 @@ export const PAGES: Record<string, Page> = {
   '/time-de-ia': {
     title: L('Meu time de agentes de IA', 'My team of AI agents'),
     description: L(
-      'Nina e Teo, os agentes de IA que montei para o meu trabalho de Product Design: um cuida da UX e o outro das regras de negócio.',
-      'Nina and Teo, the AI agents I built for my product design work: one handles UX and the other the business rules.',
+      'Os seis agentes de IA que montei para o meu trabalho de Product Design, do discovery à publicação, cada um com uma função e um limite claro.',
+      'The six AI agents I built for my product design work, from discovery to publishing, each with one role and one clear limit.',
     ),
   },
   '/fora-da-tela': {

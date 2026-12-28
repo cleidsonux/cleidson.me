@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Arara — pensando">
+  <style>
+  .body,.ring,.b,.eyes,.eye,.agent,.pupil{transform-box:view-box}
+  .agent{transform-origin:256px 422px}
+  .body{transform-origin:256px 422px}
+  .ring{transform-origin:256px 297px}
+  .b{transform-box:fill-box;transform-origin:center}
+  .eyes{transform-origin:290px 270px}
+  .eye{transform-box:fill-box;transform-origin:center}
+  .ripple{transform-box:fill-box;transform-origin:center;opacity:0}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  .body{animation:sway 2.31s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:skewX(0)}30%{transform:skewX(-3deg)}70%{transform:skewX(3deg)}}
+  .eyes{animation:look 3.08s ease-in-out infinite}
+  .eye{animation:blink 3.08s infinite}
+  @keyframes look{0%,15%{transform:translate(0,0)}25%,45%{transform:translate(-26px,-14px)}55%,80%{transform:translate(14px,-18px)}90%,100%{transform:translate(0,0)}}
+  @keyframes blink{0%,46%,54%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+  </style>
+  <g class="agent">
+    <g class="body" fill="#000"><path d="M131 422 C131 184.5 176 172 256 172 C336 172 381 184.5 381 422 Q256 432 131 422 Z"/><path d="M228 188 C235.2 145.6 273.6 124 309.6 133.6 C285.6 143.2 273.6 162.4 273.6 188 Z"/></g>
+    <g class="eyes" fill="#fff"><g class="eye"><ellipse cx="255" cy="270" rx="22" ry="29.9"/></g><g class="eye"><ellipse cx="325" cy="270" rx="22" ry="29.9"/></g></g>
+  </g>
+</svg>

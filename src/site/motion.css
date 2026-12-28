@@ -13,7 +13,7 @@
 [data-motion='on'] [data-in='titulo'] { transition: transform 0.9s var(--m) var(--d), clip-path 0.9s var(--m) var(--d); clip-path: inset(-0.2em -1em -0.3em -1em); }
 [data-motion='on'] [data-in='foto'] { transition: clip-path 1.1s var(--m) var(--d), filter 0.6s ease; clip-path: inset(0 round 12px); }
 [data-motion='on'] [data-in='foto'] .pr-zoom { transition: transform 0.6s var(--m), scale 1.4s var(--m) var(--d); }
-[data-motion='on'] [data-in='leitura'] { transition: --ler 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) var(--d), transform 1.1s var(--m) var(--d); mask-image: linear-gradient(to bottom, #000 calc(var(--ler) - 50%), transparent var(--ler)); }
+[data-motion='on'] [data-in='leitura'] { transition: --ler 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) var(--d), transform 1.1s var(--m) var(--d); mask-image: linear-gradient(to bottom, #000 calc(var(--ler) - 50%), transparent var(--ler)); padding-bottom: 0.2em; margin-bottom: -0.2em; }
 
 [data-motion='on'] [data-cena]:not([data-seen]) [data-in] { opacity: 0; }
 [data-motion='on'] [data-cena]:not([data-seen]) [data-in='texto'] { transform: translateY(18px); }

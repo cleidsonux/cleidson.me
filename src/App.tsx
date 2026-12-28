@@ -3,10 +3,10 @@ import { MotionConfig } from 'motion/react';
 import { RouteStage } from './site/RouteStage';
 import './site/motion.css';
 import { SectionPage } from './pages/SectionPage';
-import { Agents } from './sections/Agents';
 import { Mentoring } from './sections/Mentoring';
 import { Explorations } from './pages/Explorations';
 import { OffScreen } from './pages/OffScreen';
+import { AiTeam } from './pages/AiTeam';
 import { Testimonials } from './sections/Testimonials';
 import { CaseRepassa } from './pages/cases/CaseRepassa';
 import { CaseFozguide } from './pages/cases/CaseFozguide';
@@ -26,7 +26,7 @@ function Inner({ location }: { location: Location }) {
       <Route path="/sobre" element={<SiteShell><SobrePage /></SiteShell>} />
       <Route path="/exploracoes" element={<SiteShell><Explorations /></SiteShell>} />
       <Route path="/exploracoes/:slug" element={<SiteShell><Explorations /></SiteShell>} />
-      <Route path="/time-de-ia" element={<SiteShell><SectionPage><Agents /></SectionPage></SiteShell>} />
+      <Route path="/time-de-ia" element={<SiteShell><AiTeam /></SiteShell>} />
       <Route path="/fora-da-tela" element={<SiteShell><OffScreen /></SiteShell>} />
       <Route path="/mentoria" element={<SiteShell><SectionPage><Mentoring /></SectionPage></SiteShell>} />
       <Route path="/recomendacoes" element={<SiteShell><SectionPage><Testimonials /></SectionPage></SiteShell>} />
